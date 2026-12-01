@@ -72,6 +72,14 @@
             }
           </ul>
         }
+        @if (p.posts?.length) {
+          <h3 class="modal__sub">Posts</h3>
+          <ul class="shots" aria-label="Posts">
+            @for (g of p.posts; track g.src) {
+              <li><figure><img [src]="g.src" [alt]="g.caption" loading="lazy" /><figcaption>{{ g.caption }}</figcaption></figure></li>
+            }
+          </ul>
+        }
         @if (p.gallery?.length) {
           <h3 class="modal__sub">{{ p.galleryTitle ?? 'App screens' }}</h3>
           <ul class="shots" [attr.aria-label]="p.galleryTitle ?? 'App screens'">

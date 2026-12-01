@@ -38,6 +38,8 @@ export interface Project {
   liveLabel?: string;
   /** Extra screenshots shown in the project popup, e.g. app screens. */
   gallery?: { src: string; caption: string }[];
+  /** Single posts (e.g. Instagram feed posts) shown in the project popup. */
+  posts?: { src: string; caption: string }[];
   /** Heading above the gallery; defaults to "App screens". */
   galleryTitle?: string;
   /** Short vertical videos (e.g. Instagram reels) shown in the project popup. */
@@ -57,6 +59,9 @@ export const PROJECTS: Project[] = [
     summary: 'Instagram management for Sanket Arch: posts, reels and the account day to day.',
     details: 'We manage Sanket Arch’s Instagram account end to end, planning and designing posts, creating reels and keeping the feed active.',
     technologies: ['Instagram', 'Social Media Management', 'Post Design', 'Reels'],
+    posts: [
+      { src: 'assets/projects/sanket-arch/post-1.webp', caption: 'Concept to reality: sketch to finished living room' },
+    ],
     galleryTitle: 'Carousel post',
     gallery: [
       { src: 'assets/projects/sanket-arch/carousel-1.webp', caption: 'शयनZONE: bedroom' },
