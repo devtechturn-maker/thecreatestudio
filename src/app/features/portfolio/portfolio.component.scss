@@ -49,7 +49,7 @@
 @media (min-width: 1000px) { .work__grid--posts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .work__grid--screens { grid-template-columns: repeat(6, minmax(0, 1fr)); } .work__grid--reels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .work__grid figure { display: grid; gap: .5rem; }
 .work__grid figcaption { font-size: .8rem; line-height: 1.35; color: var(--text-2); }
-.work__grid video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-strong); background: #000; }
+.work__grid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-strong); background: #000; }
 .work__zoom { display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--bg); cursor: zoom-in; }
 .work__zoom img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
 .work__zoom:hover img, .work__zoom:focus-visible img { transform: scale(1.04); }
