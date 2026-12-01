@@ -73,10 +73,10 @@
           </ul>
         }
         @if (p.gallery?.length) {
-          <h3 class="modal__sub">App screens</h3>
-          <ul class="shots" aria-label="App screenshots">
+          <h3 class="modal__sub">{{ p.galleryTitle ?? 'App screens' }}</h3>
+          <ul class="shots" [attr.aria-label]="p.galleryTitle ?? 'App screens'">
             @for (g of p.gallery; track g.src) {
-              <li><figure><img [src]="g.src" [alt]="g.caption" loading="lazy" width="540" height="1170" /><figcaption>{{ g.caption }}</figcaption></figure></li>
+              <li><figure><img [src]="g.src" [alt]="g.caption" loading="lazy" /><figcaption>{{ g.caption }}</figcaption></figure></li>
             }
           </ul>
         }
