@@ -25,7 +25,7 @@
       @for (p of projects(); track p.slug) {
         <li class="pcard" [class.pcard--tall]="p.size === 'tall'" [class.pcard--wide]="p.size === 'wide'">
           <button type="button" class="pcard__btn" (click)="open(p)" data-cursor="view" [attr.aria-label]="'View project: ' + p.title">
-            <div class="pcard__media">
+            <div class="pcard__media" [class.is-logo]="p.logo">
               <img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" loading="lazy" width="800" height="600" />
               <div class="pcard__overlay" aria-hidden="true"><span class="pcard__view">View Project <app-icon name="arrowUpRight" [size]="18" /></span></div>
             </div>
@@ -50,7 +50,7 @@
   @if (selected(); as p) {
     <div class="modal__box">
       <button type="button" class="modal__close" (click)="close()" aria-label="Close project details"><app-icon name="close" /></button>
-      <div class="modal__media"><img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" width="800" height="600" /></div>
+      <div class="modal__media" [class.is-logo]="p.logo"><img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" width="800" height="600" /></div>
       <div class="modal__body">
         <div class="chips">
           <span class="chip">{{ p.category }}</span>
@@ -58,7 +58,7 @@
         </div>
         <h2 id="modal-title" class="h2">{{ p.title }}</h2>
         <p class="lead">{{ p.summary }}</p>
-        <p class="muted">{{ p.details }}</p>
+        @if (p.details) { <p class="muted">{{ p.details }}</p> }
         @if (p.gallery?.length) {
           <h3 class="modal__sub">App screens</h3>
           <ul class="shots" aria-label="App screenshots">
@@ -67,10 +67,12 @@
             }
           </ul>
         }
-        <h3 class="modal__sub">Technologies &amp; tools</h3>
-        <ul class="chips">
-          @for (t of p.technologies; track t) { <li class="chip">{{ t }}</li> }
-        </ul>
+        @if (p.technologies.length) {
+          <h3 class="modal__sub">Technologies &amp; tools</h3>
+          <ul class="chips">
+            @for (t of p.technologies; track t) { <li class="chip">{{ t }}</li> }
+          </ul>
+        }
         <div class="btn-row">
           @if (p.liveUrl) {
             <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Visit Live Website <app-icon name="arrowUpRight" [size]="18" /></a>

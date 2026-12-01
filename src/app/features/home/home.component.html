@@ -95,7 +95,7 @@
     <div class="extra__grid">
       @for (p of featured; track p.slug) {
         <a class="project" routerLink="/work" [queryParams]="{ project: p.slug }">
-          <img [src]="p.image" [alt]="p.title" loading="lazy" width="800" height="600" />
+          <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
           <h3>{{ p.title }}</h3>
         </a>
       }

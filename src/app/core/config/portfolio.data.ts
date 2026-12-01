@@ -28,6 +28,8 @@ export interface Project {
   title: string;
   category: PortfolioCategory;
   image: string;
+  /** The image is a logo: shown whole on a white background instead of cropped. */
+  logo?: boolean;
   summary: string;
   details: string;
   technologies: string[];
@@ -40,6 +42,19 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'sanket-arch',
+    title: 'Sanket Arch',
+    category: 'Digital Marketing',
+    image: 'assets/projects/sanket-arch-logo.webp',
+    logo: true,
+    summary: 'Digital marketing for Sanket Arch.',
+    details: '',
+    technologies: [],
+    featured: true,
+    size: 'normal',
+    demo: false,
+  },
   {
     slug: 'society-assets',
     title: 'Society Assets',
@@ -73,7 +88,7 @@ export const PROJECTS: Project[] = [
       { src: 'assets/projects/society-assets/blacklist-warning.jpg', caption: 'Blacklist warning at the gate' },
     ],
     featured: true,
-    size: 'wide',
+    size: 'normal',
     demo: false,
   },
   {
@@ -87,7 +102,7 @@ export const PROJECTS: Project[] = [
     technologies: ['JavaScript (ES6+)', 'JSX', 'styled-components', 'HTML5', 'Sanity', 'GROQ', 'Responsive Website'],
     liveUrl: 'https://shootzone.in/',
     featured: true,
-    size: 'wide',
+    size: 'normal',
     demo: false,
   },
 ];
