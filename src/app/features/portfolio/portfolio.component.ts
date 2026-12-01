@@ -34,6 +34,8 @@ export class PortfolioComponent implements OnDestroy {
     this.filter() === 'All Projects' ? PROJECTS : PROJECTS.filter((p) => p.category === this.filter()),
   );
   protected readonly count = (c: string) => (c === 'All Projects' ? PROJECTS.length : PROJECTS.filter((p) => p.category === c).length);
+  /** Image shown full size over the project popup. */
+  protected readonly zoom = signal<{ src: string; caption: string } | null>(null);
   protected readonly selected = computed<Project | undefined>(() => PROJECTS.find((p) => p.slug === this.project()));
 
   constructor() {
@@ -69,8 +71,17 @@ export class PortfolioComponent implements OnDestroy {
   }
 
   close(): void {
+    this.zoom.set(null);
     this.router.navigate([], { queryParams: { project: null }, queryParamsHandling: 'merge' });
     setTimeout(() => this.lastFocus?.focus());
+  }
+
+  /** Escape closes the enlarged image first, then the popup. */
+  onCancel(e: Event): void {
+    if (!this.zoom()) return;
+    e.preventDefault(); // on keydown this also stops the browser closing the popup
+    e.stopPropagation();
+    this.zoom.set(null);
   }
 
   onBackdrop(e: MouseEvent): void {

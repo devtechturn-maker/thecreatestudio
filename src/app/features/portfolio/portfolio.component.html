@@ -45,12 +45,17 @@
   </div>
 </section>
 
-<dialog #dialog class="modal" aria-labelledby="modal-title" (close)="selected() && close()" (click)="onBackdrop($event)">
+<dialog #dialog class="modal" aria-labelledby="modal-title" (close)="selected() && close()" (cancel)="onCancel($event)" (keydown.escape)="onCancel($event)" (click)="onBackdrop($event)">
   @if (selected(); as p) {
-    <div class="modal__box">
+    <div class="modal__bar">
       <button type="button" class="modal__close" (click)="close()" aria-label="Close project details"><app-icon name="close" /></button>
-      <div class="modal__media" [class.is-logo]="p.logo"><img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" width="800" height="600" /></div>
-      <div class="modal__body">
+    </div>
+
+    <header class="modal__hero">
+      <div class="modal__media" [class.is-logo]="p.logo">
+        <img [src]="p.image" [alt]="p.title + (p.logo ? ' logo' : ' — preview')" width="800" height="600" />
+      </div>
+      <div class="modal__intro">
         <div class="chips">
           <span class="chip">{{ p.category }}</span>
           @if (p.demo) { <span class="chip chip--demo">Demo project</span> }
@@ -58,38 +63,8 @@
         <h2 id="modal-title" class="h2">{{ p.title }}</h2>
         <p class="lead">{{ p.summary }}</p>
         @if (p.details) { <p class="muted">{{ p.details }}</p> }
-        @if (p.reels?.length) {
-          <h3 class="modal__sub">Reels</h3>
-          <ul class="shots shots--reels" aria-label="Reels">
-            @for (r of p.reels; track r.src) {
-              <li>
-                <figure>
-                  <video [src]="r.src" [poster]="r.poster" controls playsinline preload="none" width="720" height="1280" [attr.aria-label]="r.caption"></video>
-                  <figcaption>{{ r.caption }}</figcaption>
-                </figure>
-              </li>
-            }
-          </ul>
-        }
-        @if (p.posts?.length) {
-          <h3 class="modal__sub">Posts</h3>
-          <ul class="shots" aria-label="Posts">
-            @for (g of p.posts; track g.src) {
-              <li><figure><img [src]="g.src" [alt]="g.caption" loading="lazy" /><figcaption>{{ g.caption }}</figcaption></figure></li>
-            }
-          </ul>
-        }
-        @if (p.gallery?.length) {
-          <h3 class="modal__sub">{{ p.galleryTitle ?? 'App screens' }}</h3>
-          <ul class="shots" [attr.aria-label]="p.galleryTitle ?? 'App screens'">
-            @for (g of p.gallery; track g.src) {
-              <li><figure><img [src]="g.src" [alt]="g.caption" loading="lazy" /><figcaption>{{ g.caption }}</figcaption></figure></li>
-            }
-          </ul>
-        }
         @if (p.technologies.length) {
-          <h3 class="modal__sub">Technologies &amp; tools</h3>
-          <ul class="chips">
+          <ul class="chips modal__tags" aria-label="Technologies and tools">
             @for (t of p.technologies; track t) { <li class="chip">{{ t }}</li> }
           </ul>
         }
@@ -100,7 +75,53 @@
           <a routerLink="/contact" class="btn btn--primary">Start a Similar Project <app-icon name="arrow" [size]="18" /></a>
         </div>
       </div>
-    </div>
+    </header>
+
+    @if (p.reels?.length) {
+      <section class="work" aria-labelledby="work-reels">
+        <h3 id="work-reels" class="work__title">Reels <span>{{ p.reels!.length }}</span></h3>
+        <ul class="work__grid work__grid--reels">
+          @for (r of p.reels; track r.src) {
+            <li>
+              <figure>
+                <video [src]="r.src" [poster]="r.poster" controls playsinline preload="none" width="720" height="1280" [attr.aria-label]="r.caption"></video>
+                <figcaption>{{ r.caption }}</figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @if (p.posts?.length) {
+      <section class="work" aria-labelledby="work-posts">
+        <h3 id="work-posts" class="work__title">Posts <span>{{ p.posts!.length }}</span></h3>
+        <ul class="work__grid work__grid--posts">
+          @for (g of p.posts; track g.src) {
+            <li><figure><button type="button" class="work__zoom" (click)="zoom.set(g)" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
+          }
+        </ul>
+      </section>
+    }
+    @if (p.gallery?.length) {
+      <section class="work" aria-labelledby="work-gallery">
+        <h3 id="work-gallery" class="work__title">{{ p.galleryTitle ?? 'App screens' }} <span>{{ p.gallery!.length }}</span></h3>
+        <ul class="work__grid" [class.work__grid--posts]="p.galleryTitle" [class.work__grid--screens]="!p.galleryTitle">
+          @for (g of p.gallery; track g.src) {
+            <li><figure><button type="button" class="work__zoom" (click)="zoom.set(g)" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (zoom(); as z) {
+      <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="z.caption" (click)="zoom.set(null)">
+        <figure (click)="$event.stopPropagation()">
+          <img [src]="z.src" [alt]="z.caption" />
+          <figcaption>{{ z.caption }}</figcaption>
+        </figure>
+        <button type="button" class="modal__close viewer__close" (click)="zoom.set(null)" aria-label="Close image"><app-icon name="close" /></button>
+      </div>
+    }
   }
 </dialog>
 
