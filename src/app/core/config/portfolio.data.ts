@@ -34,6 +34,8 @@ export interface Project {
   details: string;
   technologies: string[];
   liveUrl?: string;
+  /** Button text for liveUrl; defaults to "Visit Live Website". */
+  liveLabel?: string;
   /** Extra screenshots shown in the project popup, e.g. app screens. */
   gallery?: { src: string; caption: string }[];
   /** Short vertical videos (e.g. Instagram reels) shown in the project popup. */
@@ -57,6 +59,8 @@ export const PROJECTS: Project[] = [
       { src: 'assets/projects/sanket-arch/reel-1.mp4', poster: 'assets/projects/sanket-arch/reel-1.jpg', caption: 'Design expo walkthrough' },
       { src: 'assets/projects/sanket-arch/reel-2.mp4', poster: 'assets/projects/sanket-arch/reel-2.jpg', caption: 'ACE 2026 highlights' },
     ],
+    liveUrl: 'https://www.instagram.com/sanket.arch/',
+    liveLabel: 'View on Instagram',
     featured: true,
     size: 'normal',
     demo: false,

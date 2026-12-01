@@ -88,7 +88,7 @@
         }
         <div class="btn-row">
           @if (p.liveUrl) {
-            <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Visit Live Website <app-icon name="arrowUpRight" [size]="18" /></a>
+            <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">{{ p.liveLabel ?? 'Visit Live Website' }} <app-icon name="arrowUpRight" [size]="18" /></a>
           }
           <a routerLink="/contact" class="btn btn--primary">Start a Similar Project <app-icon name="arrow" [size]="18" /></a>
         </div>
