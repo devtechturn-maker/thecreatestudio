@@ -15,11 +15,7 @@
 .pcard__btn { display: grid; gap: 1.1rem; width: 100%; text-align: left; }
 .pcard__media { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4/3; background: var(--bg-2); }
 .pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .6s; }
-.pcard__overlay { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, transparent, rgba(6,45,52,.75)); opacity: 0; transition: opacity .5s; }
-.pcard__view { display: inline-flex; gap: .5rem; align-items: center; padding: .8rem 1.3rem; border-radius: 99px; background: #fff; color: #111; font-family: var(--f-alt); font-weight: 700; transform: translateY(16px); transition: transform .5s var(--ease); }
 .pcard__btn:hover .pcard__media img, .pcard__btn:focus-visible .pcard__media img { transform: scale(1.07); }
-.pcard__btn:hover .pcard__overlay, .pcard__btn:focus-visible .pcard__overlay { opacity: 1; }
-.pcard__btn:hover .pcard__view, .pcard__btn:focus-visible .pcard__view { transform: none; }
 .pcard__info { display: grid; gap: .6rem; }
 .empty { color: var(--text-2); padding: 3rem 0; }
 

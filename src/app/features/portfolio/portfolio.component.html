@@ -24,10 +24,9 @@
     <ul class="grid-work" #grid>
       @for (p of projects(); track p.slug) {
         <li class="pcard" [class.pcard--tall]="p.size === 'tall'" [class.pcard--wide]="p.size === 'wide'">
-          <button type="button" class="pcard__btn" (click)="open(p)" data-cursor="view" [attr.aria-label]="'View project: ' + p.title">
+          <button type="button" class="pcard__btn" (click)="open(p)" [attr.aria-label]="'View project: ' + p.title">
             <div class="pcard__media" [class.is-logo]="p.logo">
               <img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" loading="lazy" width="800" height="600" />
-              <div class="pcard__overlay" aria-hidden="true"><span class="pcard__view">View Project <app-icon name="arrowUpRight" [size]="18" /></span></div>
             </div>
             <div class="pcard__info">
               <div class="chips">
