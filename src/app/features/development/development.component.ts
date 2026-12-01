@@ -7,6 +7,7 @@ import { CtaSectionComponent } from '../../shared/components/cta-section.compone
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { MagneticDirective } from '../../shared/directives/magnetic.directive';
 import { ParallaxDirective } from '../../shared/directives/parallax.directive';
+import { TileArtComponent } from './tile-art.component';
 import { MotionService } from '../../core/services/motion.service';
 import { DEV_PROCESS, DEV_SERVICES, TECH_STACK } from '../../core/config/services.data';
 
@@ -16,7 +17,7 @@ const CONTACT_MAP: Record<string, string> = {
 
 @Component({
   selector: 'app-development',
-  imports: [RouterLink, IconComponent, CtaSectionComponent, RevealDirective, MagneticDirective, ParallaxDirective],
+  imports: [RouterLink, IconComponent, CtaSectionComponent, RevealDirective, MagneticDirective, ParallaxDirective, TileArtComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   <section class="page-hero" aria-labelledby="dev-title">
@@ -74,6 +75,7 @@ const CONTACT_MAP: Record<string, string> = {
           <ul class="panel__grid">
             @for (it of g.items; track it; let j = $index) {
               <li class="tile" [style.animation-delay]="j * 50 + 'ms'">
+                <app-tile-art [name]="it" />
                 <span class="tile__no">{{ (j + 1).toString().padStart(2, '0') }}</span>
                 <span class="tile__name">{{ it }}</span>
                 <app-icon name="arrowUpRight" [size]="18" />
@@ -168,12 +170,13 @@ const CONTACT_MAP: Record<string, string> = {
     .panel__grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .panel__grid { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1100px) { .panel__grid { grid-template-columns: repeat(4, 1fr); } }
-    .tile { display: grid; gap: 2.5rem; padding: 1.5rem; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-2); position: relative; animation: in .6s var(--ease) both; transition: border-color .4s, transform .4s var(--ease), background .4s; }
+    .tile { display: grid; gap: .9rem; padding: .9rem .9rem 1.25rem; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-2); position: relative; animation: in .6s var(--ease) both; transition: border-color .4s, transform .4s var(--ease), background .4s; }
     .tile:hover { border-color: rgba(254,225,25,.5); transform: translateY(-4px); background: var(--teal-card); }
-    .tile app-icon { position: absolute; top: 1.4rem; right: 1.4rem; color: var(--text-2); transition: transform .4s var(--ease), color .4s; }
-    .tile:hover app-icon { color: var(--purple); transform: translate(3px, -3px); }
-    .tile__no { font-family: var(--f-display); color: var(--purple); font-size: .85rem; }
-    .tile__name { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -.02em; }
+    .tile > app-icon { position: absolute; top: 1.4rem; right: 1.4rem; z-index: 1; padding: 5px; border-radius: 50%; background: rgba(6,45,52,.8); color: var(--text-2); transition: transform .4s var(--ease), color .4s; }
+    .tile:hover > app-icon { color: var(--purple); transform: translate(3px, -3px); }
+    app-tile-art { margin-bottom: .2rem; }
+    .tile__no { padding-inline: .4rem; font-family: var(--f-display); color: var(--purple); font-size: .85rem; }
+    .tile__name { padding-inline: .4rem; font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -.02em; }
     .panel > .btn { justify-self: start; max-width: 100%; height: auto; min-height: var(--h); padding-block: .6rem; white-space: normal; }
     .panel { min-width: 0; }
     @keyframes in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
