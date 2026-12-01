@@ -30,6 +30,17 @@
 /* height: auto overrides the video tag height attribute, so the reel keeps its 9:16 shape */
 .grid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-strong); background: #000; }
 
+.designs { display: grid; gap: clamp(.75rem, 1.5vw, 1.25rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .designs__wide { grid-column: 1 / -1; } }
+.designs figure { display: grid; gap: .6rem; }
+.designs__media { aspect-ratio: 3 / 2; }
+.designs__wide .designs__media { aspect-ratio: 3 / 1; }
+.designs .designs__media img { width: 100%; height: 100%; object-fit: cover; }
+.designs__media.is-logo { background: #fff; }
+.designs .designs__media.is-logo img { object-fit: contain; padding: 4%; }
+.designs figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; font-size: .9rem; color: var(--text-2); }
+.designs figcaption b { color: var(--text); font-family: var(--f-alt); }
+
 .zoom { display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--bg); cursor: zoom-in; }
 .zoom img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
 .zoom:hover img, .zoom:focus-visible img { transform: scale(1.04); }

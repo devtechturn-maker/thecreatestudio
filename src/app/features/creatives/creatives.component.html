@@ -23,6 +23,7 @@
     </div>
 
     @for (c of clients; track c.id) {
+      @if (clientVisible(c)) {
       <article class="client" [attr.aria-labelledby]="'client-' + c.id">
         <header class="client__head">
           <img class="client__logo" [src]="c.logo" [alt]="c.name + ' logo'" width="96" height="96" />
@@ -74,6 +75,30 @@
             </section>
           }
         }
+      </article>
+      }
+    }
+
+    @if (show('Designs') && designs.length) {
+      <article class="client" aria-labelledby="one-time-designs">
+        <header class="client__head">
+          <div class="client__name">
+            <h2 id="one-time-designs" class="h3">One-time designs</h2>
+            <p class="muted">Logos, posters and banners made as single projects for brands.</p>
+          </div>
+        </header>
+        <ul class="designs">
+          @for (d of designs; track d.src) {
+            <li [class.designs__wide]="d.wide">
+              <figure>
+                <button type="button" class="zoom designs__media" [class.is-logo]="d.logo" (click)="zoom.set(d)" [attr.aria-label]="'Enlarge: ' + d.caption">
+                  <img [src]="d.src" [alt]="d.caption" loading="lazy" />
+                </button>
+                <figcaption><b>{{ d.client }}</b> <span>{{ d.type }}</span></figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
       </article>
     }
   </div>

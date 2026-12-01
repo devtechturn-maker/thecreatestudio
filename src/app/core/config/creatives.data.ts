@@ -25,6 +25,22 @@ export interface CreativeClient {
   carousels: { title: string; slides: CreativeImage[] }[];
 }
 
+/** One-time design jobs (logos, posters, banners) — not ongoing account management. */
+export interface OneTimeDesign extends CreativeImage {
+  client: string;
+  type: string;
+  /** Show the whole image on white instead of cropping (logos). */
+  logo?: boolean;
+  /** Very wide artwork (e.g. a banner) spans the full row. */
+  wide?: boolean;
+}
+
+export const ONE_TIME_DESIGNS: OneTimeDesign[] = [
+  { client: 'Shyamal', type: 'Launch poster', src: 'assets/projects/designs/shyamal-coming-soon.webp', caption: 'Shyamal: “Coming soon” launch poster' },
+  { client: 'ARS', type: 'Logo design', src: 'assets/projects/designs/ars-logo.webp', caption: 'ARS: logo for a clothing brand', logo: true },
+  { client: 'Chaitrak', type: 'Brand banner', src: 'assets/projects/designs/chaitrak-banner.webp', caption: 'Chaitrak: brand banner', wide: true },
+];
+
 export const CREATIVE_CLIENTS: CreativeClient[] = [
   {
     id: 'sanket-arch',
