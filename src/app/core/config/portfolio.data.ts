@@ -36,6 +36,8 @@ export interface Project {
   liveUrl?: string;
   /** Extra screenshots shown in the project popup, e.g. app screens. */
   gallery?: { src: string; caption: string }[];
+  /** Short vertical videos (e.g. Instagram reels) shown in the project popup. */
+  reels?: { src: string; poster: string; caption: string }[];
   featured?: boolean;
   size?: 'tall' | 'wide' | 'normal';
   demo: boolean;
@@ -51,6 +53,10 @@ export const PROJECTS: Project[] = [
     summary: 'Instagram management for Sanket Arch: posts, reels and the account day to day.',
     details: 'We manage Sanket Arch’s Instagram account end to end, planning and designing posts, creating reels and keeping the feed active.',
     technologies: ['Instagram', 'Social Media Management', 'Post Design', 'Reels'],
+    reels: [
+      { src: 'assets/projects/sanket-arch/reel-1.mp4', poster: 'assets/projects/sanket-arch/reel-1.jpg', caption: 'Design expo walkthrough' },
+      { src: 'assets/projects/sanket-arch/reel-2.mp4', poster: 'assets/projects/sanket-arch/reel-2.jpg', caption: 'ACE 2026 highlights' },
+    ],
     featured: true,
     size: 'normal',
     demo: false,

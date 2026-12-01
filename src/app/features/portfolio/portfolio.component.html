@@ -59,6 +59,19 @@
         <h2 id="modal-title" class="h2">{{ p.title }}</h2>
         <p class="lead">{{ p.summary }}</p>
         @if (p.details) { <p class="muted">{{ p.details }}</p> }
+        @if (p.reels?.length) {
+          <h3 class="modal__sub">Reels</h3>
+          <ul class="shots shots--reels" aria-label="Reels">
+            @for (r of p.reels; track r.src) {
+              <li>
+                <figure>
+                  <video [src]="r.src" [poster]="r.poster" controls playsinline preload="none" width="720" height="1280" [attr.aria-label]="r.caption"></video>
+                  <figcaption>{{ r.caption }}</figcaption>
+                </figure>
+              </li>
+            }
+          </ul>
+        }
         @if (p.gallery?.length) {
           <h3 class="modal__sub">App screens</h3>
           <ul class="shots" aria-label="App screenshots">

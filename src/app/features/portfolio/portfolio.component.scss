@@ -35,6 +35,8 @@
 .shots { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; scrollbar-width: thin; }
 .shots li { flex: none; width: 150px; scroll-snap-align: start; }
 .shots img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-strong); }
+.shots--reels li { width: 200px; }
+.shots video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 1px solid var(--line-strong); background: #000; }
 .shots figcaption { margin-top: .4rem; font-size: .75rem; line-height: 1.3; color: var(--text-2); }
 /* Logos: whole image on white, never cropped */
 .pcard__media.is-logo, .modal__media.is-logo { background: #fff; }
