@@ -52,6 +52,7 @@ export class FooterComponent {
     { path: '/digital-marketing', label: 'Digital marketing' },
     { path: '/development', label: 'Websites & apps' },
     { path: '/work', label: 'Our work' },
+    { path: '/portfolio', label: 'Portfolio' },
     { path: '/contact', label: 'Contact' },
     { path: '/privacy-policy', label: 'Privacy' },
     { path: '/terms', label: 'Terms' },

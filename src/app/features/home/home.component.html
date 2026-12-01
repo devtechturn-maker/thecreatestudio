@@ -94,10 +94,17 @@
     <h2 id="featured-title" class="title">Selected work</h2>
     <div class="extra__grid">
       @for (p of featured; track p.slug) {
-        <a class="project" routerLink="/work" [queryParams]="{ project: p.slug }">
-          <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
-          <h3>{{ p.title }}</h3>
-        </a>
+        @if (p.cardLink) {
+          <a class="project" [href]="p.cardLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.title + ' on Instagram (opens in a new tab)'">
+            <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
+            <h3>{{ p.title }}</h3>
+          </a>
+        } @else {
+          <a class="project" routerLink="/work" [queryParams]="{ project: p.slug }">
+            <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
+            <h3>{{ p.title }}</h3>
+          </a>
+        }
       }
     </div>
   </section>

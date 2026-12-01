@@ -24,19 +24,15 @@
     <ul class="grid-work" #grid>
       @for (p of projects(); track p.slug) {
         <li class="pcard" [class.pcard--tall]="p.size === 'tall'" [class.pcard--wide]="p.size === 'wide'">
-          <button type="button" class="pcard__btn" (click)="open(p)" [attr.aria-label]="'View project: ' + p.title">
-            <div class="pcard__media" [class.is-logo]="p.logo">
-              <img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" loading="lazy" width="800" height="600" />
-            </div>
-            <div class="pcard__info">
-              <div class="chips">
-                <span class="chip">{{ p.category }}</span>
-                @if (p.demo) { <span class="chip chip--demo">Demo</span> }
-              </div>
-              <h2 class="h4">{{ p.title }}</h2>
-              <p class="muted">{{ p.summary }}</p>
-            </div>
-          </button>
+          @if (p.cardLink) {
+            <a class="pcard__btn" [href]="p.cardLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.title + ' on Instagram (opens in a new tab)'">
+              <ng-container *ngTemplateOutlet="cardBody; context: { $implicit: p }" />
+            </a>
+          } @else {
+            <button type="button" class="pcard__btn" (click)="open(p)" [attr.aria-label]="'View project: ' + p.title">
+              <ng-container *ngTemplateOutlet="cardBody; context: { $implicit: p }" />
+            </button>
+          }
         </li>
       } @empty {
         <li class="empty">No projects in this category yet — check back soon.</li>
@@ -44,6 +40,20 @@
     </ul>
   </div>
 </section>
+
+<ng-template #cardBody let-p>
+  <div class="pcard__media" [class.is-logo]="p.logo">
+    <img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" loading="lazy" width="800" height="600" />
+  </div>
+  <div class="pcard__info">
+    <div class="chips">
+      <span class="chip">{{ p.category }}</span>
+      @if (p.demo) { <span class="chip chip--demo">Demo</span> }
+    </div>
+    <h2 class="h4">{{ p.title }}</h2>
+    <p class="muted">{{ p.summary }}</p>
+  </div>
+</ng-template>
 
 <dialog #dialog class="modal" aria-labelledby="modal-title" (close)="selected() && close()" (cancel)="onCancel($event)" (keydown.escape)="onCancel($event)" (click)="onBackdrop($event)">
   @if (selected(); as p) {

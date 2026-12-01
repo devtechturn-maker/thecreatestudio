@@ -1,0 +1,92 @@
+<section class="page-hero" aria-labelledby="creatives-title">
+  <div class="blob blob--purple float" style="width:440px;height:440px;top:-12%;right:-6%" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow" appReveal="fade">Portfolio</p>
+    <h1 id="creatives-title" class="display-l" appReveal="mask">
+      <span class="line"><span>Reels, posts</span></span>
+      <span class="line"><span class="grad-text">&amp; carousels.</span></span>
+    </h1>
+    <p class="lead" appReveal>Social media content we plan, design and publish for our clients.</p>
+  </div>
+</section>
+
+<section class="section creatives" aria-label="Social media portfolio">
+  <div class="container">
+    <div class="filters" role="group" aria-label="Filter by content type">
+      @for (f of filters; track f) {
+        @if (f === 'All' || totals()[f]) {
+          <button type="button" [class.is-active]="filter() === f" [attr.aria-pressed]="filter() === f" (click)="filter.set(f)">
+            {{ f }} <sup>{{ totals()[f] }}</sup>
+          </button>
+        }
+      }
+    </div>
+
+    @for (c of clients; track c.id) {
+      <article class="client" [attr.aria-labelledby]="'client-' + c.id">
+        <header class="client__head">
+          <img class="client__logo" [src]="c.logo" [alt]="c.name + ' logo'" width="96" height="96" />
+          <div class="client__name">
+            <h2 [id]="'client-' + c.id" class="h3">{{ c.name }}</h2>
+            <p class="muted">{{ c.handle }}</p>
+          </div>
+          <a class="btn btn--ghost btn--sm" [href]="c.instagram" target="_blank" rel="noopener noreferrer">
+            <app-icon name="instagram" [size]="18" /> View on Instagram
+          </a>
+        </header>
+
+        @if (show('Reels') && c.reels.length) {
+          <section class="group" [attr.aria-label]="c.name + ' reels'">
+            <h3 class="group__title">Reels <span>{{ c.reels.length }}</span></h3>
+            <ul class="grid grid--reels">
+              @for (r of c.reels; track r.src) {
+                <li>
+                  <figure>
+                    <video [src]="r.src" [poster]="r.poster" controls playsinline preload="none" width="720" height="1280" [attr.aria-label]="r.caption"></video>
+                    <figcaption>{{ r.caption }}</figcaption>
+                  </figure>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (show('Posts') && c.posts.length) {
+          <section class="group" [attr.aria-label]="c.name + ' posts'">
+            <h3 class="group__title">Posts <span>{{ c.posts.length }}</span></h3>
+            <ul class="grid grid--posts">
+              @for (g of c.posts; track g.src) {
+                <li><figure><button type="button" class="zoom" (click)="zoom.set(g)" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (show('Carousels')) {
+          @for (k of c.carousels; track k.title) {
+            <section class="group" [attr.aria-label]="c.name + ' carousel: ' + k.title">
+              <h3 class="group__title">Carousel · {{ k.title }} <span>{{ k.slides.length }} slides</span></h3>
+              <ul class="grid grid--posts">
+                @for (g of k.slides; track g.src) {
+                  <li><figure><button type="button" class="zoom" (click)="zoom.set(g)" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      </article>
+    }
+  </div>
+</section>
+
+@if (zoom(); as z) {
+  <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="z.caption" (click)="zoom.set(null)">
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="z.src" [alt]="z.caption" />
+      <figcaption>{{ z.caption }}</figcaption>
+    </figure>
+    <button type="button" class="viewer__close" (click)="zoom.set(null)" aria-label="Close image"><app-icon name="close" /></button>
+  </div>
+}
+
+<app-cta-section [lines]="['Want content', 'like this?']" text="Tell us about your brand and we'll plan posts and reels that fit it." button="Start Your Project" />

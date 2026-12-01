@@ -58,7 +58,16 @@ const siteRoutes: Routes = [
       },
     },
   },
-  { path: 'portfolio', redirectTo: 'work' },
+  {
+    path: 'portfolio',
+    loadComponent: () => import('./features/creatives/creatives.component').then((m) => m.CreativesComponent),
+    data: {
+      seo: {
+        title: 'Portfolio',
+        description: 'Instagram reels, posts and carousels created by TheCreateStudio for our clients.',
+      },
+    },
+  },
   {
     path: 'contact',
     loadComponent: () => import('./features/contact/contact.component').then((m) => m.ContactComponent),

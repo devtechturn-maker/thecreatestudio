@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, effect, inject, input, signal, viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/components/icon.component';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
@@ -10,7 +11,7 @@ import { PORTFOLIO_CATEGORIES, PROJECTS, PortfolioCategory, Project } from '../.
 
 @Component({
   selector: 'app-portfolio',
-  imports: [RouterLink, IconComponent, CtaSectionComponent, RevealDirective],
+  imports: [RouterLink, NgTemplateOutlet, IconComponent, CtaSectionComponent, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './portfolio.component.html',
   styleUrl: './portfolio.component.scss',

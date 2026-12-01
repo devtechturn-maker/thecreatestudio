@@ -36,6 +36,8 @@ export interface Project {
   liveUrl?: string;
   /** Button text for liveUrl; defaults to "Visit Live Website". */
   liveLabel?: string;
+  /** When set, the card opens this link in a new tab instead of the details popup. */
+  cardLink?: string;
   /** Extra screenshots shown in the project popup, e.g. app screens. */
   gallery?: { src: string; caption: string }[];
   /** Single posts (e.g. Instagram feed posts) shown in the project popup. */
@@ -59,23 +61,9 @@ export const PROJECTS: Project[] = [
     summary: 'Instagram management for Sanket Arch: posts, reels and the account day to day.',
     details: 'We manage Sanket Arch’s Instagram account end to end, planning and designing posts, creating reels and keeping the feed active.',
     technologies: ['Instagram', 'Social Media Management', 'Post Design', 'Reels'],
-    posts: [
-      { src: 'assets/projects/sanket-arch/post-1.webp', caption: 'Concept to reality: sketch to finished living room' },
-    ],
-    galleryTitle: 'Carousel post',
-    gallery: [
-      { src: 'assets/projects/sanket-arch/carousel-1.webp', caption: 'शयनZONE: bedroom' },
-      { src: 'assets/projects/sanket-arch/carousel-2.webp', caption: 'KITCHENगृह: kitchen' },
-      { src: 'assets/projects/sanket-arch/carousel-3.webp', caption: 'नूरROOM: bedroom and dressing area' },
-      { src: 'assets/projects/sanket-arch/carousel-4.webp', caption: 'FOOD परिसर: dining area' },
-      { src: 'assets/projects/sanket-arch/carousel-5.webp', caption: 'बैठकROOM: living room' },
-    ],
-    reels: [
-      { src: 'assets/projects/sanket-arch/reel-1.mp4', poster: 'assets/projects/sanket-arch/reel-1.jpg', caption: 'Design expo walkthrough' },
-      { src: 'assets/projects/sanket-arch/reel-2.mp4', poster: 'assets/projects/sanket-arch/reel-2.jpg', caption: 'ACE 2026 highlights' },
-    ],
     liveUrl: 'https://www.instagram.com/sanket.arch/',
     liveLabel: 'View on Instagram',
+    cardLink: 'https://www.instagram.com/sanket.arch/',
     featured: true,
     size: 'normal',
     demo: false,
