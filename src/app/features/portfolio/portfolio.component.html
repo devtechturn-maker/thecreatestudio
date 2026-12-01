@@ -25,7 +25,7 @@
       @for (p of projects(); track p.slug) {
         <li class="pcard" [class.pcard--tall]="p.size === 'tall'" [class.pcard--wide]="p.size === 'wide'">
           @if (p.cardLink) {
-            <a class="pcard__btn" [href]="p.cardLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.title + ' on Instagram (opens in a new tab)'">
+            <a class="pcard__btn" [href]="p.cardLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.title + ' (opens in a new tab)'">
               <ng-container *ngTemplateOutlet="cardBody; context: { $implicit: p }" />
             </a>
           } @else {

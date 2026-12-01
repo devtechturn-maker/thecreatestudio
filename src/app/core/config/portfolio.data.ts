@@ -78,6 +78,7 @@ export const PROJECTS: Project[] = [
       'One app for the chairman, committee, members and security guards. Societies raise monthly maintenance bills, record cash and online payments, track income and expenses, and email PDF reports. Members pay dues, raise complaints, vote in AGMs and create guest passes, while guards manage visitors at the gate.',
     technologies: ['React Native', 'Angular', 'Java', 'Spring Boot', 'Android App', 'PDF Reports'],
     liveUrl: 'https://societyassets.in/',
+    cardLink: 'https://societyassets.in/',
     gallery: [
       { src: 'assets/projects/society-assets/chairman-dashboard.jpg', caption: 'Chairman dashboard with collections, dues and balances' },
       { src: 'assets/projects/society-assets/monthly-bills.jpg', caption: 'Monthly maintenance bills, paid and unpaid' },
@@ -114,6 +115,7 @@ export const PROJECTS: Project[] = [
       'An elegant, image-first website that shows ShootZone’s wedding work through galleries and couple stories, with an enquiry form and WhatsApp chat so couples can book their date.',
     technologies: ['JavaScript (ES6+)', 'JSX', 'styled-components', 'HTML5', 'Sanity', 'GROQ', 'Responsive Website'],
     liveUrl: 'https://shootzone.in/',
+    cardLink: 'https://shootzone.in/',
     featured: true,
     size: 'normal',
     demo: false,
