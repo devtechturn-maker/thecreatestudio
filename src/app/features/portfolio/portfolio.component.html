@@ -60,6 +60,14 @@
         <h2 id="modal-title" class="h2">{{ p.title }}</h2>
         <p class="lead">{{ p.summary }}</p>
         <p class="muted">{{ p.details }}</p>
+        @if (p.gallery?.length) {
+          <h3 class="modal__sub">App screens</h3>
+          <ul class="shots" aria-label="App screenshots">
+            @for (g of p.gallery; track g.src) {
+              <li><figure><img [src]="g.src" [alt]="g.caption" loading="lazy" width="540" height="1170" /><figcaption>{{ g.caption }}</figcaption></figure></li>
+            }
+          </ul>
+        }
         <h3 class="modal__sub">Technologies &amp; tools</h3>
         <ul class="chips">
           @for (t of p.technologies; track t) { <li class="chip">{{ t }}</li> }

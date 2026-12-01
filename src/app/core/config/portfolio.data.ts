@@ -33,12 +33,39 @@ export interface Project {
   details: string;
   technologies: string[];
   liveUrl?: string;
+  /** Extra screenshots shown in the project popup, e.g. app screens. */
+  gallery?: { src: string; caption: string }[];
   featured?: boolean;
   size?: 'tall' | 'wide' | 'normal';
   demo: boolean;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'society-assets',
+    title: 'Society Assets',
+    category: 'Mobile Applications',
+    image: 'assets/projects/society-assets/cover.jpg',
+    summary: 'Society management app for housing societies: maintenance, accounts, members and gate security.',
+    details:
+      'One app for the chairman, committee, members and security guards. Societies raise monthly maintenance bills, record cash and online payments, track income and expenses, and email PDF reports. Members pay dues, raise complaints, vote in AGMs and create guest passes, while guards manage visitors at the gate.',
+    technologies: ['Android App', 'Maintenance Billing', 'Income & Expenses', 'PDF Reports', 'AGM Voting', 'Gate Security', 'Website'],
+    liveUrl: 'https://societyassets.in/',
+    gallery: [
+      { src: 'assets/projects/society-assets/chairman-dashboard.jpg', caption: 'Chairman dashboard with collections, dues and balances' },
+      { src: 'assets/projects/society-assets/monthly-bills.jpg', caption: 'Monthly maintenance bills, paid and unpaid' },
+      { src: 'assets/projects/society-assets/income-expenses.jpg', caption: 'Income and expenses with cash and online entries' },
+      { src: 'assets/projects/society-assets/member-pay.jpg', caption: 'Member home: pay maintenance and read notices' },
+      { src: 'assets/projects/society-assets/agm-voting.jpg', caption: 'AGM quorum and resolution voting' },
+      { src: 'assets/projects/society-assets/committee-tasks.jpg', caption: 'Committee tasks' },
+      { src: 'assets/projects/society-assets/guest-pass.jpg', caption: 'One-time guest pass code' },
+      { src: 'assets/projects/society-assets/gate-dashboard.jpg', caption: 'Security guard gate dashboard' },
+      { src: 'assets/projects/society-assets/sos.jpg', caption: 'SOS alert to security and office' },
+    ],
+    featured: true,
+    size: 'wide',
+    demo: false,
+  },
   {
     slug: 'shootzone',
     title: 'ShootZone Photography',
