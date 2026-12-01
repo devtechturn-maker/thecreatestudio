@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     summary: 'Society management app for housing societies: maintenance, accounts, members and gate security.',
     details:
       'One app for the chairman, committee, members and security guards. Societies raise monthly maintenance bills, record cash and online payments, track income and expenses, and email PDF reports. Members pay dues, raise complaints, vote in AGMs and create guest passes, while guards manage visitors at the gate.',
-    technologies: ['Android App', 'Maintenance Billing', 'Income & Expenses', 'PDF Reports', 'AGM Voting', 'Gate Security', 'Website'],
+    technologies: ['React Native', 'Angular', 'Java', 'Spring Boot', 'Android App', 'PDF Reports'],
     liveUrl: 'https://societyassets.in/',
     gallery: [
       { src: 'assets/projects/society-assets/chairman-dashboard.jpg', caption: 'Chairman dashboard with collections, dues and balances' },
