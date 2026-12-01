@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     summary: 'Portfolio website for a wedding photography studio in Ahmedabad.',
     details:
       'An elegant, image-first website that shows ShootZone’s wedding work through galleries and couple stories, with an enquiry form and WhatsApp chat so couples can book their date.',
-    technologies: ['Responsive Website', 'Photo Galleries', 'Wedding Stories', 'Enquiry Form', 'WhatsApp Chat'],
+    technologies: ['JavaScript (ES6+)', 'JSX', 'styled-components', 'HTML5', 'Sanity', 'GROQ', 'Responsive Website'],
     liveUrl: 'https://shootzone.in/',
     featured: true,
     size: 'wide',
