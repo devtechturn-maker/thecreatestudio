@@ -25,7 +25,10 @@ export class PortfolioComponent implements OnDestroy {
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
   private lastFocus: HTMLElement | null = null;
 
-  protected readonly categories: ('All Projects' | PortfolioCategory)[] = ['All Projects', ...PORTFOLIO_CATEGORIES];
+  protected readonly categories: ('All Projects' | PortfolioCategory)[] = [
+    'All Projects',
+    ...PORTFOLIO_CATEGORIES.filter((c) => PROJECTS.some((p) => p.category === c)), // hide empty filters
+  ];
   protected readonly filter = signal<'All Projects' | PortfolioCategory>('All Projects');
   protected readonly projects = computed(() =>
     this.filter() === 'All Projects' ? PROJECTS : PROJECTS.filter((p) => p.category === this.filter()),
