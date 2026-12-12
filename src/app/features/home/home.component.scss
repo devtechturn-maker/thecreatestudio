@@ -19,7 +19,8 @@
   transform: translate(4px, 4px); animation: nudge 2.8s ease-in-out infinite;
 }
 @keyframes nudge { 50% { transform: translate(7px, 7px); } }
-.hero__art { width: 100%; max-width: 620px; justify-self: center; }
+.hero__form { width: 100%; max-width: 560px; justify-self: center; margin-top: 1.5rem; isolation: isolate; }
+@media (min-width: 900px) { .hero__form { justify-self: end; margin-top: 0; } }
 
 .chat-wrap { margin-top: clamp(1rem, 5vw, 4.5rem); }
 .chat { display: grid; gap: 1rem; padding: 1.25rem 1rem 1.4rem; border-radius: clamp(26px, 4vw, 48px); background: var(--teal-deep); }

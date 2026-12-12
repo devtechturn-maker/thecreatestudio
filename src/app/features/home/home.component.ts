@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
-import { HeroVisualComponent } from './hero-visual.component';
+import { HeroFormComponent } from './hero-form.component';
 import { MagneticDirective } from '../../shared/directives/magnetic.directive';
 import { CounterDirective } from '../../shared/directives/counter.directive';
 import { MotionService } from '../../core/services/motion.service';
@@ -11,7 +11,7 @@ import { TESTIMONIALS } from '../../core/config/testimonials.data';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CtaSectionComponent, HeroVisualComponent, MagneticDirective, CounterDirective],
+  imports: [RouterLink, CtaSectionComponent, HeroFormComponent, MagneticDirective, CounterDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -85,7 +85,7 @@ export class HomeComponent implements OnDestroy {
         .from('.hero__title .line > span', { yPercent: 115, duration: 1, stagger: 0.12 }, '<.1')
         .from('.hero__text', { y: 18, autoAlpha: 0 }, '<.3')
         .from('.hero__actions > *', { scale: 0.7, autoAlpha: 0, stagger: 0.1, ease: 'back.out(1.8)', clearProps: 'all' }, '<.15')
-        .from('.hero__art [data-pop]', { scale: 0.4, autoAlpha: 0, transformOrigin: '50% 50%', stagger: 0.08, ease: 'back.out(1.6)' }, 0.25);
+        .from('.hero__form', { y: 30, autoAlpha: 0, duration: 0.9, clearProps: 'transform' }, 0.3);
       void this.motion.whenLoaded().then(() => {
         if (!this.destroyed) intro.play();
       });

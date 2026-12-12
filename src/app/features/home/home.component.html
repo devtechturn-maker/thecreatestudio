@@ -11,12 +11,12 @@
     </p>
     <div class="hero__actions">
       <span class="pop">
-        <a routerLink="/contact" class="btn btn--primary pop__btn" appMagnetic [strength]="0.15">Get a free growth plan</a>
+        <button type="button" class="btn btn--primary pop__btn" appMagnetic [strength]="0.15" (click)="heroForm.focusFirst()">Get a free growth plan</button>
       </span>
       <button type="button" class="btn btn--ghost" (click)="toServices()">Our services</button>
     </div>
   </div>
-  <app-hero-visual class="hero__art" />
+  <app-hero-form #heroForm class="hero__form" />
 </section>
 
 <section class="container chat-wrap" aria-label="How we help">
