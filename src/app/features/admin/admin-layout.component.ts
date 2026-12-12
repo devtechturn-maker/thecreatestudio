@@ -16,6 +16,7 @@ import { AuthService } from '../../core/api/auth.service';
           <nav aria-label="Admin">
             <a routerLink="/admin/proposals" routerLinkActive="is-active">Proposals</a>
             <a routerLink="/admin/payments" routerLinkActive="is-active">Payments</a>
+            <a routerLink="/admin/portfolio" routerLinkActive="is-active">Portfolio</a>
             <a routerLink="/admin/proposals/new" class="btn btn--primary btn--sm">New proposal</a>
           </nav>
           <div class="bar__user">

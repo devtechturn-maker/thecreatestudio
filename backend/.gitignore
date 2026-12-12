@@ -35,3 +35,6 @@ build/
 ### Local secrets (never commit) ###
 src/main/resources/application-local.yml
 *.env
+
+# Uploaded portfolio images (local development)
+uploads/

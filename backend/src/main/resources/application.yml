@@ -52,6 +52,8 @@ app:
   company-name: TheCreateStudio
   owner-signer-name: ${APP_OWNER_SIGNER_NAME:TheCreateStudio}
   mail-from: ${MAIL_FROM:}
+  # Uploaded portfolio images. On the server systemd sets UPLOADS_DIR to /var/lib/thecreatestudio/uploads.
+  uploads-dir: ${UPLOADS_DIR:uploads}
   jwt:
     # At least 32 characters. Generate one with:  openssl rand -base64 48
     secret: ${JWT_SECRET:}

@@ -1,4 +1,5 @@
 .creatives { padding-top: 0; }
+.state { padding: 2rem 0; }
 
 .filters { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .75rem; margin-bottom: 2.5rem; scrollbar-width: none; }
 .filters button {
@@ -45,11 +46,24 @@
 .zoom img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
 .zoom:hover img, .zoom:focus-visible img { transform: scale(1.04); }
 .zoom:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.stack { position: relative; }
+.stack__badge { position: absolute; top: .6rem; right: .6rem; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .55rem;
+  border-radius: 99px; background: rgba(6, 45, 52, .85); color: var(--cream); font-size: .72rem; font-weight: 700; }
 
 .viewer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 4.5rem 1rem 1.5rem; background: rgba(2, 18, 21, .94); animation: fade .25s ease; }
 .viewer figure { display: grid; gap: .75rem; justify-items: center; max-width: min(900px, 100%); }
 .viewer img { max-width: 100%; max-height: calc(100dvh - 9rem); width: auto; height: auto; border-radius: 16px; }
 .viewer figcaption { color: var(--text-2); font-size: .9rem; text-align: center; }
+.viewer figcaption b { color: var(--yellow); }
+.dots { display: flex; gap: .45rem; justify-content: center; }
+.dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; background: rgba(254, 248, 224, .3); transition: background .2s, transform .2s; }
+.dots button.is-active { background: var(--yellow); transform: scale(1.25); }
+.viewer__nav { position: fixed; top: 50%; translate: 0 -50%; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(6, 45, 52, .85); color: var(--text); border: 1px solid var(--line-strong); }
+.viewer__nav:disabled { opacity: .3; cursor: default; }
+.viewer__nav--prev { left: clamp(.5rem, 3vw, 2rem); } .viewer__nav--prev app-icon { transform: rotate(180deg); }
+.viewer__nav--next { right: clamp(.5rem, 3vw, 2rem); }
+@media (max-width: 640px) { .viewer__nav { top: auto; bottom: 1rem; translate: none; width: 46px; height: 46px; } }
 .viewer__close { position: fixed; top: 1rem; right: 1rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(6,45,52,.85); color: var(--text); border: 1px solid var(--line-strong); }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .viewer { animation: none; } .zoom img { transition: none; } }

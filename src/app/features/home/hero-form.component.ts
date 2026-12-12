@@ -20,17 +20,17 @@ const COOLDOWN_MS = 60_000;
   imports: [ReactiveFormsModule, IconComponent, DropdownComponent, MobileNumberDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="card">
+    <div class="hf">
       @if (status() === 'success') {
         <div class="done" role="status" aria-live="polite" tabindex="-1">
           <span class="done__icon"><app-icon name="check" [size]="30" /></span>
-          <h2 class="card__title">Thank you!</h2>
+          <h2 class="hf__title">Thank you!</h2>
           <p>Your request has been sent. We'll get back to you soon.</p>
           <button type="button" class="btn btn--ghost btn--sm" (click)="status.set('idle')">Send another request</button>
         </div>
       } @else {
-        <h2 id="hero-form-title" class="card__title">Get a free growth plan</h2>
-        <p class="card__sub">Tell us what you need. We'll reply with ideas and next steps.</p>
+        <h2 id="hero-form-title" class="hf__title">Get a free growth plan</h2>
+        <p class="hf__sub">Tell us what you need. We'll reply with ideas and next steps.</p>
 
         <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="hero-form-title">
           <div class="hp" aria-hidden="true">
@@ -87,11 +87,10 @@ const COOLDOWN_MS = 60_000;
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .card { position: relative; padding: clamp(1.25rem, 2.6vw, 2rem); border-radius: clamp(22px, 3vw, 32px); background: var(--teal-deep);
+    .hf { position: relative; padding: clamp(1.25rem, 2.6vw, 2rem); border-radius: clamp(22px, 3vw, 32px); background: var(--teal-deep);
       border: 1px solid var(--line-strong); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
-    .card::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--coral); transform: translate(8px, 8px); }
-    .card__title { font-family: var(--f-display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; }
-    .card__sub { margin-top: .4rem; color: var(--ice); font-size: .92rem; line-height: 1.45; }
+    .hf__title { font-family: var(--f-display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; }
+    .hf__sub { margin-top: .4rem; color: var(--ice); font-size: .92rem; line-height: 1.45; }
     .form { display: grid; gap: .85rem; margin-top: 1.1rem; }
     .row { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 480px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

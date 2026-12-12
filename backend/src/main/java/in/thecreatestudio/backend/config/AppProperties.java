@@ -9,6 +9,8 @@ public record AppProperties(
         String companyName,
         String ownerSignerName,
         String mailFrom,
+        /** Folder for uploaded portfolio images. */
+        String uploadsDir,
         Jwt jwt,
         Admin admin) {
 

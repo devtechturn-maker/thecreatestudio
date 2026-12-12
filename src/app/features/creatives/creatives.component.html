@@ -3,8 +3,8 @@
   <div class="container">
     <p class="eyebrow" appReveal="fade">Portfolio</p>
     <h1 id="creatives-title" class="display-l" appReveal="mask">
-      <span class="line"><span>Reels, posts</span></span>
-      <span class="line"><span class="grad-text">&amp; carousels.</span></span>
+      <span class="line"><span>Posts, carousels</span></span>
+      <span class="line"><span class="grad-text">&amp; designs.</span></span>
     </h1>
     <p class="lead" appReveal>Social media content we plan, design and publish for our clients.</p>
   </div>
@@ -22,54 +22,51 @@
       }
     </div>
 
-    @for (c of clients; track c.id) {
+    @if (state() === 'loading') { <p class="muted state">Loading our work…</p> }
+    @if (state() === 'error') { <p class="muted state">Our portfolio could not be loaded right now. Please refresh the page, or see our work on Instagram.</p> }
+
+    @for (c of clients(); track c.id) {
       @if (clientVisible(c)) {
       <article class="client" [attr.aria-labelledby]="'client-' + c.id">
         <header class="client__head">
-          <img class="client__logo" [src]="c.logo" [alt]="c.name + ' logo'" width="96" height="96" />
+          @if (c.logo) { <img class="client__logo" [src]="c.logo" [alt]="c.name + ' logo'" width="96" height="96" /> }
           <div class="client__name">
             <h2 [id]="'client-' + c.id" class="h3">{{ c.name }}</h2>
             <p class="muted">{{ c.handle }}</p>
           </div>
-          <a class="btn btn--ghost btn--sm" [href]="c.instagram" target="_blank" rel="noopener noreferrer">
-            <app-icon name="instagram" [size]="18" /> View on Instagram
-          </a>
+          @if (c.instagram) {
+            <a class="btn btn--ghost btn--sm" [href]="c.instagram" target="_blank" rel="noopener noreferrer">
+              <app-icon name="instagram" [size]="18" /> View on Instagram
+            </a>
+          }
         </header>
-
-        @if (show('Reels') && c.reels.length) {
-          <section class="group" [attr.aria-label]="c.name + ' reels'">
-            <h3 class="group__title">Reels <span>{{ c.reels.length }}</span></h3>
-            <ul class="grid grid--reels">
-              @for (r of c.reels; track r.src) {
-                <li>
-                  <figure>
-                    <video [src]="r.src" [poster]="r.poster" controls playsinline preload="none" width="720" height="1280" [attr.aria-label]="r.caption"></video>
-                    <figcaption>{{ r.caption }}</figcaption>
-                  </figure>
-                </li>
-              }
-            </ul>
-          </section>
-        }
 
         @if (show('Posts') && c.posts.length) {
           <section class="group" [attr.aria-label]="c.name + ' posts'">
             <h3 class="group__title">Posts <span>{{ c.posts.length }}</span></h3>
             <ul class="grid grid--posts">
               @for (g of c.posts; track g.src) {
-                <li><figure><button type="button" class="zoom" (click)="zoom.set(g)" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
+                <li><figure><button type="button" class="zoom" (click)="open([g])" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
               }
             </ul>
           </section>
         }
 
         @if (show('Carousels')) {
-          @for (k of c.carousels; track k.title) {
-            <section class="group" [attr.aria-label]="c.name + ' carousel: ' + k.title">
-              <h3 class="group__title">Carousel · {{ k.title }} <span>{{ k.slides.length }} slides</span></h3>
+          @if (c.carousels.length) {
+            <section class="group" [attr.aria-label]="c.name + ' carousels'">
+              <h3 class="group__title">Carousels <span>{{ c.carousels.length }}</span></h3>
               <ul class="grid grid--posts">
-                @for (g of k.slides; track g.src) {
-                  <li><figure><button type="button" class="zoom" (click)="zoom.set(g)" [attr.aria-label]="'Enlarge: ' + g.caption"><img [src]="g.src" [alt]="g.caption" loading="lazy" /></button><figcaption>{{ g.caption }}</figcaption></figure></li>
+                @for (k of c.carousels; track k.id) {
+                  <li>
+                    <figure>
+                      <button type="button" class="zoom stack" (click)="open(k.slides)" [attr.aria-label]="'Open carousel: ' + k.title + ', ' + k.slides.length + ' slides'">
+                        <img [src]="k.slides[0].src" [alt]="k.slides[0].caption" loading="lazy" />
+                        <span class="stack__badge" aria-hidden="true"><app-icon name="layers" [size]="14" /> 1 / {{ k.slides.length }}</span>
+                      </button>
+                      <figcaption>{{ k.title }} · {{ k.slides.length }} slides</figcaption>
+                    </figure>
+                  </li>
                 }
               </ul>
             </section>
@@ -79,7 +76,7 @@
       }
     }
 
-    @if (show('Designs') && designs.length) {
+    @if (show('Designs') && designs().length) {
       <article class="client" aria-labelledby="one-time-designs">
         <header class="client__head">
           <div class="client__name">
@@ -88,10 +85,10 @@
           </div>
         </header>
         <ul class="designs">
-          @for (d of designs; track d.src) {
+          @for (d of designs(); track d.id) {
             <li [class.designs__wide]="d.wide">
               <figure>
-                <button type="button" class="zoom designs__media" [class.is-logo]="d.logo" (click)="zoom.set(d)" [attr.aria-label]="'Enlarge: ' + d.caption">
+                <button type="button" class="zoom designs__media" [class.is-logo]="d.logo" (click)="open([d])" [attr.aria-label]="'Enlarge: ' + d.caption">
                   <img [src]="d.src" [alt]="d.caption" loading="lazy" />
                 </button>
                 <figcaption><b>{{ d.client }}</b> <span>{{ d.type }}</span></figcaption>
@@ -104,13 +101,28 @@
   </div>
 </section>
 
-@if (zoom(); as z) {
-  <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="z.caption" (click)="zoom.set(null)">
+@if (viewer(); as v) {
+  <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="v.items[v.index].caption" (click)="backdrop()"
+       (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
     <figure (click)="$event.stopPropagation()">
-      <img [src]="z.src" [alt]="z.caption" />
-      <figcaption>{{ z.caption }}</figcaption>
+      <img [src]="v.items[v.index].src" [alt]="v.items[v.index].caption" />
+      <figcaption>
+        @if (v.items.length > 1) { <b>{{ v.index + 1 }} / {{ v.items.length }}</b> · }
+        {{ v.items[v.index].caption }}
+      </figcaption>
+      @if (v.items.length > 1) {
+        <div class="dots" role="group" aria-label="Choose slide">
+          @for (s of v.items; track s.src; let i = $index) {
+            <button type="button" [class.is-active]="i === v.index" [attr.aria-current]="i === v.index" [attr.aria-label]="'Slide ' + (i + 1)" (click)="goTo(i)"></button>
+          }
+        </div>
+      }
     </figure>
-    <button type="button" class="viewer__close" (click)="zoom.set(null)" aria-label="Close image"><app-icon name="close" /></button>
+    @if (v.items.length > 1) {
+      <button type="button" class="viewer__nav viewer__nav--prev" [disabled]="v.index === 0" (click)="$event.stopPropagation(); step(-1)" aria-label="Previous slide"><app-icon name="arrow" [size]="22" /></button>
+      <button type="button" class="viewer__nav viewer__nav--next" [disabled]="v.index === v.items.length - 1" (click)="$event.stopPropagation(); step(1)" aria-label="Next slide"><app-icon name="arrow" [size]="22" /></button>
+    }
+    <button type="button" class="viewer__close" (click)="close()" aria-label="Close"><app-icon name="close" /></button>
   </div>
 }
 

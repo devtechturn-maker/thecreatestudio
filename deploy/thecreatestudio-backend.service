@@ -15,6 +15,9 @@ Group=tcs
 WorkingDirectory=/opt/thecreatestudio-backend
 # Secrets live here (chmod 600, owned by root) — see deploy/backend.env.example
 EnvironmentFile=/etc/thecreatestudio/backend.env
+# Uploaded portfolio images. StateDirectory makes systemd create /var/lib/thecreatestudio owned by tcs.
+StateDirectory=thecreatestudio
+Environment=UPLOADS_DIR=/var/lib/thecreatestudio/uploads
 ExecStart=/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xms128m -Xmx384m -jar /opt/thecreatestudio-backend/app.jar
 SuccessExitStatus=143
 Restart=on-failure

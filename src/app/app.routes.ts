@@ -64,7 +64,7 @@ const siteRoutes: Routes = [
     data: {
       seo: {
         title: 'Portfolio',
-        description: 'Instagram reels, posts and carousels created by TheCreateStudio for our clients.',
+        description: 'Instagram posts, carousels and one-time designs created by TheCreateStudio for our clients.',
       },
     },
   },
@@ -108,6 +108,12 @@ export const routes: Routes = [
         path: 'login',
         loadComponent: () => import('./features/admin/admin-login.component').then((m) => m.AdminLoginComponent),
         data: noindex('Admin Login'),
+      },
+      {
+        path: 'portfolio',
+        canActivate: [adminGuard],
+        data: noindex('Portfolio'),
+        loadComponent: () => import('./features/admin/portfolio-admin.component').then((m) => m.PortfolioAdminComponent),
       },
       {
         path: 'payments',
