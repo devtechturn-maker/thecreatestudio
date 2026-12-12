@@ -15,4 +15,7 @@ public record ManualClient(
         @Size(max = 160) String clientCompany,
         @NotBlank(message = "Enter what the work is") @Size(max = 200) String title,
         @Min(value = 0, message = "The fee cannot be negative") @Max(100_000_000_000L) long amountPaise,
+        /** Set for monthly billing; then amountPaise is ignored. */
+        @Min(value = 1, message = "Enter the monthly fee") @Max(100_000_000_000L) Long monthlyFeePaise,
+        java.time.LocalDate billingStart,
         @Size(max = 2000) String note) {}

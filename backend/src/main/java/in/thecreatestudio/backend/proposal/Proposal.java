@@ -148,6 +148,17 @@ public class Proposal {
     @Column(nullable = false)
     private boolean manual;
 
+    /** Monthly billing (manual clients only): this fee is due on the start day of every month. */
+    @Column(name = "monthly_fee_paise")
+    private Long monthlyFeePaise;
+
+    @Column(name = "billing_start")
+    private LocalDate billingStart;
+
+    /** Last day billed; null while monthly billing is running. */
+    @Column(name = "billing_end")
+    private LocalDate billingEnd;
+
     protected Proposal() {}
 
     Proposal(String number) {
@@ -180,7 +191,12 @@ public class Proposal {
     /** Edits a manual client's details. The fee cannot go below what has already been received. */
     void applyManual(ManualClient c, long receivedPaise) {
         if (!manual) throw ApiException.conflict("Only manual clients can be edited this way.");
-        if (c.amountPaise() < receivedPaise) {
+        boolean monthly = c.monthlyFeePaise() != null;
+        if (monthly) {
+            if (c.monthlyFeePaise() <= 0) throw ApiException.badRequest("Enter the monthly fee.");
+            if (c.billingStart() == null) throw ApiException.badRequest("Choose the month billing starts.");
+            if (billingEnd != null && billingEnd.isBefore(c.billingStart())) throw ApiException.badRequest("Billing was stopped before that start date.");
+        } else if (c.amountPaise() < receivedPaise) {
             throw ApiException.badRequest("The total fee cannot be less than the " + PdfService.formatMoney(receivedPaise, getCurrency()) + " already received.");
         }
         this.title = c.title().trim();
@@ -189,8 +205,43 @@ public class Proposal {
         this.clientPhone = c.clientPhone() == null || c.clientPhone().isBlank() ? null : c.clientPhone().trim();
         this.clientCompany = c.clientCompany() == null || c.clientCompany().isBlank() ? null : c.clientCompany().trim();
         this.summary = c.note() == null ? "" : c.note().trim();
-        this.amountPaise = c.amountPaise();
-        if (requestedTotalPaise != null && requestedTotalPaise > amountPaise) requestedTotalPaise = amountPaise;
+        if (monthly) {
+            this.monthlyFeePaise = c.monthlyFeePaise();
+            this.billingStart = c.billingStart();
+            this.amountPaise = 0; // the total is calculated from the months billed
+            this.requestedTotalPaise = null;
+            this.dueDate = null;
+            this.dueNote = null;
+        } else {
+            this.monthlyFeePaise = null;
+            this.billingStart = null;
+            this.billingEnd = null;
+            this.amountPaise = c.amountPaise();
+            if (requestedTotalPaise != null && requestedTotalPaise > amountPaise) requestedTotalPaise = amountPaise;
+        }
+    }
+
+    boolean isMonthly() {
+        return monthlyFeePaise != null;
+    }
+
+    /** Months whose start day has arrived, from billingStart up to today (or the day billing stopped). */
+    long monthsBilled(LocalDate today) {
+        if (!isMonthly()) return 0;
+        LocalDate upTo = billingEnd != null && billingEnd.isBefore(today) ? billingEnd : today;
+        return upTo.isBefore(billingStart) ? 0 : java.time.temporal.ChronoUnit.MONTHS.between(billingStart, upTo) + 1;
+    }
+
+    /** Stops adding new months; months already started stay billed. */
+    void stopMonthly(LocalDate today) {
+        if (!isMonthly()) throw ApiException.conflict("This client is not billed monthly.");
+        if (billingEnd != null) throw ApiException.conflict("Monthly billing is already stopped.");
+        this.billingEnd = today.isBefore(billingStart) ? billingStart : today;
+    }
+
+    void resumeMonthly() {
+        if (!isMonthly()) throw ApiException.conflict("This client is not billed monthly.");
+        this.billingEnd = null;
     }
 
     boolean isManual() {
@@ -266,7 +317,9 @@ public class Proposal {
 
     /** PAID means the whole fee has been received; cancelling a payment re-opens it. */
     void syncPaid(long receivedPaise) {
-        boolean complete = amountPaise > 0 && receivedPaise >= amountPaise;
+        long total = getAmountPaise();
+        // A monthly client is only "paid" once billing has stopped and every billed month is paid.
+        boolean complete = total > 0 && receivedPaise >= total && (!isMonthly() || billingEnd != null);
         if (status == ProposalStatus.SIGNED && complete) {
             status = ProposalStatus.PAID;
             paidAt = Instant.now();
@@ -286,6 +339,7 @@ public class Proposal {
     /** Amount the client should pay now: what was requested so far, minus what was received. */
     long dueNow(long receivedPaise) {
         if (status != ProposalStatus.SIGNED) return 0;
+        if (isMonthly()) return Math.max(getAmountPaise() - receivedPaise, 0);
         long requested = requestedTotalPaise == null ? advancePaise : requestedTotalPaise;
         return Math.max(Math.min(requested, amountPaise) - receivedPaise, 0);
     }
@@ -339,7 +393,11 @@ public class Proposal {
     public String getScope() { return scope; }
     public String getTerms() { return terms; }
     public String getCurrency() { return currency; }
-    public long getAmountPaise() { return amountPaise; }
+    /** For monthly clients: fee × months billed so far (today in India). */
+    public long getAmountPaise() { return isMonthly() ? monthlyFeePaise * monthsBilled(LocalDate.now(BUSINESS_ZONE)) : amountPaise; }
+    public Long getMonthlyFeePaise() { return monthlyFeePaise; }
+    public LocalDate getBillingStart() { return billingStart; }
+    public LocalDate getBillingEnd() { return billingEnd; }
     public long getAdvancePaise() { return advancePaise; }
     public LocalDate getValidUntil() { return validUntil; }
     public ProposalStatus getStatus() { return status; }

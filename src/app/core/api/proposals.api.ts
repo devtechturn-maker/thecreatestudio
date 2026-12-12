@@ -26,6 +26,11 @@ export class AdminProposalsApi {
     return this.http.put<AdminProposal>(`${environment.apiBase}/admin/manual-clients/${id}`, body);
   }
 
+  /** action: 'stop' ends monthly billing after the current month; 'resume' starts it again. */
+  monthly(id: string, action: 'stop' | 'resume'): Observable<AdminProposal> {
+    return this.http.post<AdminProposal>(`${environment.apiBase}/admin/manual-clients/${id}/monthly/${action}`, {});
+  }
+
   get(id: string): Observable<AdminProposal> {
     return this.http.get<AdminProposal>(`${this.base}/${id}`);
   }

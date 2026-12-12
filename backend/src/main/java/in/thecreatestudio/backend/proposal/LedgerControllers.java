@@ -64,6 +64,13 @@ class AdminLedgerController {
         return ProposalDtos.AdminProposalView.of(p, null, proposals.history(id));
     }
 
+    @PostMapping("/manual-clients/{id}/monthly/{action}")
+    ProposalDtos.AdminProposalView monthly(@PathVariable UUID id, @PathVariable String action, HttpServletRequest req) {
+        if (!action.equals("stop") && !action.equals("resume")) throw in.thecreatestudio.backend.common.ApiException.notFound("Action");
+        ledger.setMonthlyBilling(id, action.equals("resume"), ClientInfo.from(req));
+        return ProposalDtos.AdminProposalView.of(proposals.get(id), null, proposals.history(id));
+    }
+
     @GetMapping("/payments")
     PaymentOverviewService.Overview overview() {
         return overview.overview();

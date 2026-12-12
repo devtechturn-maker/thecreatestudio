@@ -51,9 +51,34 @@
         <section class="adm-card doc">
           <dl class="meta">
             <div><dt>Client</dt><dd>{{ p.clientName }}@if (p.clientCompany) {, {{ p.clientCompany }}}@if (p.clientPhone || p.clientEmail) {<br />}{{ p.clientPhone }}@if (p.clientPhone && p.clientEmail) { · }{{ p.clientEmail }}</dd></div>
-            <div><dt>Total fee</dt><dd>{{ inr(p.amountPaise) }}</dd></div>
+            @if (p.monthlyFeePaise) {
+              <div><dt>Monthly fee</dt><dd>{{ inr(p.monthlyFeePaise) }} / month<br /><small class="muted">Since {{ p.billingStart | date: 'd MMM y' }}@if (p.billingEnd) { · stopped {{ p.billingEnd | date: 'd MMM y' }} }</small></dd></div>
+            } @else {
+              <div><dt>Total fee</dt><dd>{{ inr(p.amountPaise) }}</dd></div>
+            }
             <div><dt>Added</dt><dd>{{ p.createdAt | date: 'd MMM y' }}</dd></div>
           </dl>
+          @if (p.monthlyFeePaise) {
+            <div class="months-head">
+              <h3>Months <small class="muted">{{ p.monthsBilled }} billed · {{ inr(p.amountPaise) }} so far</small></h3>
+              @if (p.billingEnd) {
+                <button type="button" class="btn btn--ghost btn--sm" (click)="monthly('resume')">Resume monthly billing</button>
+              } @else {
+                <button type="button" class="link-danger" (click)="monthly('stop')">Stop monthly billing</button>
+              }
+            </div>
+            @if (paidAhead()) { <p class="adm-note">{{ inr(paidAhead()) }} paid in advance for coming months.</p> }
+            <ul class="months">
+              @for (m of months(); track m.label) {
+                <li [class.is-paid]="m.paid >= m.fee" [class.is-part]="m.paid > 0 && m.paid < m.fee">
+                  <span><b>{{ m.label }}</b><small class="muted">Due {{ m.dueOn }}</small></span>
+                  <span class="months__state">{{ m.paid >= m.fee ? 'Paid' : m.paid > 0 ? 'Part paid · ' + inr(m.fee - m.paid) + ' left' : 'Unpaid · ' + inr(m.fee) }}</span>
+                </li>
+              } @empty {
+                <li class="muted">Billing starts {{ p.billingStart | date: 'd MMM y' }}.</li>
+              }
+            </ul>
+          }
           @if (p.summary) { <h3>Note</h3>@for (l of lines(p.summary); track $index) { <p>{{ l }}</p> } }
         </section>
       } @else {

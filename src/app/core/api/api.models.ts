@@ -65,6 +65,11 @@ export interface AdminProposal extends ProposalContent {
   events: ProposalEventView[];
   /** Client handled without a proposal: payments only. */
   manual: boolean;
+  /** Monthly billing (manual clients): fee due on the start day of every month. */
+  monthlyFeePaise: number | null;
+  billingStart: string | null;
+  billingEnd: string | null;
+  monthsBilled: number;
 }
 
 export interface ManualClientBody {
@@ -74,6 +79,8 @@ export interface ManualClientBody {
   clientCompany: string;
   title: string;
   amountPaise: number;
+  monthlyFeePaise: number | null;
+  billingStart: string | null;
   note: string;
 }
 

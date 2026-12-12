@@ -14,7 +14,7 @@ class PaymentOverviewService {
 
     record ProjectRow(UUID id, String number, String title, String clientName, String clientEmail, String clientCompany,
                       String status, long totalPaise, long paidPaise, long balancePaise, long dueNowPaise,
-                      LocalDate dueDate, boolean overdue, boolean manual) {}
+                      LocalDate dueDate, boolean overdue, boolean manual, Long monthlyFeePaise) {}
 
     record EntryRow(UUID id, UUID proposalId, String number, String clientName, String method, long amountPaise,
                     LocalDate paidOn, String reference, String note, boolean testMode, boolean cancelled, String voidReason) {}
@@ -31,24 +31,37 @@ class PaymentOverviewService {
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     Overview overview() {
         List<ProjectRow> projects = jdbc.sql("""
-                WITH money AS (
+                WITH base AS (
                     SELECT p.*, COALESCE((SELECT SUM(e.amount_paise) FROM payment_entry e
-                                          WHERE e.proposal_id = p.id AND e.voided_at IS NULL), 0)::bigint AS received
+                                          WHERE e.proposal_id = p.id AND e.voided_at IS NULL), 0)::bigint AS received,
+                           LEAST(CAST(:today AS date), COALESCE(p.billing_end, CAST(:today AS date))) AS billed_to
                     FROM proposal p
+                ), money AS (
+                    -- Monthly clients: fee × months whose start day has arrived (see Proposal.monthsBilled).
+                    SELECT b.*, CASE
+                        WHEN b.monthly_fee_paise IS NULL THEN b.amount_paise
+                        WHEN b.billed_to < b.billing_start THEN 0
+                        ELSE b.monthly_fee_paise * (EXTRACT(YEAR FROM age(b.billed_to, b.billing_start)) * 12
+                                                   + EXTRACT(MONTH FROM age(b.billed_to, b.billing_start)) + 1)::bigint
+                        END AS total
+                    FROM base b
                 ), due AS (
-                    SELECT m.*, CASE WHEN m.status = 'SIGNED'
-                        THEN GREATEST(LEAST(COALESCE(m.requested_total_paise, m.advance_paise), m.amount_paise) - m.received, 0)
-                        ELSE 0 END AS due_now
+                    SELECT m.*, CASE
+                        WHEN m.status <> 'SIGNED' THEN 0
+                        WHEN m.monthly_fee_paise IS NOT NULL THEN GREATEST(m.total - m.received, 0)
+                        ELSE GREATEST(LEAST(COALESCE(m.requested_total_paise, m.advance_paise), m.amount_paise) - m.received, 0)
+                        END AS due_now
                     FROM money m
                 )
                 SELECT id, number, title, client_name, client_email, client_company, status,
-                       amount_paise AS total_paise,
+                       total AS total_paise,
                        received AS paid_paise,
-                       GREATEST(amount_paise - received, 0) AS balance_paise,
+                       GREATEST(total - received, 0) AS balance_paise,
                        due_now AS due_now_paise,
                        CASE WHEN due_now > 0 THEN due_date END AS due_date,
                        COALESCE(due_now > 0 AND due_date < :today, FALSE) AS overdue,
-                       manual
+                       manual,
+                       monthly_fee_paise
                 FROM due
                 WHERE status IN ('SIGNED', 'PAID') OR received > 0
                 ORDER BY overdue DESC, due_now DESC, created_at DESC

@@ -9,10 +9,10 @@
     }
 
     <div class="actions">
-      @if (a.balance.balancePaise > 0) {
+      @if (a.balance.balancePaise > 0 || proposal().monthlyFeePaise) {
         <button type="button" class="btn btn--primary btn--sm" (click)="toggle('record')" [attr.aria-expanded]="mode() === 'record'">Record payment</button>
       }
-      @if (canRequest()) {
+      @if (canRequest() && !proposal().monthlyFeePaise) {
         <button type="button" class="btn btn--ghost btn--sm" (click)="toggle('due')" [attr.aria-expanded]="mode() === 'due'">Set amount due</button>
       }
       <a class="btn btn--ghost btn--sm" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">WhatsApp update</a>

@@ -66,7 +66,7 @@
             @for (p of c.projects; track p.id) {
               <li>
                 <a [routerLink]="['/admin/proposals', p.id]">
-                  <span><b>{{ p.number }}</b> {{ p.title }}@if (p.manual) { <em class="tag">No proposal</em> }</span>
+                  <span><b>{{ p.number }}</b> {{ p.title }}@if (p.monthlyFeePaise) { <em class="tag">{{ inr(p.monthlyFeePaise) }} / month</em> } @else if (p.manual) { <em class="tag">No proposal</em> }</span>
                   <small [class.r]="p.overdue">
                     @if (p.status === 'SENT' || p.status === 'VIEWED') { Not signed yet · }
                     @if (p.dueNowPaise) {

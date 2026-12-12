@@ -1,4 +1,16 @@
 .head-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.months-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-top: 1.25rem; }
+.months-head h3 { margin: 0; }
+.months-head small { margin-left: .4rem; font-family: var(--f-body); font-size: .8rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.link-danger { color: #fca5a5; font-family: var(--f-alt); font-weight: 700; font-size: .85rem; }
+.months { display: grid; gap: .5rem; margin-top: .75rem; }
+.months li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.months li > span:first-child { display: grid; gap: .1rem; }
+.months small { font-size: .78rem; }
+.months__state { font-weight: 700; font-size: .85rem; color: #fca5a5; text-align: right; }
+.months li.is-part .months__state { color: var(--yellow); }
+.months li.is-paid .months__state { color: var(--mint); }
+
 .layout { display: grid; gap: 1.5rem; }
 @media (min-width: 1040px) { .layout { grid-template-columns: 1fr 340px; align-items: start; } }
 .main, .side { display: grid; gap: 1.25rem; }

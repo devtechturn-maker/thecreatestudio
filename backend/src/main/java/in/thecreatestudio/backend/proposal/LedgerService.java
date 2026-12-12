@@ -106,7 +106,10 @@ public class LedgerService {
         if (paidOn.getYear() < 2000) throw ApiException.badRequest("Check the payment date.");
         long paid = entries.totalReceived(id);
         long balance = Math.max(p.getAmountPaise() - paid, 0);
-        if (amountPaise > balance) {
+        // Monthly clients may pay up to 12 months ahead.
+        long limit = p.isMonthly() ? balance + 12 * p.getMonthlyFeePaise() : balance;
+        if (amountPaise > limit) {
+            if (p.isMonthly()) throw ApiException.conflict("That is more than 12 months ahead. Check the amount.");
             throw ApiException.conflict("That is more than the balance of " + PdfService.formatMoney(balance, p.getCurrency()) + ".");
         }
         entries.save(new PaymentEntry(entryId, id, method, amountPaise, paidOn, trim(reference), trim(note), admin));
@@ -128,10 +131,21 @@ public class LedgerService {
                 PdfService.formatMoney(e.getAmountPaise(), p.getCurrency()) + " by " + e.getMethod().label() + ": " + reason.trim());
     }
 
+    /** Stops or resumes monthly billing, then re-checks whether the account is fully paid. */
+    @Transactional
+    public void setMonthlyBilling(UUID id, boolean running, ClientInfo info) {
+        Proposal p = lock(id);
+        if (running) p.resumeMonthly();
+        else p.stopMonthly(today());
+        p.syncPaid(entries.totalReceived(id));
+        proposalService.logEvent(id, running ? "MONTHLY_RESUMED" : "MONTHLY_STOPPED", Actor.ADMIN, info, null);
+    }
+
     /** Sets how much the client should pay now. Zero stops asking; the overall balance stays. */
     @Transactional
     public void requestPayment(UUID id, long amountPaise, LocalDate dueDate, String note, ClientInfo info) {
         Proposal p = lock(id);
+        if (p.isMonthly()) throw ApiException.conflict("Monthly clients are due automatically each month.");
         if (p.getStatus() != ProposalStatus.SIGNED) {
             throw ApiException.conflict("A due amount can only be set on a signed proposal with a balance.");
         }

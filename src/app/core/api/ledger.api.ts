@@ -66,6 +66,7 @@ export interface ProjectRow {
   dueDate: string | null;
   overdue: boolean;
   manual: boolean;
+  monthlyFeePaise: number | null;
 }
 
 export interface EntryRow extends ClientEntry {

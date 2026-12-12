@@ -42,7 +42,8 @@ final class ProposalDtos {
                              String clientSignerName, String clientSignature, Instant clientSignedAt,
                              String clientSignedIp, Instant termsAcceptedAt, Instant sentAt, Instant firstViewedAt,
                              Instant paidAt, String signedPdfHash, Instant createdAt, Instant updatedAt,
-                             List<EventView> events, boolean manual) {
+                             List<EventView> events, boolean manual, Long monthlyFeePaise, LocalDate billingStart,
+                             LocalDate billingEnd, long monthsBilled) {
         static AdminProposalView of(Proposal p, String signingUrl, List<ProposalEvent> events) {
             return new AdminProposalView(p.getId(), p.getNumber(), p.getTitle(), p.getClientName(), p.getClientEmail(),
                     p.getClientPhone(), p.getClientCompany(), p.getSummary(), p.getScope(), p.getTerms(),
@@ -51,7 +52,8 @@ final class ProposalDtos {
                     p.getOwnerSignerName(), p.getOwnerSignature(), p.getOwnerSignedAt(), p.getClientSignerName(),
                     p.getClientSignature(), p.getClientSignedAt(), p.getClientSignedIp(), p.getTermsAcceptedAt(),
                     p.getSentAt(), p.getFirstViewedAt(), p.getPaidAt(), p.getSignedPdfHash(), p.getCreatedAt(),
-                    p.getUpdatedAt(), events.stream().map(EventView::of).toList(), p.isManual());
+                    p.getUpdatedAt(), events.stream().map(EventView::of).toList(), p.isManual(), p.getMonthlyFeePaise(),
+                    p.getBillingStart(), p.getBillingEnd(), p.monthsBilled(LocalDate.now(Proposal.BUSINESS_ZONE)));
         }
     }
 
