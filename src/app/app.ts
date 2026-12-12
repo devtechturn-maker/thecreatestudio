@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -19,6 +19,13 @@ export class App {
 
   constructor() {
     this.seo.addOrganizationSchema();
+
+    // Scrolling the mouse wheel over a focused number field changes its value (6000 became 5999.98).
+    // Taking focus away first lets the page scroll and leaves the amount untouched.
+    inject(DOCUMENT).addEventListener('wheel', (e) => {
+      const el = e.target;
+      if (el instanceof HTMLInputElement && el.type === 'number' && el === document.activeElement) el.blur();
+    }, { passive: true });
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed())
       .subscribe((e) => {
