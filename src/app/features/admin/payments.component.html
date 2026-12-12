@@ -1,4 +1,8 @@
-<div class="adm-head"><h1 class="h2">Payments</h1></div>
+<div class="adm-head">
+  <h1 class="h2">Payments</h1>
+  <button type="button" class="btn btn--primary btn--sm" (click)="adding.set(!adding())">{{ adding() ? 'Close' : 'Add client without proposal' }}</button>
+</div>
+@if (adding()) { <app-manual-client-form (saved)="opened($event)" (cancelled)="adding.set(false)" /> }
 
 @if (error()) { <p class="adm-alert" role="alert">{{ error() }}</p> }
 
@@ -12,7 +16,7 @@
     <div class="card-total"><dt>Online</dt><dd>{{ inr(t.online) }}</dd><small>UPI, bank &amp; online</small></div>
     <div class="card-total"><dt>Cash</dt><dd>{{ inr(t.cash) }}</dd></div>
     <div class="card-total"><dt>Cheque &amp; other</dt><dd>{{ inr(t.other) }}</dd></div>
-    <div class="card-total"><dt>Total balance</dt><dd class="y">{{ inr(t.balance) }}</dd><small>On signed proposals</small></div>
+    <div class="card-total"><dt>Total balance</dt><dd class="y">{{ inr(t.balance) }}</dd><small>Still to receive, all clients</small></div>
     <div class="card-total" [class.card-total--late]="t.overdue > 0">
       <dt>Due now</dt><dd>{{ inr(t.due) }}</dd>
       <small>{{ inr(t.overdue) }} overdue</small>
@@ -50,7 +54,7 @@
       @for (c of clients(); track c.key) {
         <li class="adm-card client" [class.client--late]="c.overdue">
           <div class="client__head">
-            <div class="who"><strong>{{ c.name }}</strong><small>{{ c.company ? c.company + ' · ' : '' }}{{ c.key }}</small></div>
+            <div class="who"><strong>{{ c.name }}</strong><small>{{ c.company ? c.company + ' · ' : '' }}{{ c.key.startsWith('manual:') ? 'No proposal' : c.key }}</small></div>
             <dl class="figures">
               <div><dt>Total</dt><dd>{{ inr(c.total) }}</dd></div>
               <div><dt>Received</dt><dd class="g">{{ inr(c.paid) }}</dd></div>
@@ -62,7 +66,7 @@
             @for (p of c.projects; track p.id) {
               <li>
                 <a [routerLink]="['/admin/proposals', p.id]">
-                  <span><b>{{ p.number }}</b> {{ p.title }}</span>
+                  <span><b>{{ p.number }}</b> {{ p.title }}@if (p.manual) { <em class="tag">No proposal</em> }</span>
                   <small [class.r]="p.overdue">
                     @if (p.status === 'SENT' || p.status === 'VIEWED') { Not signed yet · }
                     @if (p.dueNowPaise) {
@@ -79,7 +83,7 @@
           </ul>
         </li>
       } @empty {
-        <li class="adm-card empty">No clients match. A client appears here after signing, or once a payment is recorded.</li>
+        <li class="adm-card empty">No clients match. A client appears here after signing a proposal, or when you add one with “Add client without proposal”.</li>
       }
     </ul>
   } @else {

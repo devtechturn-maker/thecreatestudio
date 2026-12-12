@@ -9,10 +9,11 @@ import { SignaturePadComponent } from '../../shared/components/signature-pad.com
 import { StatusBadgeComponent } from './status-badge.component';
 import { SharePanelComponent } from './share-panel.component';
 import { PaymentPanelComponent } from './payment-panel.component';
+import { ManualClientFormComponent } from './manual-client-form.component';
 
 @Component({
   selector: 'app-proposal-detail',
-  imports: [RouterLink, DatePipe, LowerCasePipe, FormsModule, SignaturePadComponent, StatusBadgeComponent, SharePanelComponent, PaymentPanelComponent],
+  imports: [RouterLink, DatePipe, LowerCasePipe, FormsModule, SignaturePadComponent, StatusBadgeComponent, SharePanelComponent, PaymentPanelComponent, ManualClientFormComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './proposal-detail.component.html',
   styleUrl: './proposal-detail.component.scss',
@@ -31,6 +32,7 @@ export class ProposalDetailComponent {
   protected readonly emailConfigured = signal(false);
   protected readonly emailProblem = signal('');
   protected readonly inr = formatINR;
+  protected readonly editing = signal(false);
 
   protected readonly isDraft = computed(() => this.p()?.status === 'DRAFT');
   protected readonly canCancel = computed(() => ['DRAFT', 'SENT', 'VIEWED'].includes(this.p()?.status ?? ''));
@@ -38,6 +40,12 @@ export class ProposalDetailComponent {
   constructor() {
     effect(() => this.load(this.id()));
     this.api.integrations().subscribe({ next: (s) => { this.emailConfigured.set(s.emailConfigured); this.emailProblem.set(s.emailProblem ?? ''); }, error: (e) => this.emailProblem.set(apiError(e)) });
+  }
+
+  protected manualSaved(p: AdminProposal): void {
+    this.p.set(p);
+    this.editing.set(false);
+    this.notice.set('Details saved.');
   }
 
   load(id: string): void {

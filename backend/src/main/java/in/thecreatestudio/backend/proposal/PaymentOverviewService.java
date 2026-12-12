@@ -14,7 +14,7 @@ class PaymentOverviewService {
 
     record ProjectRow(UUID id, String number, String title, String clientName, String clientEmail, String clientCompany,
                       String status, long totalPaise, long paidPaise, long balancePaise, long dueNowPaise,
-                      LocalDate dueDate, boolean overdue) {}
+                      LocalDate dueDate, boolean overdue, boolean manual) {}
 
     record EntryRow(UUID id, UUID proposalId, String number, String clientName, String method, long amountPaise,
                     LocalDate paidOn, String reference, String note, boolean testMode, boolean cancelled, String voidReason) {}
@@ -47,7 +47,8 @@ class PaymentOverviewService {
                        GREATEST(amount_paise - received, 0) AS balance_paise,
                        due_now AS due_now_paise,
                        CASE WHEN due_now > 0 THEN due_date END AS due_date,
-                       COALESCE(due_now > 0 AND due_date < :today, FALSE) AS overdue
+                       COALESCE(due_now > 0 AND due_date < :today, FALSE) AS overdue,
+                       manual
                 FROM due
                 WHERE status IN ('SIGNED', 'PAID') OR received > 0
                 ORDER BY overdue DESC, due_now DESC, created_at DESC

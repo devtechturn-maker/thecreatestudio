@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { ManualClientFormComponent } from './manual-client-form.component';
+import { AdminProposal } from '../../core/api/api.models';
 import { apiError, formatINR } from '../../core/api/api.models';
 import { LedgerApi, METHOD_LABELS, PaymentMethod, PaymentsOverview, ProjectRow, todayIST } from '../../core/api/ledger.api';
 
@@ -18,13 +20,15 @@ interface ClientGroup {
 
 @Component({
   selector: 'app-admin-payments',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, ManualClientFormComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss',
 })
 export class PaymentsComponent {
   private readonly api = inject(LedgerApi);
+  private readonly router = inject(Router);
+  protected readonly adding = signal(false);
 
   protected readonly inr = formatINR;
   protected readonly labels = METHOD_LABELS;
@@ -55,7 +59,7 @@ export class PaymentsComponent {
       if (e.paidOn.startsWith(thisMonth)) t.month += e.amountPaise;
     }
     for (const p of d.projects) {
-      if (p.status !== 'SIGNED') continue; // only signed work is money owed
+      if (p.status !== 'SIGNED') continue; // only signed (or manual) work is money owed
       t.balance += p.balancePaise;
       t.due += p.dueNowPaise;
       if (p.overdue) t.overdue += p.dueNowPaise;
@@ -66,7 +70,8 @@ export class PaymentsComponent {
   protected readonly clients = computed<ClientGroup[]>(() => {
     const groups = new Map<string, ClientGroup>();
     for (const p of this.data()?.projects ?? []) {
-      const key = p.clientEmail.toLowerCase();
+      // Manual clients may have no email: group them by name instead.
+      const key = p.clientEmail ? p.clientEmail.toLowerCase() : `manual:${p.clientName.trim().toLowerCase()}`;
       let g = groups.get(key);
       if (!g) {
         g = { key, name: p.clientName, company: p.clientCompany, total: 0, paid: 0, balance: 0, due: 0, overdue: false, projects: [] };
@@ -101,5 +106,10 @@ export class PaymentsComponent {
 
   constructor() {
     this.api.overview().subscribe({ next: (d) => this.data.set(d), error: (e) => this.error.set(apiError(e)) });
+  }
+
+  /** A new manual client opens straight on its own page, ready to record payments. */
+  protected opened(p: AdminProposal): void {
+    void this.router.navigate(['/admin/proposals', p.id]);
   }
 }

@@ -65,6 +65,7 @@ export interface ProjectRow {
   dueNowPaise: number;
   dueDate: string | null;
   overdue: boolean;
+  manual: boolean;
 }
 
 export interface EntryRow extends ClientEntry {

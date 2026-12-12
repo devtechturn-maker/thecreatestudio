@@ -144,6 +144,10 @@ public class Proposal {
     @Version
     private long version;
 
+    /** Work agreed without a proposal: no signing, no PDF, no client link — payments only. */
+    @Column(nullable = false)
+    private boolean manual;
+
     protected Proposal() {}
 
     Proposal(String number) {
@@ -158,6 +162,39 @@ public class Proposal {
     @PreUpdate
     void touch() {
         this.updatedAt = Instant.now();
+    }
+
+    /** A manual client starts "signed" so payments can be recorded right away. */
+    static Proposal manual(String number, ManualClient c) {
+        Proposal p = new Proposal(number);
+        p.manual = true;
+        p.summary = "";
+        p.scope = "";
+        p.terms = "";
+        p.advancePaise = 0;
+        p.applyManual(c, 0);
+        p.status = ProposalStatus.SIGNED;
+        return p;
+    }
+
+    /** Edits a manual client's details. The fee cannot go below what has already been received. */
+    void applyManual(ManualClient c, long receivedPaise) {
+        if (!manual) throw ApiException.conflict("Only manual clients can be edited this way.");
+        if (c.amountPaise() < receivedPaise) {
+            throw ApiException.badRequest("The total fee cannot be less than the " + PdfService.formatMoney(receivedPaise, getCurrency()) + " already received.");
+        }
+        this.title = c.title().trim();
+        this.clientName = c.clientName().trim();
+        this.clientEmail = c.clientEmail() == null || c.clientEmail().isBlank() ? null : c.clientEmail().trim().toLowerCase();
+        this.clientPhone = c.clientPhone() == null || c.clientPhone().isBlank() ? null : c.clientPhone().trim();
+        this.clientCompany = c.clientCompany() == null || c.clientCompany().isBlank() ? null : c.clientCompany().trim();
+        this.summary = c.note() == null ? "" : c.note().trim();
+        this.amountPaise = c.amountPaise();
+        if (requestedTotalPaise != null && requestedTotalPaise > amountPaise) requestedTotalPaise = amountPaise;
+    }
+
+    boolean isManual() {
+        return manual;
     }
 
     // ---------------------------------------------------------------- behaviour

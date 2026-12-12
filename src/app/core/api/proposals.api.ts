@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
-  AdminProposal, ClientProposal, PageView, ProposalContent, ProposalStatus, ProposalSummary, SendResponse,
+  AdminProposal, ClientProposal, ManualClientBody, PageView, ProposalContent, ProposalStatus, ProposalSummary, SendResponse,
 } from './api.models';
 
 /** Admin proposal endpoints (JWT added by authInterceptor). */
@@ -16,6 +16,14 @@ export class AdminProposalsApi {
     let params = new HttpParams().set('page', page).set('size', 20);
     if (status) params = params.set('status', status);
     return this.http.get<PageView<ProposalSummary>>(this.base, { params });
+  }
+
+  createManual(body: ManualClientBody): Observable<AdminProposal> {
+    return this.http.post<AdminProposal>(`${environment.apiBase}/admin/manual-clients`, body);
+  }
+
+  updateManual(id: string, body: ManualClientBody): Observable<AdminProposal> {
+    return this.http.put<AdminProposal>(`${environment.apiBase}/admin/manual-clients/${id}`, body);
   }
 
   get(id: string): Observable<AdminProposal> {

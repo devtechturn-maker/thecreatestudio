@@ -44,10 +44,24 @@ class AdminLedgerController {
 
     private final LedgerService ledger;
     private final PaymentOverviewService overview;
+    private final ProposalService proposals;
 
-    AdminLedgerController(LedgerService ledger, PaymentOverviewService overview) {
+    AdminLedgerController(LedgerService ledger, PaymentOverviewService overview, ProposalService proposals) {
         this.ledger = ledger;
         this.overview = overview;
+        this.proposals = proposals;
+    }
+
+    @PostMapping("/manual-clients")
+    ProposalDtos.AdminProposalView createManual(@Valid @RequestBody ManualClient body, HttpServletRequest req) {
+        Proposal p = proposals.createManual(body, ClientInfo.from(req));
+        return ProposalDtos.AdminProposalView.of(p, null, proposals.history(p.getId()));
+    }
+
+    @PutMapping("/manual-clients/{id}")
+    ProposalDtos.AdminProposalView updateManual(@PathVariable UUID id, @Valid @RequestBody ManualClient body, HttpServletRequest req) {
+        Proposal p = proposals.updateManual(id, body, ledger.account(id).balance().paidPaise(), ClientInfo.from(req));
+        return ProposalDtos.AdminProposalView.of(p, null, proposals.history(id));
     }
 
     @GetMapping("/payments")

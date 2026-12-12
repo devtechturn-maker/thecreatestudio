@@ -3,14 +3,19 @@
     <div>
       <p class="eyebrow">{{ p.number }}</p>
       <h1 class="h2">{{ p.title }}</h1>
-      <app-status-badge [status]="p.status" [expired]="p.expired" />
+      @if (p.manual) { <p class="adm-note manual-tag">Client without a proposal · record payments below</p> } @else { <app-status-badge [status]="p.status" [expired]="p.expired" /> }
     </div>
     <div class="head-actions">
-      <button type="button" class="btn btn--ghost btn--sm" (click)="downloadPdf()">{{ p.signedPdfHash ? 'Signed PDF' : 'Preview PDF' }}</button>
+      @if (p.manual) {
+        <button type="button" class="btn btn--ghost btn--sm" (click)="editing.set(!editing())">{{ editing() ? 'Close' : 'Edit details' }}</button>
+      } @else {
+        <button type="button" class="btn btn--ghost btn--sm" (click)="downloadPdf()">{{ p.signedPdfHash ? 'Signed PDF' : 'Preview PDF' }}</button>
+      }
       @if (isDraft()) { <a [routerLink]="['/admin/proposals', p.id, 'edit']" class="btn btn--ghost btn--sm">Edit</a> }
     </div>
   </div>
 
+  @if (p.manual && editing()) { <app-manual-client-form [existing]="p" (saved)="manualSaved($event)" (cancelled)="editing.set(false)" /> }
   @if (notice()) { <p class="adm-note" role="status">{{ notice() }}</p> }
   @if (error()) { <p class="adm-alert" role="alert">{{ error() }}</p> }
 
@@ -42,6 +47,16 @@
         <app-payment-panel [proposal]="p" [emailConfigured]="emailConfigured()" (changed)="load(p.id)" />
       }
 
+      @if (p.manual) {
+        <section class="adm-card doc">
+          <dl class="meta">
+            <div><dt>Client</dt><dd>{{ p.clientName }}@if (p.clientCompany) {, {{ p.clientCompany }}}@if (p.clientPhone || p.clientEmail) {<br />}{{ p.clientPhone }}@if (p.clientPhone && p.clientEmail) { · }{{ p.clientEmail }}</dd></div>
+            <div><dt>Total fee</dt><dd>{{ inr(p.amountPaise) }}</dd></div>
+            <div><dt>Added</dt><dd>{{ p.createdAt | date: 'd MMM y' }}</dd></div>
+          </dl>
+          @if (p.summary) { <h3>Note</h3>@for (l of lines(p.summary); track $index) { <p>{{ l }}</p> } }
+        </section>
+      } @else {
       <!-- Document -->
       <article class="adm-card doc">
         <dl class="meta">
@@ -62,6 +77,7 @@
           </div>
         </div>
       </article>
+      }
     </div>
 
     <aside class="side">

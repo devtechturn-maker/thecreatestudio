@@ -20,9 +20,9 @@ interface ProposalRepository extends JpaRepository<Proposal, UUID> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Proposal> findLockedByPublicToken(String publicToken);
 
-    Page<Proposal> findAllByOrderByCreatedAtDesc(Pageable pageable);
+    Page<Proposal> findByManualFalseOrderByCreatedAtDesc(Pageable pageable);
 
-    Page<Proposal> findByStatusOrderByCreatedAtDesc(ProposalStatus status, Pageable pageable);
+    Page<Proposal> findByManualFalseAndStatusOrderByCreatedAtDesc(ProposalStatus status, Pageable pageable);
 
     @Query(value = "select nextval('proposal_number_seq')", nativeQuery = true)
     long nextNumber();

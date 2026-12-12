@@ -40,7 +40,8 @@ public class ProposalService {
     @Transactional(readOnly = true)
     public Page<Proposal> list(ProposalStatus status, int page, int size) {
         PageRequest pr = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100));
-        return status == null ? proposals.findAllByOrderByCreatedAtDesc(pr) : proposals.findByStatusOrderByCreatedAtDesc(status, pr);
+        // Manual clients live on the Payments page, not in the proposals list.
+        return status == null ? proposals.findByManualFalseOrderByCreatedAtDesc(pr) : proposals.findByManualFalseAndStatusOrderByCreatedAtDesc(status, pr);
     }
 
     @Transactional(readOnly = true)
@@ -62,6 +63,24 @@ public class ProposalService {
         p.updateContent(content);
         proposals.save(p);
         log(p, "CREATED", Actor.ADMIN, info, null);
+        return p;
+    }
+
+    @Transactional
+    public Proposal createManual(ManualClient client, ClientInfo info) {
+        String number = "CLT-" + Year.now(Proposal.BUSINESS_ZONE) + "-" + String.format("%04d", proposals.nextNumber());
+        Proposal p = Proposal.manual(number, client);
+        proposals.save(p);
+        log(p, "CREATED", Actor.ADMIN, info, "Manual client (no proposal)");
+        return p;
+    }
+
+    @Transactional
+    public Proposal updateManual(UUID id, ManualClient client, long receivedPaise, ClientInfo info) {
+        Proposal p = get(id);
+        p.applyManual(client, receivedPaise);
+        p.syncPaid(receivedPaise); // a new fee can complete or re-open the account
+        log(p, "EDITED", Actor.ADMIN, info, null);
         return p;
     }
 
@@ -174,6 +193,7 @@ public class ProposalService {
     @Transactional(readOnly = true)
     public byte[] pdfFor(UUID id) {
         Proposal p = get(id);
+        if (p.isManual()) throw ApiException.badRequest("Manual clients have no proposal PDF.");
         return p.getSignedPdf() != null ? p.getSignedPdf() : pdf.render(p, history(id), false);
     }
 
@@ -224,8 +244,8 @@ public class ProposalService {
     public Proposal byToken(String token) {
         if (token == null || token.length() < 20 || token.length() > 64) throw ApiException.notFound("Proposal");
         Proposal p = proposals.findByPublicToken(token).orElseThrow(() -> ApiException.notFound("Proposal"));
-        // Drafts and cancelled proposals are never visible to clients.
-        if (p.getStatus() == ProposalStatus.DRAFT || p.getStatus() == ProposalStatus.CANCELLED) {
+        // Drafts, cancelled proposals and manual clients are never visible through a client link.
+        if (p.isManual() || p.getStatus() == ProposalStatus.DRAFT || p.getStatus() == ProposalStatus.CANCELLED) {
             throw ApiException.notFound("Proposal");
         }
         return p;

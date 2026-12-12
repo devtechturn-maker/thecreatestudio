@@ -15,6 +15,7 @@
   button { padding: .5rem 1rem; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .85rem; font-weight: 700; white-space: nowrap; }
   .on { background: var(--cream); color: var(--ink); }
 }
+.tag { margin-left: .4rem; padding: .1rem .45rem; border-radius: 99px; background: rgba(254,225,25,.15); color: var(--yellow); font-style: normal; font-size: .72rem; font-weight: 700; }
 .list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
 .client--late { border-color: var(--coral); }
 .client__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }

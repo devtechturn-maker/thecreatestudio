@@ -149,7 +149,9 @@ public class LedgerService {
 
     @Transactional(noRollbackFor = ApiException.class)
     public void emailUpdate(UUID id, ClientInfo info) {
-        ProposalStatus status = proposalService.get(id).getStatus();
+        Proposal current = proposalService.get(id);
+        if (current.getClientEmail() == null) throw ApiException.badRequest("Add the client's email address first.");
+        ProposalStatus status = current.getStatus();
         if (status == ProposalStatus.DRAFT || status == ProposalStatus.CANCELLED) {
             throw ApiException.conflict("Send the proposal before emailing a payment update.");
         }

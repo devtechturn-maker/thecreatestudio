@@ -63,6 +63,18 @@ export interface AdminProposal extends ProposalContent {
   createdAt: string;
   updatedAt: string;
   events: ProposalEventView[];
+  /** Client handled without a proposal: payments only. */
+  manual: boolean;
+}
+
+export interface ManualClientBody {
+  clientName: string;
+  clientPhone: string;
+  clientEmail: string;
+  clientCompany: string;
+  title: string;
+  amountPaise: number;
+  note: string;
 }
 
 export interface ClientProposal {
