@@ -15,7 +15,6 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   </section>
   <section class="section">
     <div class="container prose">
-      <p class="notice">This is a general template. Please review it with a legal professional and adapt it to your business before publishing.</p>
       <h2>1. Acceptance of terms</h2>
       <p>By accessing this website you agree to these terms. If you do not agree, please do not use the website.</p>
       <h2>2. Website content</h2>

@@ -15,7 +15,6 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   </section>
   <section class="section">
     <div class="container prose">
-      <p class="notice">This is a general template. Please review it with a legal professional and adapt it to your business before publishing.</p>
       <h2>1. Who we are</h2>
       <p>This website is operated by TheCreateStudio, a digital marketing and website/app development agency.</p>
       <h2>2. Information we collect</h2>
