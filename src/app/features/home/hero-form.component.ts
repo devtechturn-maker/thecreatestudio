@@ -53,6 +53,7 @@ const COOLDOWN_MS = 60_000;
             </div>
           </div>
 
+          <div class="row">
           <div class="field">
             <label for="hf-email">Email <span class="req">*</span></label>
             <input id="hf-email" type="email" class="input" formControlName="email" autocomplete="email" placeholder="you@example.com"
@@ -66,6 +67,7 @@ const COOLDOWN_MS = 60_000;
                           placeholder="Select services" noun="services" nounOne="service" [multiple]="true" [options]="options"
                           [invalid]="invalid('services')" />
             @if (invalid('services')) { <span id="hf-service-err" class="error-msg" role="alert">Please select at least one service.</span> }
+          </div>
           </div>
 
           <div class="field">
@@ -87,30 +89,30 @@ const COOLDOWN_MS = 60_000;
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .hf { position: relative; padding: clamp(1.25rem, 2.6vw, 2rem); border-radius: clamp(22px, 3vw, 32px); background: var(--teal-deep);
-      border: 1px solid var(--line-strong); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
-    .hf__title { font-family: var(--f-display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; }
-    .hf__sub { margin-top: .4rem; color: var(--ice); font-size: .92rem; line-height: 1.45; }
+    .hf { position: relative; padding: clamp(1.25rem, 2.4vw, 2.1rem); border-radius: var(--radius-lg); background: var(--panel); box-shadow: 0 30px 70px -10px rgba(0, 16, 20, .5); }
+    .hf__title { font-size: clamp(1.45rem, 2.1vw, 1.8rem); }
+    .hf__sub { margin-top: .4rem; color: var(--text-2); font-size: 1rem; line-height: 1.45; }
     .form { display: grid; gap: .85rem; margin-top: 1.1rem; }
     .row { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 480px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .field { gap: .35rem; }
-    .field label, .dd-label { font-size: .82rem; }
+    .field label, .dd-label { font-size: .9rem; }
     .dd-label { justify-self: start; font-family: var(--f-alt); font-weight: 600; }
-    .input { padding: .75rem .95rem; font-size: .95rem; }
+    .input { padding: .75rem .95rem; min-height: 50px; }
     textarea.input { min-height: 0; resize: vertical; }
-    :host ::ng-deep app-dropdown .trigger { min-height: 50px; padding: .6rem .95rem; font-size: .95rem; }
-    .req { color: var(--yellow); }
-    .optional { color: var(--ice); font-weight: 500; }
+    :host ::ng-deep app-dropdown .trigger { min-height: 50px; padding: .6rem .95rem; }
+    @media (min-width: 480px) { :host ::ng-deep app-dropdown .panel { left: auto; width: max(100%, 300px); } }
+    .req { color: var(--accent); }
+    .optional { color: var(--text-2); font-weight: 500; }
     .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     .submit { width: 100%; justify-content: center; margin-top: .25rem; }
     .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(8,34,38,.3); border-top-color: var(--on-accent); animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .note { color: var(--ice); font-size: .75rem; text-align: center; opacity: .85; }
+    .note { color: var(--text-2); font-size: .85rem; text-align: center; }
     .fail { display: flex; gap: .5rem; align-items: flex-start; padding: .75rem .9rem; border-radius: 12px; font-size: .85rem;
-      background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.4); color: #fecaca; }
+      background: var(--danger-bg); border: 1px solid currentColor; color: var(--danger); }
     .done { display: grid; gap: .8rem; justify-items: start; padding: 1rem 0; }
-    .done p { color: var(--ice); }
+    .done p { color: var(--text-2); }
     .done__icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); }
   `,
 })

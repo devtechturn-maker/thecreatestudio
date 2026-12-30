@@ -14,15 +14,15 @@ import { MotionService } from '../core/services/motion.service';
     <a class="skip-link" href="#main" (click)="skip($event)">Skip to content</a>
     <app-navbar />
     <div class="curtain" #curtain aria-hidden="true"></div>
-    <main id="main" tabindex="-1" #main>
+    <main id="main" class="t-light" tabindex="-1" #main>
       <router-outlet (activate)="onActivate()" />
     </main>
     <app-footer />
     <app-floating-actions />
   `,
   styles: `
-    main { display: block; outline: none; min-height: 60vh; }
-    .curtain { position: fixed; inset: 0; z-index: 95; background: var(--yellow); transform: scaleY(0); transform-origin: bottom; pointer-events: none; }
+    main { display: block; outline: none; min-height: 60vh; background: var(--bg); }
+    .curtain { position: fixed; inset: 0; z-index: 95; background: #062d34; border-bottom: 6px solid var(--yellow); transform: translateY(-101%); pointer-events: none; }
   `,
 })
 export class MainLayoutComponent {
@@ -38,12 +38,9 @@ export class MainLayoutComponent {
       this.motion.refresh();
       return;
     }
-    // Page transition: curtain sweeps away, new page content eases in.
-    const curtain = this.curtain().nativeElement;
+    // Page transition: a panel in the hero's own colour lifts away while the new headline rises.
     gsap.timeline({ onComplete: () => ScrollTrigger.refresh() })
-      .set(curtain, { scaleY: 1, transformOrigin: 'top' })
-      .to(curtain, { scaleY: 0, duration: 0.7, ease: 'power4.inOut' })
-      .from(this.main().nativeElement, { y: 30, autoAlpha: 0, duration: 0.6, ease: 'power3.out', clearProps: 'all' }, 0.25);
+      .fromTo(this.curtain().nativeElement, { yPercent: 0, y: 0 }, { yPercent: -101, duration: 0.75, ease: 'power4.inOut' });
   }
 
   skip(e: Event): void {

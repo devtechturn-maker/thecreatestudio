@@ -1,4 +1,4 @@
-<header class="nav" [class.nav--scrolled]="scrolled() || menuOpen()" [class.nav--open]="menuOpen()" [class.nav--hidden]="hidden()">
+<header class="nav t-dark" [class.nav--scrolled]="scrolled()" [class.nav--open]="menuOpen()" [class.nav--hidden]="hidden()">
   <nav class="nav__inner container" aria-label="Main navigation">
     <a routerLink="/" class="nav__brand" aria-label="TheCreateStudio home"><app-brand /></a>
 
@@ -14,14 +14,14 @@
         </button>
         <div id="services-menu" class="dd__menu" [class.is-open]="dropdownOpen()">
           <a routerLink="/digital-marketing" routerLinkActive="is-active" class="dd__item">
-            <span class="dd__no">01</span>
-            <span><strong>Digital Marketing</strong><small>Social, content, SEO, GEO, ads &amp; branding</small></span>
-            <app-icon name="arrowUpRight" [size]="18" />
+            <app-icon name="chart" [size]="24" />
+            <span><strong>Digital Marketing</strong><small>Social media, content, SEO, ads and branding</small></span>
+            <app-icon name="arrow" [size]="18" />
           </a>
           <a routerLink="/development" routerLinkActive="is-active" class="dd__item">
-            <span class="dd__no">02</span>
-            <span><strong>Website &amp; App Development</strong><small>Websites, web apps, mobile apps &amp; UI/UX</small></span>
-            <app-icon name="arrowUpRight" [size]="18" />
+            <app-icon name="layers" [size]="24" />
+            <span><strong>Website &amp; App Development</strong><small>Websites, web apps, mobile apps and UI/UX</small></span>
+            <app-icon name="arrow" [size]="18" />
           </a>
         </div>
       </li>

@@ -7,7 +7,7 @@
 - **TypeScript** + **SCSS** design system (`src/styles.scss`)
 - **GSAP 3 + ScrollTrigger** for animations (every component cleans up its tweens and triggers on destroy)
 - **Web3Forms** for the contact form. There is no backend, SMTP or database.
-- Google Fonts: Bricolage Grotesque
+- Google Fonts: Archivo (variable; headlines use its wide width)
 
 > Note: Angular 22 (the newest version) needs Node ≥ 24.15. This machine has Node 24.11.1, so the project uses Angular 21. To upgrade later, update Node and then run `ng update @angular/core@22 @angular/cli@22`.
 
@@ -21,8 +21,9 @@ src/
       services/    seo.service.ts, motion.service.ts (GSAP), web3forms.service.ts
     shared/
       components/  navbar/, footer, loader, cursor, floating-actions (WhatsApp + back-to-top),
-                   cta-section, brand (wordmark), icon, service-visual
-      directives/  reveal, magnetic, parallax, counter
+                   cta-section, brand (wordmark), icon, growth-field (hero backdrop),
+                   device (browser/phone frame), process (scroll-filled steps), tile-art
+      directives/  reveal, magnetic, counter
     features/      home/, about/, digital-marketing/, development/, portfolio/,
                    contact/, legal/ (privacy, terms), not-found/
     layouts/       main-layout.component.ts (shell + page transitions)
@@ -119,7 +120,7 @@ This is a single-page app, so every route must fall back to `index.html`.
 After deploying, add your domain to the Web3Forms allow-list and submit `sitemap.xml` in Google Search Console.
 
 ## Accessibility & motion
-Skip link, keyboard-accessible dropdown and menu (Escape closes them), ARIA states on tabs, accordions and toggles, labelled form fields with announced errors, and visible focus rings. Users with `prefers-reduced-motion` get a static site with no loader, reveals, parallax or custom cursor. The custom cursor and magnetic effects run only on fine-pointer (desktop) devices.
+Skip link, keyboard-accessible dropdown and menu (Escape closes them), ARIA states on tabs, accordions and toggles, labelled form fields with announced errors, and visible focus rings. Users with `prefers-reduced-motion` get a static site with no loader or reveals. The "View" badge and magnetic effects run only on fine-pointer (desktop) devices.
 
 ## Before going live
 - [ ] Web3Forms key added and a test inquiry received

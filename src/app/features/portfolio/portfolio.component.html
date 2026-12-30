@@ -1,16 +1,15 @@
-<section class="page-hero" aria-labelledby="work-title">
-  <div class="blob blob--purple float" style="width:460px;height:460px;top:-10%;left:40%" aria-hidden="true"></div>
+<section class="page-hero t-dark" aria-labelledby="work-title">
+  <app-growth-field />
   <div class="container">
-    <p class="eyebrow" appReveal="fade">Our work</p>
     <h1 id="work-title" class="display-l" appReveal="mask">
       <span class="line"><span>Ideas made</span></span>
-      <span class="line"><span class="grad-text">visible.</span></span>
+      <span class="line"><span>visible.</span></span>
     </h1>
     <p class="lead" appReveal>Websites and apps we have designed and built for our clients.</p>
   </div>
 </section>
 
-<section class="section work" aria-label="Portfolio projects">
+<section class="section" aria-label="Portfolio projects">
   <div class="container">
     <div class="filters" role="group" aria-label="Filter projects by category">
       @for (c of categories; track c) {
@@ -23,7 +22,7 @@
 
     <ul class="grid-work" #grid>
       @for (p of projects(); track p.slug) {
-        <li class="pcard" [class.pcard--tall]="p.size === 'tall'" [class.pcard--wide]="p.size === 'wide'">
+        <li class="pcard" appReveal>
           @if (p.cardLink) {
             <a class="pcard__btn" [href]="p.cardLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.title + ' (opens in a new tab)'">
               <ng-container *ngTemplateOutlet="cardBody; context: { $implicit: p }" />
@@ -35,27 +34,32 @@
           }
         </li>
       } @empty {
-        <li class="empty">No projects in this category yet — check back soon.</li>
+        <li class="empty">No projects in this category yet. Check back soon.</li>
       }
     </ul>
   </div>
 </section>
 
 <ng-template #cardBody let-p>
-  <div class="pcard__media" [class.is-logo]="p.logo">
-    <img [src]="p.image" [alt]="p.title + (p.demo ? ' — demo project preview' : ' — website preview')" loading="lazy" width="800" height="600" />
+  <div class="pcard__media" [class.is-logo]="p.logo && !p.cardPosts" [class.is-posts]="p.cardPosts" data-cursor="view">
+    @for (src of p.cardPosts; track src) {
+      <img [src]="src" [alt]="$first ? 'Instagram posts designed for ' + p.title : ''" loading="lazy" width="540" height="676" />
+    } @empty {
+      <img [src]="p.image" [alt]="p.title + (p.demo ? ', demo project preview' : p.logo ? ' logo' : ' website preview')" loading="lazy" width="800" height="600" />
+    }
   </div>
   <div class="pcard__info">
-    <div class="chips">
-      <span class="chip">{{ p.category }}</span>
-      @if (p.demo) { <span class="chip chip--demo">Demo</span> }
-    </div>
-    <h2 class="h4">{{ p.title }}</h2>
-    <p class="muted">{{ p.summary }}</p>
+    <p class="muted">{{ p.category }} @if (p.demo) { <span class="chip chip--demo">Demo</span> }</p>
+    <h2 class="h2">{{ p.title }}</h2>
+    <p class="lead">{{ p.summary }}</p>
+    <ul class="chips" aria-label="Technologies and tools">
+      @for (t of p.technologies; track t) { <li class="chip">{{ t }}</li> }
+    </ul>
+    <span class="link-arrow">{{ p.cardLink ? (p.liveLabel ?? 'Visit live website') : 'View project' }} <app-icon name="arrow" [size]="18" /></span>
   </div>
 </ng-template>
 
-<dialog #dialog class="modal" aria-labelledby="modal-title" (close)="selected() && close()" (cancel)="onCancel($event)" (keydown.escape)="onCancel($event)" (click)="onBackdrop($event)">
+<dialog #dialog class="modal t-light" aria-labelledby="modal-title" (close)="selected() && close()" (cancel)="onCancel($event)" (keydown.escape)="onCancel($event)" (click)="onBackdrop($event)">
   @if (selected(); as p) {
     <div class="modal__bar">
       <button type="button" class="modal__close" (click)="close()" aria-label="Close project details"><app-icon name="close" /></button>
@@ -63,7 +67,7 @@
 
     <header class="modal__hero">
       <div class="modal__media" [class.is-logo]="p.logo">
-        <img [src]="p.image" [alt]="p.title + (p.logo ? ' logo' : ' — preview')" width="800" height="600" />
+        <img [src]="p.image" [alt]="p.title + (p.logo ? ' logo' : ' preview')" width="800" height="600" />
       </div>
       <div class="modal__intro">
         <div class="chips">
@@ -80,9 +84,9 @@
         }
         <div class="btn-row">
           @if (p.liveUrl) {
-            <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">{{ p.liveLabel ?? 'Visit Live Website' }} <app-icon name="arrowUpRight" [size]="18" /></a>
+            <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">{{ p.liveLabel ?? 'Visit live website' }} <app-icon name="arrowUpRight" [size]="18" /></a>
           }
-          <a routerLink="/contact" class="btn btn--primary">Start a Similar Project <app-icon name="arrow" [size]="18" /></a>
+          <a routerLink="/contact" class="btn btn--primary">Start a similar project <app-icon name="arrow" [size]="18" /></a>
         </div>
       </div>
     </header>
@@ -135,4 +139,4 @@
   }
 </dialog>
 
-<app-cta-section [lines]="['Your project', 'could be next.']" text="Let's create work you'll be proud to show off." button="Start Your Project" />
+<app-cta-section [lines]="['Your project', 'could be next.']" text="Let's create work you'll be proud to show off." button="Start your project" />

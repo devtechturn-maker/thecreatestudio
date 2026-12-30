@@ -1,4 +1,4 @@
-.sign { padding: calc(var(--nav-h) + 3rem) 0 6rem; }
+.sign { background: var(--bg); padding: calc(var(--nav-h) + 3rem) 0 6rem; }
 .sign__inner { max-width: 880px; display: grid; gap: 2rem; }
 .state { display: grid; gap: 1.25rem; justify-items: start; padding: 4rem 0; }
 .doc-head { display: grid; gap: .85rem; justify-items: start; }

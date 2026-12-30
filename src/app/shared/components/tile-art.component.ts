@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject
 import { DomSanitizer } from '@angular/platform-browser';
 
 /*
- * Small illustrations for the development service tiles: a mini browser, dashboard, phone or
- * wireframe drawn in the brand colours. Pure SVG, no image files, so nothing can fail to load.
+ * Small illustrations for the service pages: a mini browser, dashboard, phone, post or
+ * search result drawn in the brand colours. Pure SVG, no image files, so nothing can fail to load.
  * The SVG strings below are static (no user input), so trusting them is safe.
  */
 
@@ -90,9 +90,39 @@ const SCENES: Record<string, string> = {
     path('M36 104l26-18 24 8 28-26 26 12 30-30 30 10', 'ly') + path('M36 110l26-8 24 4 28-14 26 6 30-14 30 2', 'lm') + r(150, 38, 54, 18, 'note', 4) + r(156, 44, 30, 5, 'y')),
   ux_opt: browser([0, 1, 2, 3].map((i) => r(40 + i * 12, 36 + i * 20, 160 - i * 24, 14, ['m', 'y', 'c', 'y2'][i], 4)).join('') +
     text(206, 47, '100', 'tsl') + text(194, 67, '72', 'tsl') + text(182, 87, '48', 'tsl') + text(170, 107, '31', 'tsl')),
+
+  // ---------- Digital marketing (keyed by service id) ----------
+  'social-media': browser(r(30, 32, 60, 6, 't') + r(180, 32, 30, 7, 'y', 3.5) +
+    [0, 1, 2].map((row) => [0, 1, 2, 3, 4].map((col) => {
+      const x = 30 + col * 36.5, y = 45 + row * 26, fill = ({ '0-1': 'c', '0-3': 'm', '1-0': 'y', '1-2': 'm', '1-4': 'c', '2-1': 'm', '2-3': 'y' } as Record<string, string>)[`${row}-${col}`];
+      return r(x, y, 33, 22, 'b2', 3) + (fill ? r(x + 3, y + 3, 27, 16, fill, 2) : '');
+    }).join('')).join('')),
+  'graphic-design': r(74, 12, 92, 115, 'note', 4) + r(82, 20, 76, 62, 'm', 3) + circle(120, 51, 20, 'y') + path('M82 82l24-26 18 18 12-12 22 20Z', 'cfill') +
+    r(82, 90, 56, 7, 'inkfill', 2) + r(82, 101, 38, 4, 'grey', 2) + r(82, 112, 26, 8, 'c', 4) +
+    r(100, 31, 40, 40, 'sel', 0) + [[100, 31], [140, 31], [100, 71], [140, 71]].map(([x, y]) => r(x - 2, y - 2, 4, 4, 'y', 0)).join('') +
+    path('M148 74v18l5-5 4 9 3-1-4-9h7Z', 'cur') + [28, 48, 68, 88].map((y, i) => circle(40, y, 7, ['y', 'c', 'm', 't'][i])).join('') + r(184, 28, 34, 5, 'b') + r(184, 39, 26, 5, 'b') + r(184, 50, 30, 5, 'b'),
+  video: r(44, 12, 152, 74, 'f', 7) + r(50, 18, 140, 62, 'm2', 4) + circle(120, 49, 15, 'y') + path('M115 41l13 8-13 8Z', 'inkfill') +
+    r(20, 94, 200, 34, 'f', 6) + r(26, 99, 62, 10, 'm', 2) + r(91, 99, 44, 10, 'c', 2) + r(138, 99, 76, 10, 'm', 2) + r(26, 113, 110, 9, 'y2', 2) + r(140, 113, 50, 9, 'y2', 2) +
+    `<g class="scan">${line(28, 92, 28, 130, 'ly')}${circle(28, 92, 3, 'y')}</g>`,
+  seo: browser(r(30, 33, 180, 13, 'b2', 6.5) + r(38, 37.5, 60, 4, 't') + circle(201, 39.5, 3.5, 'y') +
+    r(30, 52, 180, 26, 'y', 4) + r(38, 58, 70, 5, 'inkfill') + r(38, 67, 120, 3.5, 'grey2') + path('M196 70v-10m-4 4 4-4 4 4', 'lk') +
+    [86, 104].map((y) => r(34, y, 60, 4, 't') + r(34, y + 7, 130, 3, 'b')).join('')),
+  geo: r(20, 12, 200, 116, 'f', 8) + r(112, 22, 98, 18, 'm2', 9) + r(122, 29, 74, 4, 't') +
+    path('M40 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z', 'yfill') + r(58, 52, 140, 5, 'b') + r(58, 63, 40, 5, 'b') + r(102, 60, 62, 11, 'y', 3) + r(108, 64, 48, 3.5, 'inkfill') + r(168, 63, 30, 5, 'b') + r(58, 75, 110, 5, 'b') +
+    r(58, 92, 44, 22, 'b2', 4) + r(64, 98, 22, 3, 't') + r(64, 105, 30, 3, 'b') + r(108, 92, 44, 22, 'b2', 4) + r(114, 98, 22, 3, 't') + r(114, 105, 30, 3, 'b'),
+  ads: r(20, 16, 78, 108, 'f', 7) + r(27, 23, 64, 52, 'c', 4) + circle(59, 49, 14, 'y') + r(27, 81, 50, 5, 't') + r(27, 91, 58, 3.5, 'b') + r(27, 104, 36, 12, 'y', 4) +
+    r(108, 16, 112, 108, 'f', 7) + r(116, 24, 40, 5, 'b') + r(116, 34, 60, 8, 't') + [60, 78, 96].map((y) => line(116, y, 212, y, 'lg')).join('') + path('M116 104l18-6 16 2 18-20 16-4 26-26', 'ly') + circle(210, 50, 4, 'y') + path('M116 110l24-3 24-4 24-5 22-4', 'lm'),
+  stories: phone(120, [0, 1, 2, 3].map((i) => r(97 + i * 11.8, 23, 10, 2, i < 2 ? 't' : 'b', 1)).join('') + r(97, 29, 46, 90, 'c', 5) + circle(120, 62, 14, 'y') + r(103, 84, 34, 6, 't') + r(107, 94, 26, 4, 'note') + r(108, 105, 24, 9, 'y', 4.5)) +
+    [30, 62].map((x, i) => `<circle class="${i ? 'lm' : 'ly'}" cx="${x}" cy="70" r="13"/>` + circle(x, 70, 9, i ? 'c' : 'm')).join('') + [178, 210].map((x, i) => `<circle class="${i ? 'lm' : 'ly'}" cx="${x}" cy="70" r="13"/>` + circle(x, 70, 9, i ? 'y' : 'm')).join(''),
+  email: r(24, 42, 84, 58, 'note', 5) + path('M26 46l40 30 40-30', 'lk') + circle(104, 44, 9, 'c') + text(101.4, 48, '1', 'tsl') +
+    path('M108 71h26m0 0c14 0 10-38 26-38m-26 38h26m-26 0c14 0 10 38 26 38', 'ly') + [33, 71, 109].map((y, i) => r(162, y - 12, 56, 24, 'f', 6) + circle(174, y, 5, ['y', 'm', 'c'][i]) + r(184, y - 5, 26, 4, 't') + r(184, y + 2, 18, 3, 'b')).join(''),
+  branding: r(20, 14, 112, 112, 'f', 7) + path('M50 92V50h30a14 14 0 0 1 0 28H64m18 0 16 14', 'lbig') + r(140, 14, 38, 34, 'y', 6) + r(182, 14, 38, 34, 'c', 6) + r(140, 52, 38, 34, 'm', 6) + r(182, 52, 38, 34, 'note', 6) +
+    r(140, 90, 80, 36, 'f', 6) + text(148, 114, 'Aa', 'tbig') + r(178, 100, 34, 4, 't') + r(178, 109, 24, 4, 'b'),
+  consultation: r(20, 12, 108, 116, 'f', 7) + r(30, 22, 50, 6, 't') + [40, 58, 76, 94].map((y, i) => circle(37, y + 5, 6, i < 3 ? 'y' : 'b2') + (i < 3 ? path(`M34 ${y + 5}l2.5 2.5 4-5`, 'lk') : '') + r(50, y, 62, 4, 't') + r(50, y + 7, 44, 3, 'b')).join('') +
+    r(138, 12, 82, 54, 'f', 7) + path('M156 54a23 23 0 0 1 46 0', 'lgauge') + path('M156 54a23 23 0 0 1 38-17.500', 'ly') + r(138, 74, 82, 54, 'f', 7) + [0, 1, 2, 3, 4].map((i) => r(148 + i * 13, 120 - (10 + i * 7), 8, 10 + i * 7, i === 4 ? 'y' : 'm', 2)).join(''),
 };
 
-/** Which illustration each tile name gets. */
+/** Which illustration each development tile name gets. */
 const SCENE_FOR: Record<string, string> = {
   'Business Websites': 'business', 'Corporate Websites': 'corporate', 'Portfolio Websites': 'portfolio', 'Landing Pages': 'landing',
   'E-commerce Websites': 'ecommerce', 'WordPress Websites': 'wordpress', 'Custom Websites': 'custom', 'Responsive Websites': 'responsive',
@@ -108,10 +138,10 @@ const SCENE_FOR: Record<string, string> = {
   selector: 'app-tile-art',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None, // the SVG is inserted as HTML, so styles must not be scoped
-  template: `<svg class="tile-art" viewBox="0 0 240 140" role="img" [attr.aria-label]="name() + ' illustration'" [innerHTML]="svg()"></svg>`,
+  template: `<svg class="tile-art" viewBox="0 0 240 140" role="img" [attr.aria-label]="(label() || name()) + ' illustration'" [innerHTML]="svg()"></svg>`,
   styles: `
     app-tile-art { display: block; }
-    .tile-art { display: block; width: 100%; height: auto; border-radius: 14px; background: linear-gradient(160deg, var(--teal-card), var(--teal)); }
+    .tile-art { display: block; width: 100%; height: auto; background: var(--teal); }
     .tile-art .f { fill: var(--teal-deep); stroke: rgba(254, 248, 224, .22); stroke-width: 1; }
     .tile-art .fh { fill: #0a3d45; }
     .tile-art .bar { fill: rgba(254, 248, 224, .16); }
@@ -131,6 +161,14 @@ const SCENE_FOR: Record<string, string> = {
     .tile-art .ly { fill: none; stroke: var(--yellow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .tile-art .lm { fill: none; stroke: var(--mint); stroke-width: 2; }
     .tile-art .yfill { fill: var(--yellow); }
+    .tile-art .cfill { fill: var(--coral); } .tile-art .inkfill { fill: var(--ink); } .tile-art .grey { fill: rgba(26, 21, 1, .3); } .tile-art .grey2 { fill: rgba(26, 21, 1, .45); }
+    .tile-art .sel { fill: none; stroke: var(--teal); stroke-width: 1; }
+    .tile-art .lk { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .tile-art .lbig { fill: none; stroke: var(--yellow); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    .tile-art .lgauge { fill: none; stroke: rgba(185, 221, 225, .22); stroke-width: 2.5; stroke-linecap: round; }
+    .tile-art .tbig { fill: var(--cream); font-size: 20px; font-family: var(--f-display); font-weight: 700; }
+    .tile-art .scan { animation: tile-scan 7s linear infinite; }
+    @keyframes tile-scan { to { transform: translateX(184px); } }
     .tile-art .cur { fill: var(--cream); stroke: var(--ink); stroke-width: 1; }
     .tile-art .tx, .tile-art .txd, .tile-art .tcode, .tile-art .tsm { font-family: var(--f-display); font-weight: 800; }
     .tile-art .txd { fill: var(--ink); font-size: 11px; }
@@ -139,11 +177,13 @@ const SCENE_FOR: Record<string, string> = {
     .tile-art .tsl { fill: var(--cream); font-size: 8px; font-family: var(--f-display); font-weight: 800; }
     .tile-art .spin { transform-origin: 120px 56px; animation: tile-spin 12s linear infinite; }
     @keyframes tile-spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .tile-art .spin { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .tile-art .spin, .tile-art .scan { animation: none; } }
   `,
 })
 export class TileArtComponent {
+  /** A development tile name, or a marketing service id. */
   readonly name = input.required<string>();
+  readonly label = input('');
   private readonly sanitizer = inject(DomSanitizer);
-  protected readonly svg = computed(() => this.sanitizer.bypassSecurityTrustHtml(SCENES[SCENE_FOR[this.name()] ?? 'custom'] ?? ''));
+  protected readonly svg = computed(() => this.sanitizer.bypassSecurityTrustHtml(SCENES[SCENE_FOR[this.name()] ?? this.name()] ?? SCENES['custom']));
 }

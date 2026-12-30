@@ -6,7 +6,6 @@ export interface ServiceItem {
   icon: string;
   description: string;
   items: string[];
-  hue: number; // accent hue for the visual tile
 }
 
 export interface ServiceGroup {
@@ -23,7 +22,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '01',
     title: 'Social Media Management',
     icon: 'share',
-    hue: 280,
     description:
       'Consistent, strategic presence across platforms — planned, published and managed so your audience keeps coming back.',
     items: ['Instagram Management', 'Facebook Management', 'LinkedIn Management', 'Social Media Strategy', 'Content Calendar', 'Account Management', 'Community Management', 'Audience Engagement', 'Social Media Analytics'],
@@ -33,7 +31,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '02',
     title: 'Graphic Designing & Creative Content',
     icon: 'pen',
-    hue: 320,
     description:
       'Scroll-stopping creatives that look premium, stay on-brand and communicate your message in a glance.',
     items: ['Instagram Static Posts', 'Carousel Posts', 'Promotional Creatives', 'Festival Posts', 'Brand Creatives', 'Advertising Creatives', 'Infographics', 'Business Promotional Designs', 'Social Media Templates'],
@@ -43,7 +40,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '03',
     title: 'Reels & Video Editing',
     icon: 'play',
-    hue: 250,
     description:
       'Short-form video that hooks in the first second — edited with rhythm, motion and purpose.',
     items: ['Instagram Reels', 'Promotional Videos', 'Product Videos', 'Business Reels', 'Short-Form Video Content', 'Video Editing', 'Motion Graphics', 'Video Advertisements'],
@@ -53,7 +49,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '04',
     title: 'Search Engine Optimization (SEO)',
     icon: 'search',
-    hue: 210,
     description:
       'Technical, on-page and off-page SEO that helps the right customers find you on Google.',
     items: ['On-Page SEO', 'Off-Page SEO', 'Technical SEO', 'Keyword Research', 'Website Optimization', 'Local SEO', 'SEO Audits', 'Content Optimization', 'Competitor Analysis'],
@@ -63,7 +58,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '05',
     title: 'Generative Engine Optimization (GEO)',
     icon: 'spark',
-    hue: 265,
     description:
       'Make your brand discoverable and accurately represented in AI-powered search and answer engines.',
     items: ['AI Search Visibility', 'Generative Search Optimization', 'Brand Visibility in AI Search', 'Structured Content Optimization', 'Entity Optimization', 'Brand Authority Building'],
@@ -73,7 +67,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '06',
     title: 'Paid Advertising & Campaign Management',
     icon: 'target',
-    hue: 240,
     description:
       'Performance campaigns on Meta and Google built around clear goals, smart targeting and honest reporting.',
     items: ['Meta Ads', 'Instagram Ads', 'Facebook Ads', 'Google Ads', 'Campaign Strategy', 'Lead Generation', 'Retargeting', 'Conversion Optimization', 'Performance Reporting'],
@@ -83,7 +76,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '07',
     title: 'Instagram Stories & Promotions',
     icon: 'circle',
-    hue: 300,
     description:
       'Daily story content and promotions that keep your brand top-of-mind and drive quick action.',
     items: ['Instagram Story Management', 'Promotional Stories', 'Story Designing', 'Story Boosting', 'Engagement Campaigns', 'Brand Awareness Campaigns', 'Story Content Strategy'],
@@ -93,7 +85,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '08',
     title: 'Email Marketing',
     icon: 'mail',
-    hue: 225,
     description:
       'Beautiful, automated email journeys that nurture leads and bring customers back.',
     items: ['Email Campaign Design', 'Promotional Emails', 'Newsletter Management', 'Email Automation', 'Lead Nurturing', 'Email Campaign Analytics'],
@@ -103,7 +94,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '09',
     title: 'Brand Identity & Strategy',
     icon: 'diamond',
-    hue: 275,
     description:
       'Distinctive identities and strategic positioning that make your brand instantly recognisable.',
     items: ['Logo Design', 'Brand Identity', 'Brand Guidelines', 'Brand Positioning', 'Creative Direction', 'Marketing Strategy', 'Visual Identity Systems'],
@@ -113,7 +103,6 @@ export const MARKETING_SERVICES: ServiceItem[] = [
     no: '10',
     title: 'Digital Marketing Consultation',
     icon: 'compass',
-    hue: 255,
     description:
       'Clear audits and practical growth plans so every rupee of your marketing works harder.',
     items: ['Business Growth Strategy', 'Competitor Analysis', 'Marketing Audits', 'Social Media Audits', 'Campaign Planning', 'Digital Presence Audits'],

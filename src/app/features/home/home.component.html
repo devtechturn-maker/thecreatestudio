@@ -1,125 +1,167 @@
-<section class="hero container" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <p class="eyebrow hero__eyebrow">Digital marketing, website and mobile app design company</p>
-    <h1 id="hero-title" class="hero__title">
-      <span class="line"><span>We create.</span></span>
-      <span class="line accent"><span>You grow.</span></span>
-    </h1>
-    <p class="hero__text">
-      We help brands get found on Google, look great on every phone, and turn visitors into paying customers.
-      One creative team. Complete digital solutions.
+<section class="hero t-dark" aria-labelledby="hero-title">
+  <app-growth-field />
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker">Digital marketing, website and mobile app design company</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="line"><span>We create.</span></span>
+        <span class="line accent"><span>You grow.</span></span>
+      </h1>
+      <p class="lead hero__text">
+        We help brands get found on Google, look great on every phone, and turn visitors into paying customers.
+        One creative team. Complete digital solutions.
+      </p>
+      <div class="btn-row hero__actions">
+        <button type="button" class="btn btn--primary" appMagnetic [strength]="0.15" (click)="heroForm.focusFirst()">Get a free growth plan</button>
+        <button type="button" class="btn btn--ghost" (click)="toServices()">Our services</button>
+      </div>
+    </div>
+    <app-hero-form #heroForm class="hero__form t-light" />
+  </div>
+</section>
+
+<section class="section say" aria-label="How we help">
+  <div class="container">
+    <p class="say__text">
+      @for (part of statement; track part.text) {
+        <span [class.say__key]="part.key">@for (w of part.text.split(' '); track $index) {<span class="w">{{ w }}</span>{{ ' ' }}}</span>
+      }
     </p>
-    <div class="hero__actions">
-      <span class="pop">
-        <button type="button" class="btn btn--primary pop__btn" appMagnetic [strength]="0.15" (click)="heroForm.focusFirst()">Get a free growth plan</button>
-      </span>
-      <button type="button" class="btn btn--ghost" (click)="toServices()">Our services</button>
-    </div>
-  </div>
-  <app-hero-form #heroForm class="hero__form" />
-</section>
-
-<section class="container chat-wrap" aria-label="How we help">
-  <div class="chat">
-    <ul class="chat__list">
-      @for (m of chat; track m.text) {
-        <li class="bubble" [class]="'bubble--' + m.from">
-          <span class="bubble__text">{{ m.text }}</span>
-          <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
-        </li>
-      }
-    </ul>
-    <div class="chart" aria-hidden="true">
-      @for (h of bars; track $index) {
-        <span class="bar" [class.bar--top]="$last" [style.height.%]="h"></span>
-      }
-    </div>
   </div>
 </section>
 
-<div class="ribbon" aria-hidden="true">
-  <div class="ribbon__band">
-    <div class="ribbon__track">
-      <!-- Two identical halves so the -50% loop is seamless, each repeated to cover wide screens. -->
-      @for (half of [0, 1, 2, 3]; track half) {
-        @for (item of marquee; track item) { <span>{{ item }}<b>★</b></span> }
-      }
-    </div>
-  </div>
-</div>
-
-<section id="services" class="container services" aria-labelledby="services-title">
-  <div class="services__head">
-    <h2 id="services-title" class="title">Tell us what you need. We handle the rest.</h2>
-    <p class="sub">Choose one service or let us run all three together.</p>
-  </div>
-  <ul class="services__grid">
-    @for (s of services; track s.title) {
-      <li>
-        <a class="service" [class]="'service--' + s.tone" [routerLink]="s.link" [fragment]="s.fragment">
-          <h3>{{ s.title }}</h3>
-          <p>{{ s.text }}</p>
-          <ul>
-            @for (i of s.items; track i) { <li>{{ i }}</li> }
-          </ul>
-        </a>
-      </li>
+<!-- Client work behind each service. Shown in the sticky stage on desktop and inside each chapter on phones. -->
+<ng-template #sceneSocial>
+  <div class="feed">
+    @for (col of feed; track $index) {
+      <div class="feed__col" [class.feed__col--down]="$odd">
+        <!-- Two identical halves make the loop seamless -->
+        @for (half of [0, 1]; track half) {
+          @for (src of col; track src) {
+            <img [src]="'assets/projects/sanket-arch/' + src + '.webp'" [alt]="half ? '' : 'Instagram post designed for Sanket Arch'" width="540" height="676" loading="lazy" />
+          }
+        }
+      </div>
     }
-  </ul>
+  </div>
+</ng-template>
+<ng-template #sceneWeb>
+  <app-device class="web web--back" kind="browser" url="societyassets.in" src="assets/projects/society-assets/cover.jpg" alt="Society Assets website" />
+  <app-device class="web web--front" kind="browser" url="shootzone.in" src="assets/projects/shootzone.jpg" alt="ShootZone Photography website" />
+</ng-template>
+<ng-template #sceneApp>
+  <app-device class="phone phone--1" kind="phone" src="assets/projects/society-assets/member-pay.jpg" alt="Society Assets app: paying maintenance" />
+  <app-device class="phone phone--2" kind="phone" src="assets/projects/society-assets/chairman-dashboard.jpg" alt="Society Assets app: chairman dashboard" />
+  <app-device class="phone phone--3" kind="phone" src="assets/projects/society-assets/guest-pass.jpg" alt="Society Assets app: guest pass" />
+</ng-template>
+
+<section id="services" class="section services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 id="services-title" class="h2" appReveal="mask">
+        <span class="line"><span>Tell us what you need.</span></span>
+        <span class="line"><span>We handle the rest.</span></span>
+      </h2>
+      <p class="lead" appReveal>Choose one service or let us run all three together. Everything you see here was made for our clients.</p>
+    </div>
+
+    <div class="story">
+      <div class="story__list">
+        @for (s of services; track s.title; let i = $index) {
+          <article class="chapter" [class.is-on]="active() === i">
+            <div class="chapter__scene scene is-on" [class]="'scene--' + s.scene">
+              <ng-container [ngTemplateOutlet]="s.scene === 'social' ? sceneSocial : s.scene === 'web' ? sceneWeb : sceneApp" />
+            </div>
+            <div class="chapter__body">
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.text }}</p>
+              <ul>
+                @for (item of s.items; track item) { <li><app-icon name="check" [size]="18" />{{ item }}</li> }
+              </ul>
+              <a class="link-arrow" [routerLink]="s.link" [fragment]="s.fragment">{{ s.more }} <app-icon name="arrow" [size]="18" /></a>
+              <p class="credit">Shown: @for (c of s.clients; track c.name) {<a [href]="c.url" target="_blank" rel="noopener noreferrer">{{ c.name }}</a>@if (!$last) {, }}</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="stage__frame">
+          <div class="scene scene--social is-on"><ng-container [ngTemplateOutlet]="sceneSocial" /></div>
+          <div class="scene scene--web" [class.is-on]="active() >= 1"><ng-container [ngTemplateOutlet]="sceneWeb" /></div>
+          <div class="scene scene--app" [class.is-on]="active() >= 2"><ng-container [ngTemplateOutlet]="sceneApp" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="container how" aria-labelledby="how-title">
-  <h2 id="how-title" class="title">How we work</h2>
-  <ol class="steps">
-    @for (s of steps; track s.title) {
-      <li class="step">
-        <span class="step__line" aria-hidden="true"></span>
-        <h3>{{ $index + 1 }}. {{ s.title }}</h3>
-        <p>{{ s.text }}</p>
-      </li>
-    }
-  </ol>
+<section class="section how t-dark" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="how-title" class="h2" appReveal="mask"><span class="line"><span>How we work</span></span></h2>
+    </div>
+    <app-process [steps]="steps" />
+  </div>
 </section>
 
 @if (site.showStats) {
-  <section class="container extra stats" aria-label="Statistics">
-    @for (s of site.stats; track s.label) {
-      <p class="stat"><strong [appCounter]="s.value" [suffix]="s.suffix">0</strong>{{ s.label }}</p>
-    }
+  <section class="section" aria-label="Statistics">
+    <div class="container stats">
+      @for (s of site.stats; track s.label) {
+        <p class="stat"><strong [appCounter]="s.value" [suffix]="s.suffix">0</strong>{{ s.label }}</p>
+      }
+    </div>
   </section>
 }
 
-@if (featured.length) {
-  <section class="container extra" aria-labelledby="featured-title">
-    <h2 id="featured-title" class="title">Selected work</h2>
-    <div class="extra__grid">
-      @for (p of featured; track p.slug) {
-        @if (p.cardLink) {
-          <a class="project" [href]="p.cardLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.title + ' (opens in a new tab)'">
-            <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
-            <h3>{{ p.title }}</h3>
+<section class="section designs" aria-labelledby="designs-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 id="designs-title" class="h2" appReveal="mask"><span class="line"><span>Recent designs</span></span></h2>
+      <p appReveal><a class="link-arrow" routerLink="/portfolio">See the full portfolio <app-icon name="arrow" [size]="18" /></a></p>
+    </div>
+    <ul class="designs__grid">
+      @for (d of designs; track d.src) {
+        <li [class]="d.shape">
+          <a routerLink="/portfolio" data-cursor="view">
+            <div class="media" appReveal="image"><img [src]="'assets/projects/designs/' + d.src" [alt]="d.name + ' ' + d.type" loading="lazy" [attr.width]="d.w" [attr.height]="d.h" /></div>
+            <p><strong>{{ d.name }}</strong> <span class="muted">{{ d.type }}</span></p>
           </a>
-        } @else {
-          <a class="project" routerLink="/work" [queryParams]="{ project: p.slug }">
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+@if (moreWork.length) {
+  <section class="section section--alt" aria-labelledby="featured-title">
+    <div class="container">
+      <h2 id="featured-title" class="h2">Selected work</h2>
+      <div class="tiles">
+        @for (p of moreWork; track p.slug) {
+          <a class="project" data-cursor="view" [href]="p.cardLink ?? '/work?project=' + p.slug" [attr.target]="p.cardLink ? '_blank' : null" rel="noopener noreferrer">
             <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
-            <h3>{{ p.title }}</h3>
+            <h3 class="h4">{{ p.title }}</h3>
           </a>
         }
-      }
+      </div>
     </div>
   </section>
 }
 
 @if (testimonials.length) {
-  <section class="container extra" aria-labelledby="reviews-title">
-    <h2 id="reviews-title" class="title">What clients say</h2>
-    <div class="extra__grid">
-      @for (t of testimonials; track $index) {
-        <figure class="review">
-          <blockquote>{{ t.quote }}</blockquote>
-          <figcaption>{{ t.name }}, {{ t.role }}</figcaption>
-        </figure>
-      }
+  <section class="section section--alt" aria-labelledby="reviews-title">
+    <div class="container">
+      <h2 id="reviews-title" class="h2">What clients say</h2>
+      <div class="tiles">
+        @for (t of testimonials; track $index) {
+          <figure class="card">
+            <blockquote>{{ t.quote }}</blockquote>
+            <figcaption class="muted">{{ t.name }}, {{ t.role }}</figcaption>
+          </figure>
+        }
+      </div>
     </div>
   </section>
 }

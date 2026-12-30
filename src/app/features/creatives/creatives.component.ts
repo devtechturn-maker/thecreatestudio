@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { IconComponent } from '../../shared/components/icon.component';
+import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { PortfolioApi, PortfolioData } from '../../core/api/portfolio.api';
@@ -15,7 +16,7 @@ interface ViewDesign extends CreativeImage { id: string; client: string; type: s
 /** Social media portfolio: posts, carousels and one-time designs, managed from Admin → Portfolio. */
 @Component({
   selector: 'app-creatives',
-  imports: [IconComponent, CtaSectionComponent, RevealDirective],
+  imports: [IconComponent, GrowthFieldComponent, CtaSectionComponent, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './creatives.component.html',
   styleUrl: './creatives.component.scss',

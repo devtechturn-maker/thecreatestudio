@@ -30,6 +30,8 @@ export interface Project {
   image: string;
   /** The image is a logo: shown whole on a white background instead of cropped. */
   logo?: boolean;
+  /** Three portrait posts shown on the card instead of `image`. */
+  cardPosts?: string[];
   summary: string;
   details: string;
   technologies: string[];
@@ -58,6 +60,7 @@ export const PROJECTS: Project[] = [
     category: 'Digital Marketing',
     image: 'assets/projects/sanket-arch-logo.webp',
     logo: true,
+    cardPosts: ['carousel-5', 'post-1', 'carousel-2'].map((n) => `assets/projects/sanket-arch/${n}.webp`),
     summary: 'Instagram management for Sanket Arch: posts, reels and the account day to day.',
     details: 'We manage Sanket Arch’s Instagram account end to end, planning and designing posts, creating reels and keeping the feed active.',
     technologies: ['Instagram', 'Social Media Management', 'Post Design', 'Reels'],

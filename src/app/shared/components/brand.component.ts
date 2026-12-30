@@ -45,7 +45,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   `,
   styles: `
     :host { display: inline-block; line-height: 0; }
-    .logo { display: block; width: clamp(114px, 12vw, 152px); height: auto; overflow: visible; }
+    .logo { display: block; width: clamp(118px, 11vw, 148px); height: auto; overflow: visible; }
     .logo--lg { width: min(440px, 72vw); }
     .yellow { fill: var(--yellow); }
     .teal { fill: var(--teal); }

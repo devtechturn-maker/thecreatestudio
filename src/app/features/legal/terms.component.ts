@@ -7,14 +7,13 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   imports: [RouterLink, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero">
+  <section class="page-hero t-dark">
     <div class="container">
-      <p class="eyebrow" appReveal="fade">Legal</p>
       <h1 class="display-l" appReveal="mask"><span class="line"><span>Terms &amp; Conditions</span></span></h1>
       <p class="lead" appReveal>Last updated: {{ updated }}</p>
     </div>
   </section>
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="container prose">
       <p class="notice">This is a general template. Please review it with a legal professional and adapt it to your business before publishing.</p>
       <h2>1. Acceptance of terms</h2>

@@ -4,6 +4,7 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/components/icon.component';
+import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { MotionService } from '../../core/services/motion.service';
@@ -11,7 +12,7 @@ import { PORTFOLIO_CATEGORIES, PROJECTS, PortfolioCategory, Project } from '../.
 
 @Component({
   selector: 'app-portfolio',
-  imports: [RouterLink, NgTemplateOutlet, IconComponent, CtaSectionComponent, RevealDirective],
+  imports: [RouterLink, NgTemplateOutlet, IconComponent, GrowthFieldComponent, CtaSectionComponent, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './portfolio.component.html',
   styleUrl: './portfolio.component.scss',

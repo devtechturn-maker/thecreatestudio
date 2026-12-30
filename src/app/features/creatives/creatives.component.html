@@ -1,10 +1,9 @@
-<section class="page-hero" aria-labelledby="creatives-title">
-  <div class="blob blob--purple float" style="width:440px;height:440px;top:-12%;right:-6%" aria-hidden="true"></div>
+<section class="page-hero t-dark" aria-labelledby="creatives-title">
+  <app-growth-field />
   <div class="container">
-    <p class="eyebrow" appReveal="fade">Portfolio</p>
     <h1 id="creatives-title" class="display-l" appReveal="mask">
       <span class="line"><span>Posts, carousels</span></span>
-      <span class="line"><span class="grad-text">&amp; designs.</span></span>
+      <span class="line"><span>and designs.</span></span>
     </h1>
     <p class="lead" appReveal>Social media content we plan, design and publish for our clients.</p>
   </div>
@@ -22,7 +21,9 @@
       }
     </div>
 
-    @if (state() === 'loading') { <p class="muted state">Loading our work…</p> }
+    @if (state() === 'loading') {
+      <div class="skeleton" role="status"><span class="sr-only">Loading our work…</span>@for (n of [1, 2, 3, 4]; track n) { <i></i> }</div>
+    }
     @if (state() === 'error') { <p class="muted state">Our portfolio could not be loaded right now. Please refresh the page, or see our work on Instagram.</p> }
 
     @for (c of clients(); track c.id) {
@@ -102,7 +103,7 @@
 </section>
 
 @if (viewer(); as v) {
-  <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="v.items[v.index].caption" (click)="backdrop()"
+  <div class="viewer t-dark" role="dialog" aria-modal="true" [attr.aria-label]="v.items[v.index].caption" (click)="backdrop()"
        (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
     <figure (click)="$event.stopPropagation()">
       <img [src]="v.items[v.index].src" [alt]="v.items[v.index].caption" />
@@ -126,4 +127,4 @@
   </div>
 }
 
-<app-cta-section [lines]="['Want content', 'like this?']" text="Tell us about your brand and we'll plan posts and reels that fit it." button="Start Your Project" />
+<app-cta-section [lines]="['Want content', 'like this?']" text="Tell us about your brand and we'll plan posts and reels that fit it." button="Start your project" />

@@ -1,10 +1,9 @@
-<section class="page-hero" aria-labelledby="contact-title">
-  <div class="blob blob--purple float" style="width:480px;height:480px;top:-10%;right:-8%" aria-hidden="true"></div>
+<section class="page-hero t-dark" aria-labelledby="contact-title">
+  <app-growth-field />
   <div class="container">
-    <p class="eyebrow" appReveal="fade">Contact us</p>
     <h1 id="contact-title" class="display-l" appReveal="mask">
       <span class="line"><span>Let's create</span></span>
-      <span class="line"><span class="grad-text">something great.</span></span>
+      <span class="line"><span>something great.</span></span>
     </h1>
     <p class="lead" appReveal>Tell us about your business and what you'd like to achieve. We'll get back to you with ideas and next steps.</p>
   </div>
@@ -28,15 +27,15 @@
           <li><app-icon name="location" /><div><small>Office</small><span>{{ site.contact.address }}</span></div></li>
         }
         @if (!site.contact.email && !site.contact.phone && !wa) {
-          <li><app-icon name="spark" /><div><small>Inquiries</small><span>Use the form — we read every message.</span></div></li>
+          <li><app-icon name="spark" /><div><small>Inquiries</small><span>Use the form. We read every message.</span></div></li>
         }
       </ul>
       <div class="info-steps">
         <h3 class="h4">What happens next?</h3>
         <ol>
-          <li>We review your inquiry.</li>
-          <li>We reach out via your preferred method.</li>
-          <li>We share a plan, timeline and quote.</li>
+          <li><span>1</span>We review your inquiry.</li>
+          <li><span>2</span>We reach out via your preferred method.</li>
+          <li><span>3</span>We share a plan, timeline and quote.</li>
         </ol>
       </div>
     </aside>
@@ -56,6 +55,7 @@
           <button type="button" class="btn btn--ghost btn--sm" (click)="reset()">Send another inquiry</button>
         </div>
       } @else {
+        <h2 class="h3 form-title">Tell us about your project</h2>
         <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-describedby="form-hint">
           <p id="form-hint" class="muted small">Fields marked <span class="req">*</span> are required.</p>
 
@@ -165,7 +165,7 @@
             @if (status() === 'sending') {
               <span class="spinner" aria-hidden="true"></span> Sending…
             } @else {
-              Send Inquiry <app-icon name="arrow" [size]="18" />
+              Send inquiry <app-icon name="arrow" [size]="18" />
             }
           </button>
           <p class="muted small">By submitting, you agree to our privacy policy. Your details are sent securely via Web3Forms and used only to respond to your inquiry.</p>

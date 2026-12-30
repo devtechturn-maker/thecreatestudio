@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IconComponent } from '../../shared/components/icon.component';
+import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
 import { DropdownComponent } from '../../shared/components/dropdown/dropdown.component';
 import { SocialLinksComponent } from '../../shared/components/social-links/social-links.component';
 import { describeSocialLinks, socialLinksValidator } from '../../shared/components/social-links/social-links.util';
@@ -18,7 +19,7 @@ const COOLDOWN_MS = 60_000;
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, IconComponent, RevealDirective, DropdownComponent, SocialLinksComponent, MobileNumberDirective],
+  imports: [ReactiveFormsModule, IconComponent, GrowthFieldComponent, RevealDirective, DropdownComponent, SocialLinksComponent, MobileNumberDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',

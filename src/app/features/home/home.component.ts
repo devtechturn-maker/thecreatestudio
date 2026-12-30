@@ -1,17 +1,29 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterNextRender, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterNextRender, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
+import { DeviceComponent } from '../../shared/components/device.component';
+import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
+import { IconComponent } from '../../shared/components/icon.component';
+import { ProcessComponent } from '../../shared/components/process.component';
 import { HeroFormComponent } from './hero-form.component';
 import { MagneticDirective } from '../../shared/directives/magnetic.directive';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { CounterDirective } from '../../shared/directives/counter.directive';
 import { MotionService } from '../../core/services/motion.service';
 import { SITE } from '../../core/config/site.config';
 import { PROJECTS } from '../../core/config/portfolio.data';
 import { TESTIMONIALS } from '../../core/config/testimonials.data';
 
+/** Projects whose work already appears in the services story. */
+const IN_STORY = ['sanket-arch', 'society-assets', 'shootzone'];
+
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CtaSectionComponent, HeroFormComponent, MagneticDirective, CounterDirective],
+  imports: [
+    NgTemplateOutlet, RouterLink, CtaSectionComponent, DeviceComponent, GrowthFieldComponent, IconComponent, ProcessComponent,
+    HeroFormComponent, MagneticDirective, RevealDirective, CounterDirective,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,39 +32,49 @@ export class HomeComponent implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly motion = inject(MotionService);
   private ctx?: gsap.Context;
+  private chapters?: IntersectionObserver;
   private destroyed = false;
 
   protected readonly site = SITE;
   // These sections appear by themselves once real (non-demo, non-sample) content is added.
-  protected readonly featured = PROJECTS.filter((p) => p.featured && !p.demo).slice(0, 4);
+  protected readonly moreWork = PROJECTS.filter((p) => p.featured && !p.demo && !IN_STORY.includes(p.slug)).slice(0, 4);
   protected readonly testimonials = TESTIMONIALS.filter((t) => !t.sample);
 
-  protected readonly marquee = ['Google ads', 'Branding', 'SEO', 'Social media', 'Websites', 'Mobile apps', 'Reels'];
-
-  protected readonly chat = [
-    { from: 'client', text: 'I have a business, but nobody finds me online.' },
-    { from: 'studio', text: 'We build your website, your app and your marketing.' },
-    { from: 'result', text: 'Now your customers find you first.' },
+  protected readonly statement = [
+    { text: 'You have a business, but nobody finds you online.', key: false },
+    { text: 'We build your website, your app and your marketing.', key: false },
+    { text: 'Now your customers find you first.', key: true },
   ];
-  /** Bar heights, in percent of the tallest bar. */
-  protected readonly bars = [22, 36, 30, 58, 74, 100];
+
+  /** Index of the service chapter in the middle of the screen; drives the sticky stage. */
+  protected readonly active = signal(0);
+  protected readonly feed = [['carousel-1', 'post-1', 'carousel-4'], ['carousel-5', 'carousel-2', 'carousel-3']];
 
   protected readonly services = [
     {
-      title: 'Digital marketing', tone: 'teal', link: '/digital-marketing', fragment: undefined,
+      title: 'Digital marketing', scene: 'social', link: '/digital-marketing', fragment: undefined, more: 'Marketing services',
       text: 'Get more customers from search, social media and ads.',
       items: ['SEO and Google ranking', 'Social media marketing', 'Google and Meta ads'],
+      clients: [{ name: 'Sanket Arch', url: 'https://www.instagram.com/sanket.arch/' }],
     },
     {
-      title: 'Website design', tone: 'cream', link: '/development', fragment: 'websites',
+      title: 'Website design', scene: 'web', link: '/development', fragment: 'websites', more: 'Website services',
       text: 'Fast websites that make visitors call, message or buy.',
       items: ['Business and online store sites', 'Landing pages', 'SEO built in'],
+      clients: [{ name: 'ShootZone Photography', url: 'https://shootzone.in/' }, { name: 'Society Assets', url: 'https://societyassets.in/' }],
     },
     {
-      title: 'Mobile apps', tone: 'coral', link: '/development', fragment: 'mobile',
+      title: 'Mobile apps', scene: 'app', link: '/development', fragment: 'mobile', more: 'App services',
       text: 'Android and iOS apps people enjoy and keep using.',
       items: ['UI and UX design', 'Android and iOS development', 'Launch and support'],
+      clients: [{ name: 'Society Assets', url: 'https://societyassets.in/' }],
     },
+  ];
+
+  protected readonly designs = [
+    { src: 'chaitrak-banner.webp', name: 'Chaitrak', type: 'Banner', shape: 'wide', w: 1600, h: 534 },
+    { src: 'shyamal-coming-soon.webp', name: 'Shyamal', type: 'Launch poster', shape: 'half', w: 1000, h: 662 },
+    { src: 'ars-logo.webp', name: 'ARS', type: 'Logo', shape: 'logo', w: 800, h: 666 },
   ];
 
   protected readonly steps = [
@@ -63,7 +85,10 @@ export class HomeComponent implements OnDestroy {
   ];
 
   constructor() {
-    afterNextRender(() => this.animate());
+    afterNextRender(() => {
+      this.watchChapters();
+      this.animate();
+    });
   }
 
   protected toServices(): void {
@@ -72,60 +97,41 @@ export class HomeComponent implements OnDestroy {
       ?.scrollIntoView({ behavior: this.motion.reduced ? 'auto' : 'smooth' });
   }
 
+  private watchChapters(): void {
+    const items = [...this.host.nativeElement.querySelectorAll('.chapter')];
+    // A thin band across the middle of the screen: whichever chapter crosses it is active.
+    this.chapters = new IntersectionObserver(
+      (entries) => entries.filter((e) => e.isIntersecting).forEach((e) => this.active.set(items.indexOf(e.target))),
+      { rootMargin: '-50% 0px -49% 0px' },
+    );
+    items.forEach((el) => this.chapters!.observe(el));
+  }
+
   private animate(): void {
     if (this.motion.reduced) return;
     const { gsap } = this.motion;
-    const root = this.host.nativeElement;
 
     this.ctx = gsap.context(() => {
       // Hero: built paused so nothing flashes while the loader is still on screen.
       const intro = gsap
-        .timeline({ paused: true, defaults: { ease: 'power4.out', duration: 0.8 } })
-        .from('.hero__eyebrow', { x: -24, autoAlpha: 0 })
-        .from('.hero__title .line > span', { yPercent: 115, duration: 1, stagger: 0.12 }, '<.1')
-        .from('.hero__text', { y: 18, autoAlpha: 0 }, '<.3')
-        .from('.hero__actions > *', { scale: 0.7, autoAlpha: 0, stagger: 0.1, ease: 'back.out(1.8)', clearProps: 'all' }, '<.15')
-        .from('.hero__form', { y: 30, autoAlpha: 0, duration: 0.9, clearProps: 'transform' }, 0.3);
+        .timeline({ paused: true, defaults: { ease: 'power4.out', duration: 0.9 } })
+        .from('.hero__title .line > span', { yPercent: 120, duration: 1.2, stagger: 0.12 })
+        .from('.hero__kicker, .hero__text, .hero__actions', { y: 20, autoAlpha: 0, stagger: 0.1, clearProps: 'all' }, 0.35)
+        .from('.hero__form', { y: 48, autoAlpha: 0, duration: 1.1, clearProps: 'all' }, 0.25);
       void this.motion.whenLoaded().then(() => {
         if (!this.destroyed) intro.play();
       });
 
-      // Chat plays out like a real conversation, then the growth bars rise.
-      const chat = gsap.timeline({ scrollTrigger: { trigger: '.chat', start: 'top 80%', once: true } });
-      gsap.utils.toArray<HTMLElement>('.bubble').forEach((bubble) => {
-        const typing = bubble.querySelector('.typing');
-        const text = bubble.querySelector('.bubble__text');
-        const origin = bubble.classList.contains('bubble--client') ? '0% 100%' : '100% 100%';
-        chat
-          .from(bubble, { scale: 0.5, autoAlpha: 0, transformOrigin: origin, duration: 0.45, ease: 'back.out(1.7)' })
-          .fromTo(typing, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, delay: 0.35 }, '<')
-          .from(text, { autoAlpha: 0, duration: 0.3 });
+      gsap.fromTo('.say .w', { opacity: 0.16 }, {
+        opacity: 1, stagger: 0.1, ease: 'none',
+        scrollTrigger: { trigger: '.say__text', start: 'top 82%', end: 'bottom 48%', scrub: 0.4 },
       });
-      chat.from('.bar', { scaleY: 0, transformOrigin: '50% 100%', stagger: 0.1, duration: 0.7, ease: 'back.out(1.4)' }, '-=.1');
-
-      gsap.from('.services__head > *', {
-        y: 28, autoAlpha: 0, stagger: 0.12, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: '.services__head', start: 'top 88%', once: true },
-      });
-      gsap.utils.toArray<HTMLElement>('.service').forEach((card, i) => {
-        gsap
-          .timeline({ scrollTrigger: { trigger: card, start: 'top 90%', once: true }, delay: window.innerWidth >= 900 ? i * 0.15 : 0 })
-          .from(card, { scale: 0.75, y: 35, autoAlpha: 0, transformOrigin: '0% 100%', duration: 0.65, ease: 'back.out(1.5)', clearProps: 'all' })
-          .from(card.querySelectorAll('li'), { x: -18, autoAlpha: 0, stagger: 0.09, duration: 0.35 }, '-=.25');
-      });
-
-      gsap.from('.how h2', { y: 28, autoAlpha: 0, scrollTrigger: { trigger: '.how', start: 'top 88%', once: true } });
-      gsap.utils.toArray<HTMLElement>('.step').forEach((step) => {
-        gsap
-          .timeline({ scrollTrigger: { trigger: step, start: 'top 92%', once: true } })
-          .from(step.querySelector('.step__line'), { scaleX: 0, transformOrigin: 'left', duration: 0.8, ease: 'power3.inOut' })
-          .from(step.querySelectorAll('h3, p'), { y: 18, autoAlpha: 0, stagger: 0.1, duration: 0.4 }, '-=.4');
-      });
-    }, root);
+    }, this.host.nativeElement);
   }
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.chapters?.disconnect();
     this.ctx?.revert();
   }
 }
