@@ -4,12 +4,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IconComponent } from '../../shared/components/icon.component';
-import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
 import { DropdownComponent } from '../../shared/components/dropdown/dropdown.component';
 import { SocialLinksComponent } from '../../shared/components/social-links/social-links.component';
 import { describeSocialLinks, socialLinksValidator } from '../../shared/components/social-links/social-links.util';
 import { MOBILE_PATTERN, MobileNumberDirective } from '../../shared/directives/mobile-number.directive';
-import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { Web3FormsService } from '../../core/services/web3forms.service';
 import { BUDGETS, CONTACT_SERVICES, SOCIAL_SERVICES } from '../../core/config/services.data';
 import { SITE, whatsappLink } from '../../core/config/site.config';
@@ -19,7 +17,7 @@ const COOLDOWN_MS = 60_000;
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, IconComponent, GrowthFieldComponent, RevealDirective, DropdownComponent, SocialLinksComponent, MobileNumberDirective],
+  imports: [ReactiveFormsModule, IconComponent, DropdownComponent, SocialLinksComponent, MobileNumberDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',

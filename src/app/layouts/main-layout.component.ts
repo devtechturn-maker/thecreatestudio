@@ -22,7 +22,7 @@ import { MotionService } from '../core/services/motion.service';
   `,
   styles: `
     main { display: block; outline: none; min-height: 60vh; background: var(--bg); }
-    .curtain { position: fixed; inset: 0; z-index: 95; background: #062d34; border-bottom: 6px solid var(--yellow); transform: translateY(-101%); pointer-events: none; }
+    .curtain { position: fixed; inset: 0; z-index: 95; background: var(--yellow); transform: translateY(-101%); pointer-events: none; }
   `,
 })
 export class MainLayoutComponent {
@@ -38,7 +38,7 @@ export class MainLayoutComponent {
       this.motion.refresh();
       return;
     }
-    // Page transition: a panel in the hero's own colour lifts away while the new headline rises.
+    // Page transition: a brand-yellow panel lifts away while the new headline rises.
     gsap.timeline({ onComplete: () => ScrollTrigger.refresh() })
       .fromTo(this.curtain().nativeElement, { yPercent: 0, y: 0 }, { yPercent: -101, duration: 0.75, ease: 'power4.inOut' });
   }

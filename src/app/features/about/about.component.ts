@@ -1,139 +1,81 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '../../shared/components/icon.component';
-import { DeviceComponent } from '../../shared/components/device.component';
-import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-about',
-  imports: [RouterLink, IconComponent, DeviceComponent, GrowthFieldComponent, CtaSectionComponent, RevealDirective],
+  imports: [RouterLink, CtaSectionComponent, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero t-dark" aria-labelledby="about-title">
-    <app-growth-field />
+  <section class="page-hero t-yellow" aria-labelledby="about-title">
     <div class="container">
-      <h1 id="about-title" class="display-l" appReveal="mask">
-        <span class="line"><span>Marketing, design</span></span>
-        <span class="line"><span>and technology</span></span>
-        <span class="line"><span>under one roof.</span></span>
-      </h1>
+      <h1 id="about-title" class="display-l">One team for your marketing, your website and your app.</h1>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="who-title">
-    <div class="container who">
-      <h2 id="who-title" class="h2" appReveal>TheCreateStudio is a creative digital agency helping businesses build a powerful digital presence.</h2>
-      <div class="who__text" appReveal [revealDelay]="0.1">
-        <p>Most businesses juggle a designer, a marketer and a developer who never talk to each other.</p>
-        <p>We bring all three together so your brand, your content and your product tell one consistent story and grow together.</p>
-        <a routerLink="/work" class="btn btn--primary">See our work <app-icon name="arrow" [size]="18" /></a>
+  <section class="section" aria-label="About TheCreateStudio">
+    <div class="container story">
+      <p class="story__lead">Many businesses hire a designer, a marketer and a developer separately, then spend their own time explaining the same thing to all three.</p>
+      <div>
+        <p>At TheCreateStudio they sit in one team. The people designing your posts know what your website looks like, and the people building your app know what your ads promise.</p>
+        <p>Our mission is to make professional digital solutions accessible to businesses through creativity, innovation and technology. We want to become a trusted creative and technology partner for brands looking to grow in the digital world.</p>
       </div>
     </div>
   </section>
 
-  <section class="section mv t-dark" aria-label="Mission and vision">
-    <div class="container mv__grid">
-      <article appReveal>
-        <h2 class="h4">Our mission</h2>
-        <p>To make professional digital solutions accessible to businesses through creativity, innovation, and technology.</p>
-      </article>
-      <article appReveal [revealDelay]="0.12">
-        <h2 class="h4">Our vision</h2>
-        <p>To become a trusted creative and technology partner for brands looking to grow in the digital world.</p>
-      </article>
-    </div>
+  <section class="doors" aria-label="What we do">
+    <a routerLink="/digital-marketing">
+      <div class="doors__img" appReveal="image"><img src="assets/projects/designs/shyamal-coming-soon.webp" alt="Launch poster designed for Shyamal" width="1000" height="662" loading="lazy" /></div>
+      <h2>Digital marketing</h2>
+      <p>Social media, design, video, SEO, ads and branding</p>
+    </a>
+    <a routerLink="/development">
+      <div class="doors__img" appReveal="image"><img src="assets/projects/shootzone.jpg" alt="Website built for ShootZone Photography" width="1440" height="900" loading="lazy" /></div>
+      <h2>Websites and apps</h2>
+      <p>Websites, web applications, mobile apps and UI/UX</p>
+    </a>
   </section>
 
-  <section class="section" aria-labelledby="diff-title">
-    <div class="container diff">
-      <div class="diff__head">
-        <h2 id="diff-title" class="h2" appReveal="mask"><span class="line"><span>Six reasons</span></span><span class="line"><span>brands choose us</span></span></h2>
-        <p class="lead" appReveal>We're built around how modern businesses actually grow: online, across channels, with marketing and technology working as one.</p>
-      </div>
-      <ul class="diff__list">
-        @for (d of diffs; track d.title) {
-          <li appReveal>
-            <app-icon [name]="d.icon" [size]="28" />
-            <div>
-              <h3 class="h3">{{ d.title }}</h3>
-              <p class="muted">{{ d.text }}</p>
-            </div>
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="two-title">
-    <div class="container">
-      <div class="section-head"><h2 id="two-title" class="h2" appReveal="mask"><span class="line"><span>Two divisions,</span></span><span class="line"><span>one goal: your growth</span></span></h2></div>
-      <div class="two">
-        <a routerLink="/digital-marketing" class="two__card two__card--dm" appReveal>
-          <div class="two__media posts" aria-hidden="true">
-            @for (p of ['carousel-5', 'post-1', 'carousel-2']; track p) { <img [src]="'assets/projects/sanket-arch/' + p + '.webp'" alt="" width="540" height="676" loading="lazy" /> }
-          </div>
-          <h3 class="h3">Digital marketing and brand growth</h3>
-          <span class="link-arrow">See marketing services <app-icon name="arrow" [size]="18" /></span>
-        </a>
-        <a routerLink="/development" class="two__card two__card--dev" appReveal [revealDelay]="0.1">
-          <div class="two__media" aria-hidden="true"><app-device kind="browser" url="shootzone.in" src="assets/projects/shootzone.jpg" alt="" /></div>
-          <h3 class="h3">Website and app development</h3>
-          <span class="link-arrow">See development services <app-icon name="arrow" [size]="18" /></span>
-        </a>
-      </div>
+  <section class="section" aria-labelledby="expect-title">
+    <div class="container expect">
+      <h2 id="expect-title" class="h2">What working with us is like</h2>
+      <dl>
+        @for (e of expect; track e.title) { <div><dt>{{ e.title }}</dt><dd>{{ e.text }}</dd></div> }
+      </dl>
     </div>
   </section>
 
   <app-cta-section />
   `,
   styles: `
-    .who, .diff { display: grid; gap: 2rem clamp(2.5rem, 7vw, 7rem); }
-    .who__text { display: grid; gap: 1.25rem; align-content: start; justify-items: start; font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--text-2); }
-    .who__text p { max-width: 56ch; }
-    .who__text .btn { margin-top: .75rem; }
-    .mv { background: var(--bg); }
-    .mv__grid { display: grid; gap: 3rem clamp(2.5rem, 7vw, 7rem); }
-    .mv article { padding-top: 1.5rem; border-top: 3px solid var(--yellow); }
-    .mv h2 { color: var(--text-2); }
-    .mv p { margin-top: 1.25rem; font-stretch: var(--wide); font-weight: 600; font-size: clamp(1.4rem, 2.5vw, 2.2rem); letter-spacing: -.025em; line-height: 1.2; text-wrap: pretty; }
-    .diff__head { display: grid; gap: 1.5rem; align-content: start; }
-    .diff__list li { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; padding-block: 1.9rem; border-top: 1px solid var(--line); }
-    .diff__list li:last-child { border-bottom: 1px solid var(--line); }
-    .diff__list app-icon { margin-top: .2rem; color: var(--accent); }
-    .diff__list p { margin-top: .5rem; max-width: 52ch; }
-    .two { display: grid; gap: clamp(1.25rem, 2vw, 2rem); }
-    .two__card { display: grid; justify-items: start; align-content: start; gap: 1rem; }
-    .two__media { position: relative; width: 100%; aspect-ratio: 16 / 11; margin-bottom: .5rem; overflow: hidden; border-radius: var(--radius-lg); }
-    .two__card--dm .two__media { background: var(--teal); }
-    .two__card--dev .two__media { background: var(--yellow); }
-    .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; padding: 0 7%; align-items: center; }
-    .posts img { border-radius: 10px; transition: transform .8s var(--ease); }
-    .posts img:nth-child(odd) { transform: translateY(9%); }
-    .posts img:nth-child(even) { transform: translateY(-9%); }
-    .two__media app-device { position: absolute; left: 9%; right: 9%; top: 14%; transition: transform .8s var(--ease); }
-    @media (hover: hover) {
-      .two__card:hover .posts img:nth-child(odd) { transform: translateY(-5%); }
-      .two__card:hover .posts img:nth-child(even) { transform: translateY(5%); }
-      .two__card:hover app-device { transform: translateY(-5%); }
-      .two__card:hover .link-arrow::after { animation: redraw .8s var(--ease); }
-    }
-    @media (min-width: 900px) {
-      .who { grid-template-columns: 1.25fr 1fr; }
-      .mv__grid, .two { grid-template-columns: 1fr 1fr; }
-      .diff { grid-template-columns: 1fr 1.25fr; }
-      .diff__head { position: sticky; top: calc(var(--nav-h) + 2.5rem); align-self: start; }
-    }
+    .story, .expect { display: grid; gap: 1.75rem clamp(2rem, 5vw, 5rem); }
+    .story__lead { font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: pretty; }
+    .story div { display: grid; gap: 1.1rem; align-content: start; font-size: clamp(1.15rem, 1.4vw, 1.3rem); line-height: 1.45; color: var(--text-2); }
+    .doors { display: grid; gap: 2.5rem 0; }
+    .doors a { display: block; }
+    .doors__img { overflow: hidden; aspect-ratio: 16 / 10; }
+    .doors img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease); }
+    .doors h2 { margin: 1.25rem var(--gutter) 0; font-size: clamp(1.8rem, 3.2vw, 3rem); }
+    .doors h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; text-decoration-color: transparent; transition: text-decoration-color .25s; }
+    .doors p { margin: .4rem var(--gutter) 0; color: var(--text-2); }
+    @media (hover: hover) { .doors a:hover img { transform: scale(1.03); } .doors a:hover h2 { text-decoration-color: currentColor; } }
+    dl { margin: 0; }
+    dl div { display: grid; gap: .35rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line-strong); }
+    dt { font-size: 1.35rem; font-weight: 650; line-height: 1.2; }
+    dd { margin: 0; color: var(--text-2); }
+    @media (min-width: 700px) { .doors { grid-template-columns: 1fr 1fr; } dl div { grid-template-columns: 1fr 1.4fr; } }
+    @media (min-width: 900px) { .story { grid-template-columns: 1.15fr 1fr; } }
+    @media (min-width: 1100px) { .expect { grid-template-columns: 1fr 1.9fr; } }
   `,
 })
 export class AboutComponent {
-  protected readonly diffs = [
-    { icon: 'layers', title: 'Marketing + Development Under One Roof', text: 'One team handles your brand, content, website and app, so it stays consistent, faster and simpler for you.' },
-    { icon: 'bulb', title: 'Creative and Strategic Approach', text: 'Bold ideas grounded in research, goals and a clear understanding of your audience.' },
-    { icon: 'cpu', title: 'Modern Technology', text: 'We build with current, reliable frameworks for speed, security and scalability.' },
-    { icon: 'chart', title: 'Business-Focused Solutions', text: 'Every deliverable is tied to a business outcome: awareness, leads, sales or efficiency.' },
-    { icon: 'mail', title: 'Transparent Communication', text: 'Clear timelines, honest reporting and a single point of contact throughout.' },
-    { icon: 'handshake', title: 'Long-Term Support', text: 'We continue to maintain, improve and grow with you long after launch.' },
+  protected readonly expect = [
+    { title: 'One contact person', text: 'You talk to one person throughout, whatever services you take.' },
+    { title: 'Clear timelines', text: 'You know what is being made and when, and our reports are honest.' },
+    { title: 'Work tied to a goal', text: 'Every piece has a purpose: more awareness, more leads, more sales or less manual work.' },
+    { title: 'Ideas backed by research', text: 'We look at your audience and your goals before we design.' },
+    { title: 'Reliable technology', text: 'We build with current, well-supported tools, chosen for speed and security.' },
+    { title: 'Help after launch', text: 'We keep maintaining and improving what we made.' },
   ];
 }

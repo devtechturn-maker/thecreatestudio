@@ -41,10 +41,10 @@
   --btn-hover-bg: var(--cream);
   --btn-hover-fg: #111;
 
-  --f-display: 'Archivo', system-ui, sans-serif;
-  --f-body: 'Archivo', system-ui, sans-serif;
+  --f-display: 'Anek Latin', 'Anek Devanagari', system-ui, sans-serif;
+  --f-body: 'Anek Latin', 'Anek Devanagari', system-ui, sans-serif;
   --f-alt: var(--f-body);
-  --wide: 114%;                /* headline width: echoes the wide capitals of the logo */
+  --wide: 92%;                 /* headline width */
 
   --section: clamp(4.5rem, 10vw, 9rem);
   --gutter: clamp(1.15rem, 4vw, 3rem);
@@ -77,6 +77,20 @@
   color: var(--text);
 }
 
+/* Brand yellow as a surface: navigation bar and home hero */
+.t-yellow {
+  --scheme: light;
+  --bg: var(--yellow); --bg-2: #f5d600; --bg-3: #f5d600; --panel: #fff; --hover: #f1f6f5;
+  --text: #062d34; --text-2: #2c4a4a; --accent: #062d34; --purple: var(--accent); --ice: var(--text-2);
+  --tint: rgba(6, 45, 52, .08); --ring: rgba(6, 45, 52, .2);
+  --line: rgba(6, 45, 52, .2); --line-strong: rgba(6, 45, 52, .45);
+  --danger: #a11a10; --danger-bg: #fff1ef; --warn: #713a00; --warn-bg: #fff6dd;
+  --btn-hover-bg: #0b5563; --btn-hover-fg: #fff;
+  --logo-mark: #062d34; --logo-knock: var(--yellow); --logo-word: #062d34; --logo-spot: #fff;
+  color: var(--text);
+}
+.t-light, .t-dark, .t-yellow { --radius: 4px; --radius-lg: 4px; --radius-btn: 6px; }
+
 /* breakpoints: sm 600, md 900, lg 1200 */
 *, *::before, *::after { box-sizing: border-box; }
 /* A component's own display rule must never override the hidden attribute */
@@ -84,7 +98,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.6;
+  font-family: var(--f-body); font-size: 1.125rem; line-height: 1.5;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 body.is-loading { overflow: hidden; }
@@ -102,9 +116,9 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .skip-link:focus { top: 1rem; }
 
 /* ---------- Typography ---------- */
-h1, h2, h3, h4 { font-family: var(--f-display); font-stretch: var(--wide); font-weight: 650; letter-spacing: -0.022em; line-height: 1.08; text-wrap: balance; }
-.display-l { font-size: clamp(2.35rem, 6vw, 5.25rem); line-height: 1.01; letter-spacing: -0.035em; }
-.h2 { font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; }
+h1, h2, h3, h4 { font-family: var(--f-display); font-stretch: var(--wide); font-weight: 700; letter-spacing: -0.015em; line-height: 1.04; text-wrap: balance; }
+.display-l { font-size: clamp(2.35rem, 6vw, 5.25rem); line-height: .98; letter-spacing: -0.02em; }
+.h2 { font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.018em; }
 .h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.15; }
 .h4 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.3; }
 .lead { font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--text-2); line-height: 1.55; max-width: 56ch; text-wrap: pretty; }
@@ -123,12 +137,14 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-stretch: var(--wide); font-
 
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero {
-  position: relative; overflow: hidden; background: var(--bg);
-  padding-top: calc(var(--nav-h) + clamp(3.5rem, 9vw, 8rem)); padding-bottom: clamp(3.5rem, 8vw, 7rem);
-  > .container { position: relative; z-index: 1; }
-  .lead { margin-top: 1.5rem; }
-  .btn-row { margin-top: 2.25rem; }
+  background: var(--bg); padding-block: calc(var(--nav-h) + clamp(2rem, 5vw, 4.5rem)) clamp(2.5rem, 5vw, 4.5rem);
+  h1 { max-width: 13em; text-wrap: pretty; }
+  .lead { color: var(--text); }
+  h1 + .lead { margin-top: 1.25rem; }
+  .btn { margin-top: 1.5rem; }
 }
+.page-hero__split { display: grid; gap: 1.75rem clamp(2rem, 5vw, 5rem); }
+@media (min-width: 1000px) { .page-hero__split { grid-template-columns: 1.9fr 1fr; align-items: end; } }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -146,6 +162,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-stretch: var(--wide); font-
 .btn:active { scale: .98; }
 .btn app-icon { transition: transform .4s var(--ease); }
 .btn--primary { background: var(--yellow); color: var(--ink); }
+.t-yellow .btn--primary { background: var(--teal-deep); color: #fff; }
 .btn--ghost { border: 1.5px solid var(--line-strong); color: var(--text); }
 @media (hover: hover) { .btn--ghost:hover { border-color: var(--btn-hover-bg); } }
 .btn--dark { background: var(--ink); color: #fff; }

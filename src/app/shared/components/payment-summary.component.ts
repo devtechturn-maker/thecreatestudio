@@ -36,8 +36,8 @@ import { Balance } from '../../core/api/ledger.api';
     .totals div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem .6rem; padding: .7rem .9rem; border-radius: 14px; background: var(--bg); }
     dt { color: var(--text-2); font-size: .8rem; font-weight: 700; }
     dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
-    .good { color: #86efac; }
-    .left { color: var(--yellow); }
+    .good { color: var(--good, #86efac); }
+    .left { color: var(--accent); }
     .track { height: 9px; border-radius: 9px; background: var(--bg); overflow: hidden; }
     .track span { display: block; height: 100%; border-radius: inherit; background: var(--yellow); transition: width .8s var(--ease); }
     .split { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; color: var(--text-2); font-size: .85rem; }

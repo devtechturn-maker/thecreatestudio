@@ -1,46 +1,25 @@
-<section class="page-hero t-dark" aria-labelledby="contact-title">
-  <app-growth-field />
-  <div class="container">
-    <h1 id="contact-title" class="display-l" appReveal="mask">
-      <span class="line"><span>Let's create</span></span>
-      <span class="line"><span>something great.</span></span>
-    </h1>
-    <p class="lead" appReveal>Tell us about your business and what you'd like to achieve. We'll get back to you with ideas and next steps.</p>
-  </div>
-</section>
-
-<section class="section contact" aria-label="Contact form and details">
+<section class="contact t-yellow" aria-labelledby="contact-title">
   <div class="container contact__grid">
-    <aside class="contact__info" appReveal>
-      <h2 class="h3">Prefer to reach out directly?</h2>
+    <div class="contact__info">
+      <h1 id="contact-title" class="display-l">Tell us what you need.</h1>
+      <p class="lead">We read every enquiry and reply the way you prefer. Then we send you a plan, a timeline and a quote.</p>
       <ul class="info-list">
         @if (site.contact.email) {
-          <li><app-icon name="mail" /><div><small>Email</small><a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a></div></li>
+          <li><div><small>Email</small><a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a></div></li>
         }
         @if (site.contact.phone) {
-          <li><app-icon name="phone" /><div><small>Phone</small><a [href]="'tel:' + site.contact.phone.replace(' ', '')">{{ site.contact.phone }}</a></div></li>
+          <li><div><small>Phone</small><a [href]="'tel:' + site.contact.phone.replace(' ', '')">{{ site.contact.phone }}</a></div></li>
         }
         @if (wa) {
-          <li><app-icon name="whatsapp" /><div><small>WhatsApp</small><a [href]="wa" target="_blank" rel="noopener noreferrer">Chat with us</a></div></li>
+          <li><div><small>WhatsApp</small><a [href]="wa" target="_blank" rel="noopener noreferrer">Chat with us</a></div></li>
         }
         @if (site.contact.address) {
-          <li><app-icon name="location" /><div><small>Office</small><span>{{ site.contact.address }}</span></div></li>
-        }
-        @if (!site.contact.email && !site.contact.phone && !wa) {
-          <li><app-icon name="spark" /><div><small>Inquiries</small><span>Use the form. We read every message.</span></div></li>
+          <li><div><small>Office</small><span>{{ site.contact.address }}</span></div></li>
         }
       </ul>
-      <div class="info-steps">
-        <h3 class="h4">What happens next?</h3>
-        <ol>
-          <li><span>1</span>We review your inquiry.</li>
-          <li><span>2</span>We reach out via your preferred method.</li>
-          <li><span>3</span>We share a plan, timeline and quote.</li>
-        </ol>
-      </div>
-    </aside>
+    </div>
 
-    <div class="contact__form-wrap" appReveal [revealDelay]="0.1">
+    <div class="contact__form-wrap">
       @if (!configured) {
         <p class="notice config-note" role="note">
           <strong>Setup required:</strong> add your Web3Forms access key in <code>src/environments/environment*.ts</code> to enable this form.

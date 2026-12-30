@@ -1,11 +1,7 @@
-<section class="page-hero t-dark" aria-labelledby="work-title">
-  <app-growth-field />
+<section class="page-hero t-yellow" aria-labelledby="work-title">
   <div class="container">
-    <h1 id="work-title" class="display-l" appReveal="mask">
-      <span class="line"><span>Ideas made</span></span>
-      <span class="line"><span>visible.</span></span>
-    </h1>
-    <p class="lead" appReveal>Websites and apps we have designed and built for our clients.</p>
+    <h1 id="work-title" class="display-l">Work our clients use every day.</h1>
+    <p class="lead">An Instagram page, an app for housing societies and a wedding photographer’s website.</p>
   </div>
 </section>
 
@@ -49,13 +45,12 @@
     }
   </div>
   <div class="pcard__info">
-    <p class="muted">{{ p.category }} @if (p.demo) { <span class="chip chip--demo">Demo</span> }</p>
-    <h2 class="h2">{{ p.title }}</h2>
-    <p class="lead">{{ p.summary }}</p>
-    <ul class="chips" aria-label="Technologies and tools">
-      @for (t of p.technologies; track t) { <li class="chip">{{ t }}</li> }
-    </ul>
-    <span class="link-arrow">{{ p.cardLink ? (p.liveLabel ?? 'Visit live website') : 'View project' }} <app-icon name="arrow" [size]="18" /></span>
+    <h2>{{ p.title }}</h2>
+    <div>
+      <p>{{ p.summary }} @if (p.demo) { <span class="chip chip--demo">Demo</span> }</p>
+      <p class="muted">{{ p.technologies.join(', ') }}</p>
+      <span class="link-arrow">{{ p.cardLink ? (p.liveLabel ?? 'Visit live website') : 'View project' }} <app-icon name="arrow" [size]="18" /></span>
+    </div>
   </div>
 </ng-template>
 
@@ -139,4 +134,4 @@
   }
 </dialog>
 
-<app-cta-section [lines]="['Your project', 'could be next.']" text="Let's create work you'll be proud to show off." button="Start your project" />
+<app-cta-section text="We'll talk, then send you a plan and a price. Once you agree, we design and build it with you." />

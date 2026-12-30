@@ -4,7 +4,6 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/components/icon.component';
-import { GrowthFieldComponent } from '../../shared/components/growth-field.component';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { MotionService } from '../../core/services/motion.service';
@@ -12,7 +11,7 @@ import { PORTFOLIO_CATEGORIES, PROJECTS, PortfolioCategory, Project } from '../.
 
 @Component({
   selector: 'app-portfolio',
-  imports: [RouterLink, NgTemplateOutlet, IconComponent, GrowthFieldComponent, CtaSectionComponent, RevealDirective],
+  imports: [RouterLink, NgTemplateOutlet, IconComponent, CtaSectionComponent, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './portfolio.component.html',
   styleUrl: './portfolio.component.scss',
@@ -62,8 +61,8 @@ export class PortfolioComponent implements OnDestroy {
     const { gsap } = this.motion;
     // Content updates immediately; the animation is purely decorative.
     setTimeout(() => {
-      gsap.fromTo(grid.children, { autoAlpha: 0, y: 30, scale: 0.97 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.05, ease: 'power3.out', clearProps: 'all' });
+      gsap.fromTo(grid.children, { autoAlpha: 0, y: 30 },
+        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', clearProps: 'all' });
       this.motion.refresh();
     });
   }

@@ -28,8 +28,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         <path d="M787 505h47v13h-16v48h-15v-48h-16z" />
         <path d="M843 505h36v12h-22v12h19v12h-19v13h22v12h-36z" />
       </g>
-      <path class="yellow play" d="M592 526l19 10-19 10z" />
-      <path class="yellow" d="M754 536l13 30h-26z" />
+      <path class="spot play" d="M592 526l19 10-19 10z" />
+      <path class="spot" d="M754 536l13 30h-26z" />
       <g class="studio">
         <path d="M594 593.5h-24c-5 0-5 7 0 7h19c5 0 5 7 0 7h-24" />
         <path d="M610 593.5h28m-14 0v15" />
@@ -47,10 +47,11 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     :host { display: inline-block; line-height: 0; }
     .logo { display: block; width: clamp(118px, 11vw, 148px); height: auto; overflow: visible; }
     .logo--lg { width: min(440px, 72vw); }
-    .yellow { fill: var(--yellow); }
-    .teal { fill: var(--teal); }
-    .cream { fill: #fff; }
-    .studio { fill: none; stroke: var(--yellow); stroke-width: 4; }
+    .yellow { fill: var(--logo-mark, var(--yellow)); }
+    .teal { fill: var(--logo-knock, var(--teal)); }
+    .cream { fill: var(--logo-word, #fff); }
+    .spot { fill: var(--logo-spot, var(--yellow)); }
+    .studio { fill: none; stroke: var(--logo-mark, var(--yellow)); stroke-width: 4; }
     .burst path, .play { transform-box: fill-box; transform-origin: 100% 100%; }
     .burst path { animation: flick .7s var(--ease) 3 backwards; }
     .burst path:nth-child(2) { animation-delay: .1s; }

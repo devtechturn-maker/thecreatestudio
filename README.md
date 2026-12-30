@@ -7,7 +7,7 @@
 - **TypeScript** + **SCSS** design system (`src/styles.scss`)
 - **GSAP 3 + ScrollTrigger** for animations (every component cleans up its tweens and triggers on destroy)
 - **Web3Forms** for the contact form. There is no backend, SMTP or database.
-- Google Fonts: Archivo (variable; headlines use its wide width)
+- Google Fonts: Anek Latin + Anek Devanagari (variable)
 
 > Note: Angular 22 (the newest version) needs Node ≥ 24.15. This machine has Node 24.11.1, so the project uses Angular 21. To upgrade later, update Node and then run `ng update @angular/core@22 @angular/cli@22`.
 
@@ -21,8 +21,7 @@ src/
       services/    seo.service.ts, motion.service.ts (GSAP), web3forms.service.ts
     shared/
       components/  navbar/, footer, loader, cursor, floating-actions (WhatsApp + back-to-top),
-                   cta-section, brand (wordmark), icon, growth-field (hero backdrop),
-                   device (browser/phone frame), process (scroll-filled steps), tile-art
+                   cta-section, brand (wordmark), icon, service-list (service rows with client work)
       directives/  reveal, magnetic, counter
     features/      home/, about/, digital-marketing/, development/, portfolio/,
                    contact/, legal/ (privacy, terms), not-found/

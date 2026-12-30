@@ -1,11 +1,7 @@
-<section class="page-hero t-dark" aria-labelledby="creatives-title">
-  <app-growth-field />
+<section class="page-hero t-yellow" aria-labelledby="creatives-title">
   <div class="container">
-    <h1 id="creatives-title" class="display-l" appReveal="mask">
-      <span class="line"><span>Posts, carousels</span></span>
-      <span class="line"><span>and designs.</span></span>
-    </h1>
-    <p class="lead" appReveal>Social media content we plan, design and publish for our clients.</p>
+    <h1 id="creatives-title" class="display-l">Posts, carousels and designs we’ve made.</h1>
+    <p class="lead">Tap any piece to see it full size.</p>
   </div>
 </section>
 
@@ -57,19 +53,16 @@
           @if (c.carousels.length) {
             <section class="group" [attr.aria-label]="c.name + ' carousels'">
               <h3 class="group__title">Carousels <span>{{ c.carousels.length }}</span></h3>
-              <ul class="grid grid--posts">
-                @for (k of c.carousels; track k.id) {
-                  <li>
-                    <figure>
-                      <button type="button" class="zoom stack" (click)="open(k.slides)" [attr.aria-label]="'Open carousel: ' + k.title + ', ' + k.slides.length + ' slides'">
-                        <img [src]="k.slides[0].src" [alt]="k.slides[0].caption" loading="lazy" />
-                        <span class="stack__badge" aria-hidden="true"><app-icon name="layers" [size]="14" /> 1 / {{ k.slides.length }}</span>
-                      </button>
-                      <figcaption>{{ k.title }} · {{ k.slides.length }} slides</figcaption>
-                    </figure>
-                  </li>
-                }
-              </ul>
+              @for (k of c.carousels; track k.id) {
+                <figure class="carousel">
+                  <div class="carousel__row">
+                    @for (s of k.slides; track s.src; let i = $index) {
+                      <button type="button" class="zoom" (click)="open(k.slides, i)" [attr.aria-label]="'Open ' + k.title + ', slide ' + (i + 1) + ' of ' + k.slides.length"><img [src]="s.src" [alt]="s.caption" loading="lazy" /></button>
+                    }
+                  </div>
+                  <figcaption>{{ k.title }}</figcaption>
+                </figure>
+              }
             </section>
           }
         }
@@ -127,4 +120,4 @@
   </div>
 }
 
-<app-cta-section [lines]="['Want content', 'like this?']" text="Tell us about your brand and we'll plan posts and reels that fit it." button="Start your project" />
+<app-cta-section [lines]="['Want content', 'like this?']" text="Tell us about your brand and we'll plan posts and reels that fit it." />

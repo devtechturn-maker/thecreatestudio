@@ -15,7 +15,7 @@ import { SITE, whatsappLink } from '../../core/config/site.config';
         <div class="top">
           <div class="about">
             <a routerLink="/" aria-label="TheCreateStudio home"><app-brand /></a>
-            <p>{{ site.footerTagline }}</p>
+            <p>We create. You grow.</p>
             @if (socials.length) {
               <ul class="socials">
                 @for (s of socials; track s.name) {
@@ -57,7 +57,7 @@ import { SITE, whatsappLink } from '../../core/config/site.config';
     </footer>
   `,
   styles: `
-    .footer { background: var(--bg); color: var(--text-2); padding-block: clamp(3.5rem, 7vw, 6rem) max(1.75rem, env(safe-area-inset-bottom)); font-size: 1rem; }
+    .footer { margin-top: -1px; background: var(--bg); color: var(--text-2); padding-block: clamp(3.5rem, 7vw, 6rem) max(1.75rem, env(safe-area-inset-bottom)); font-size: 1rem; }
     .top { display: grid; gap: 2.75rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { grid-column: 1 / -1; display: grid; gap: 1.25rem; justify-items: start; align-content: start; }
     .about p { max-width: 24ch; font-size: 1.15rem; line-height: 1.4; color: var(--text); }

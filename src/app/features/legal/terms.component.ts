@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-terms',
-  imports: [RouterLink, RevealDirective],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero t-dark">
+  <section class="page-hero t-yellow">
     <div class="container">
-      <h1 class="display-l" appReveal="mask"><span class="line"><span>Terms &amp; Conditions</span></span></h1>
-      <p class="lead" appReveal>Last updated: {{ updated }}</p>
+      <h1 class="display-l">Terms &amp; Conditions</h1>
+      <p class="lead">Last updated: {{ updated }}</p>
     </div>
   </section>
   <section class="section">

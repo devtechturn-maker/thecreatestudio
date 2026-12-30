@@ -9,13 +9,13 @@ import { BrandComponent } from './brand.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   @if (visible()) {
-    <div class="loader t-dark" role="status" aria-live="polite">
+    <div class="loader t-yellow" role="status" aria-live="polite">
       <span class="sr-only">Loading TheCreateStudio</span>
       <div class="mark" aria-hidden="true"><app-brand [large]="true" /></div>
     </div>
   }`,
   styles: `
-    .loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: grid; place-content: center; border-bottom: 6px solid var(--yellow); }
+    .loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: grid; place-content: center; }
   `,
 })
 export class LoaderComponent {
