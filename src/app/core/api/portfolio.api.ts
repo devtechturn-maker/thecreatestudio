@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+import { PortfolioCategory, Project } from '../config/portfolio.data';
 import { environment } from '../../../environments/environment';
 
 export type PortfolioKind = 'POST' | 'CAROUSEL' | 'DESIGN';
@@ -53,6 +54,30 @@ export interface ItemRequest {
   wide?: boolean;
 }
 
+/** A website or app added in Admin → Portfolio, shown on the Our Work page. */
+export interface WebsiteProject {
+  id: string;
+  name: string;
+  category: PortfolioCategory;
+  websiteUrl: string | null;
+  summary: string;
+  details: string | null;
+  technologies: string[];
+  image: string | null;
+  featured: boolean;
+}
+
+export interface WebsiteProjectRequest {
+  name: string;
+  category: PortfolioCategory;
+  websiteUrl: string;
+  summary: string;
+  details: string;
+  /** Comma separated. */
+  technologies: string;
+  featured: boolean;
+}
+
 /** Public portfolio, shown on the website's Portfolio page. */
 @Injectable({ providedIn: 'root' })
 export class PortfolioApi {
@@ -60,6 +85,11 @@ export class PortfolioApi {
 
   get(): Observable<PortfolioData> {
     return this.http.get<PortfolioData>(`${environment.apiBase}/public/portfolio`);
+  }
+
+  /** Websites and apps added in the admin panel, in the shape the public pages use. */
+  projects(): Observable<Project[]> {
+    return this.http.get<WebsiteProject[]>(`${environment.apiBase}/public/portfolio/projects`).pipe(map((list) => list.map(toProject)));
   }
 }
 
@@ -109,6 +139,45 @@ export class AdminPortfolioApi {
   deleteImage(id: string): Observable<void> {
     return this.http.delete<void>(`${this.base}/images/${id}`);
   }
+
+  projects(): Observable<WebsiteProject[]> {
+    return this.http.get<WebsiteProject[]>(`${this.base}/projects`);
+  }
+
+  createProject(body: WebsiteProjectRequest): Observable<{ id: string }> {
+    return this.http.post<{ id: string }>(`${this.base}/projects`, body);
+  }
+
+  updateProject(id: string, body: WebsiteProjectRequest): Observable<void> {
+    return this.http.put<void>(`${this.base}/projects/${id}`, body);
+  }
+
+  setProjectImage(id: string, file: Blob, name: string): Observable<void> {
+    const form = new FormData();
+    form.append('file', file, name);
+    return this.http.post<void>(`${this.base}/projects/${id}/image`, form);
+  }
+
+  deleteProject(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.base}/projects/${id}`);
+  }
+}
+
+function toProject(p: WebsiteProject): Project {
+  return {
+    slug: p.id,
+    title: p.name,
+    category: p.category,
+    image: p.image ?? '',
+    summary: p.summary,
+    details: p.details ?? '',
+    technologies: p.technologies,
+    liveUrl: p.websiteUrl ?? undefined,
+    // With a longer description the card opens the details popup, which also links to the website.
+    cardLink: p.details ? undefined : (p.websiteUrl ?? undefined),
+    featured: p.featured,
+    demo: false,
+  };
 }
 
 /**

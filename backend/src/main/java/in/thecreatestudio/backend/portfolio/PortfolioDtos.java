@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
@@ -45,6 +46,26 @@ final class PortfolioDtos {
     record ClientView(UUID id, String name, String handle, String instagramUrl, String logo, List<ItemView> posts, List<ItemView> carousels) {
         static ClientView of(Client c, List<ItemView> posts, List<ItemView> carousels) {
             return new ClientView(c.getId(), c.getName(), c.getHandle(), c.getInstagramUrl(), MediaStorage.publicUrl(c.getLogoSrc()), posts, carousels);
+        }
+    }
+
+    record ProjectRequest(
+            @NotBlank(message = "Enter the project name") @Size(max = 120) String name,
+            @NotNull(message = "Choose a category")
+            @Pattern(regexp = "^(Website Development|Mobile Applications|UI/UX Design)$", message = "Choose a category from the list") String category,
+            @Size(max = 300) @Pattern(regexp = "^$|^https?://\\S+$", message = "Website link must start with https://") String websiteUrl,
+            @NotBlank(message = "Enter a short description") @Size(max = 200) String summary,
+            @Size(max = 2000) String details,
+            @Size(max = 300) String technologies,
+            Boolean featured) {} // optional: missing means false
+
+    record ProjectView(UUID id, String name, String category, String websiteUrl, String summary, String details,
+                       List<String> technologies, String image, boolean featured) {
+        static ProjectView of(PortfolioProject p) {
+            List<String> tech = p.getTechnologies() == null ? List.of()
+                    : Arrays.stream(p.getTechnologies().split(",")).map(String::trim).filter(t -> !t.isEmpty()).distinct().toList();
+            return new ProjectView(p.getId(), p.getName(), p.getCategory(), p.getWebsiteUrl(), p.getSummary(), p.getDetails(),
+                    tech, MediaStorage.publicUrl(p.getImageSrc()), p.isFeatured());
         }
     }
 

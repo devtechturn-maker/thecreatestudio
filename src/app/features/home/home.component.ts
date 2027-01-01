@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterNextRender, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
 import { IconComponent } from '../../shared/components/icon.component';
@@ -7,13 +8,18 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { CounterDirective } from '../../shared/directives/counter.directive';
 import { MotionService } from '../../core/services/motion.service';
 import { SITE } from '../../core/config/site.config';
-import { PROJECTS } from '../../core/config/portfolio.data';
+import { PortfolioApi } from '../../core/api/portfolio.api';
+import { PROJECTS, Project } from '../../core/config/portfolio.data';
 import { DEV_SERVICES, MARKETING_SERVICES } from '../../core/config/services.data';
 import { TESTIMONIALS } from '../../core/config/testimonials.data';
 
 /** Projects that have their own section on this page. */
 const SHOWN = ['sanket-arch', 'society-assets', 'shootzone'];
 const APP = 'assets/projects/society-assets/';
+
+function featured(list: Project[]): Project[] {
+  return list.filter((p) => p.featured && !p.demo && !SHOWN.includes(p.slug)).slice(0, 4);
+}
 
 @Component({
   selector: 'app-home',
@@ -30,7 +36,7 @@ export class HomeComponent implements OnDestroy {
 
   protected readonly site = SITE;
   // These sections appear by themselves once real (non-demo, non-sample) content is added.
-  protected readonly moreWork = PROJECTS.filter((p) => p.featured && !p.demo && !SHOWN.includes(p.slug)).slice(0, 4);
+  protected readonly moreWork = signal(featured(PROJECTS));
   protected readonly testimonials = TESTIMONIALS.filter((t) => !t.sample);
 
   /** Work strip under the headline: every piece keeps its own proportions at one shared height. */
@@ -87,6 +93,13 @@ export class HomeComponent implements OnDestroy {
   ];
 
   constructor() {
+    inject(PortfolioApi).projects().pipe(takeUntilDestroyed()).subscribe({
+      next: (added) => {
+        this.moreWork.set(featured([...PROJECTS, ...added]));
+        setTimeout(() => this.motion.refresh()); // the new section moves everything below it
+      },
+      error: () => undefined, // the section simply stays hidden
+    });
     afterNextRender(() => this.animate());
   }
 

@@ -3,9 +3,12 @@ package in.thecreatestudio.backend.portfolio;
 import in.thecreatestudio.backend.portfolio.PortfolioDtos.ClientRequest;
 import in.thecreatestudio.backend.portfolio.PortfolioDtos.ItemRequest;
 import in.thecreatestudio.backend.portfolio.PortfolioDtos.PortfolioView;
+import in.thecreatestudio.backend.portfolio.PortfolioDtos.ProjectRequest;
+import in.thecreatestudio.backend.portfolio.PortfolioDtos.ProjectView;
 import jakarta.validation.Valid;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.core.io.FileSystemResource;
@@ -86,6 +89,36 @@ class AdminPortfolioController {
         service.deleteImage(id);
         return ResponseEntity.noContent().build();
     }
+
+    // Websites and apps on the Our Work page
+
+    @GetMapping("/projects")
+    List<ProjectView> projects() {
+        return service.projects(true);
+    }
+
+    @PostMapping("/projects")
+    Map<String, UUID> createProject(@Valid @RequestBody ProjectRequest body) {
+        return Map.of("id", service.createProject(body));
+    }
+
+    @PutMapping("/projects/{id}")
+    ResponseEntity<Void> updateProject(@PathVariable UUID id, @Valid @RequestBody ProjectRequest body) {
+        service.updateProject(id, body);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping(path = "/projects/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    ResponseEntity<Void> projectImage(@PathVariable UUID id, @RequestPart("file") MultipartFile file) {
+        service.setProjectImage(id, file);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/projects/{id}")
+    ResponseEntity<Void> deleteProject(@PathVariable UUID id) {
+        service.deleteProject(id);
+        return ResponseEntity.noContent().build();
+    }
 }
 
 /** Public portfolio for the website, and the uploaded images themselves. */
@@ -104,6 +137,11 @@ class PublicPortfolioController {
     @GetMapping
     PortfolioView portfolio() {
         return service.publicView();
+    }
+
+    @GetMapping("/projects")
+    List<ProjectView> projects() {
+        return service.projects(false);
     }
 
     /** File names are random and never reused, so images can be cached for a long time. */

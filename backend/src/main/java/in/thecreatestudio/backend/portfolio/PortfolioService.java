@@ -6,6 +6,8 @@ import in.thecreatestudio.backend.portfolio.PortfolioDtos.ClientView;
 import in.thecreatestudio.backend.portfolio.PortfolioDtos.ItemRequest;
 import in.thecreatestudio.backend.portfolio.PortfolioDtos.ItemView;
 import in.thecreatestudio.backend.portfolio.PortfolioDtos.PortfolioView;
+import in.thecreatestudio.backend.portfolio.PortfolioDtos.ProjectRequest;
+import in.thecreatestudio.backend.portfolio.PortfolioDtos.ProjectView;
 import in.thecreatestudio.backend.portfolio.PortfolioEntities.Client;
 import in.thecreatestudio.backend.portfolio.PortfolioEntities.Image;
 import in.thecreatestudio.backend.portfolio.PortfolioEntities.Item;
@@ -28,12 +30,15 @@ class PortfolioService {
     private final PortfolioClientRepository clients;
     private final PortfolioItemRepository items;
     private final PortfolioImageRepository images;
+    private final PortfolioProjectRepository projects;
     private final MediaStorage storage;
 
-    PortfolioService(PortfolioClientRepository clients, PortfolioItemRepository items, PortfolioImageRepository images, MediaStorage storage) {
+    PortfolioService(PortfolioClientRepository clients, PortfolioItemRepository items, PortfolioImageRepository images,
+                     PortfolioProjectRepository projects, MediaStorage storage) {
         this.clients = clients;
         this.items = items;
         this.images = images;
+        this.projects = projects;
         this.storage = storage;
     }
 
@@ -148,7 +153,55 @@ class PortfolioService {
         afterCommit(() -> storage.deleteQuietly(src));
     }
 
+    // ------------------------------------------------------------------ websites and apps (Our Work page)
+
+    /** Newest first. Visitors only see projects that have their screenshot. */
+    @Transactional(readOnly = true)
+    List<ProjectView> projects(boolean includeWithoutImage) {
+        return projects.findAllByOrderByCreatedAtDesc().stream()
+                .filter(p -> includeWithoutImage || p.getImageSrc() != null)
+                .map(ProjectView::of).toList();
+    }
+
+    @Transactional
+    UUID createProject(ProjectRequest r) {
+        PortfolioProject p = PortfolioProject.create();
+        apply(p, r);
+        return projects.save(p).getId();
+    }
+
+    @Transactional
+    void updateProject(UUID id, ProjectRequest r) {
+        apply(project(id), r);
+    }
+
+    @Transactional
+    void setProjectImage(UUID id, MultipartFile file) {
+        PortfolioProject p = project(id);
+        String old = p.getImageSrc();
+        p.setImageSrc(saveAfterRollbackCleanup(file));
+        afterCommit(() -> storage.deleteQuietly(old));
+    }
+
+    @Transactional
+    void deleteProject(UUID id) {
+        PortfolioProject p = project(id);
+        String src = p.getImageSrc();
+        projects.delete(p);
+        afterCommit(() -> storage.deleteQuietly(src));
+    }
+
+    private static void apply(PortfolioProject p, ProjectRequest r) {
+        p.update(r.name().trim(), r.category(), blankToNull(r.websiteUrl()), r.summary().trim(),
+                blankToNull(r.details()), blankToNull(r.technologies()), Boolean.TRUE.equals(r.featured()));
+    }
+
     // ------------------------------------------------------------------ helpers
+
+    private PortfolioProject project(UUID id) {
+        return projects.findById(id).orElseThrow(() -> ApiException.notFound("Project"));
+    }
+
 
     private Client client(UUID id) {
         return clients.findById(id).orElseThrow(() -> ApiException.notFound("Client"));

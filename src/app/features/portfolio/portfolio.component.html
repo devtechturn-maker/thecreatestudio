@@ -8,7 +8,7 @@
 <section class="section" aria-label="Portfolio projects">
   <div class="container">
     <div class="filters" role="group" aria-label="Filter projects by category">
-      @for (c of categories; track c) {
+      @for (c of categories(); track c) {
         <button type="button" [class.is-active]="filter() === c" [attr.aria-pressed]="filter() === c" (click)="setFilter(c)">
           {{ c }} <sup>{{ count(c) }}</sup>
         </button>

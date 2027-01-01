@@ -85,6 +85,10 @@ Empty values are hidden automatically. The floating WhatsApp button and the soci
 `src/app/core/config/testimonials.data.ts` holds **sample placeholders**, and they are labelled "Sample" on the site. Replace them with real, permitted client feedback and set `sample: false`.
 
 ## Adding portfolio projects
+The easiest way is **Admin → Portfolio → Add website**: websites and apps added there appear on the Our Work page straight away, without a deploy.
+
+For projects built into the site:
+
 Edit `src/app/core/config/portfolio.data.ts`:
 ```ts
 {

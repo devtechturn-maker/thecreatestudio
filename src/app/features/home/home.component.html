@@ -66,12 +66,12 @@
   </div>
 </section>
 
-@if (moreWork.length) {
+@if (moreWork().length) {
   <section class="section" aria-labelledby="more-title">
     <div class="container">
       <h2 id="more-title" class="h2">More work</h2>
       <div class="tiles">
-        @for (p of moreWork; track p.slug) {
+        @for (p of moreWork(); track p.slug) {
           <a class="project" data-cursor="view" [href]="p.cardLink ?? '/work?project=' + p.slug" [attr.target]="p.cardLink ? '_blank' : null" rel="noopener noreferrer">
             <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
             <h3 class="h4">{{ p.title }}</h3>

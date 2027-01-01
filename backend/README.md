@@ -40,6 +40,10 @@ Admin creates proposal (DRAFT) ──► Admin signs ──► Send (content loc
 | PUT | `/api/admin/proposals/{id}/due` | admin: set the amount due now and its date |
 | POST | `/api/admin/proposals/{id}/payment-update` | admin: email the client a payment summary |
 | GET | `/api/public/proposals/{token}/account` | client: paid, balance, due and history |
+| GET/POST | `/api/admin/portfolio/projects` | admin: list / add websites and apps for the Our Work page |
+| PUT/DELETE | `/api/admin/portfolio/projects/{id}` | admin: edit / delete |
+| POST | `/api/admin/portfolio/projects/{id}/image` | admin: set the screenshot |
+| GET | `/api/public/portfolio/projects` | public: projects that have a screenshot |
 | GET | `/api/admin/integrations` | admin: whether email is configured |
 | GET | `/api/public/proposals/{token}` · `/pdf` | client |
 | POST | `/api/public/proposals/{token}/sign` | client |

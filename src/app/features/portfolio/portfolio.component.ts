@@ -1,12 +1,14 @@
 import {
   ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, effect, inject, input, signal, viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/components/icon.component';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { MotionService } from '../../core/services/motion.service';
+import { PortfolioApi } from '../../core/api/portfolio.api';
 import { PORTFOLIO_CATEGORIES, PROJECTS, PortfolioCategory, Project } from '../../core/config/portfolio.data';
 
 @Component({
@@ -26,20 +28,28 @@ export class PortfolioComponent implements OnDestroy {
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
   private lastFocus: HTMLElement | null = null;
 
-  protected readonly categories: ('All Projects' | PortfolioCategory)[] = [
+  /** Built-in projects, then the ones added in the admin panel. */
+  private readonly all = signal<Project[]>(PROJECTS);
+  protected readonly categories = computed<('All Projects' | PortfolioCategory)[]>(() => [
     'All Projects',
-    ...PORTFOLIO_CATEGORIES.filter((c) => PROJECTS.some((p) => p.category === c)), // hide empty filters
-  ];
+    ...PORTFOLIO_CATEGORIES.filter((c) => this.all().some((p) => p.category === c)), // hide empty filters
+  ]);
   protected readonly filter = signal<'All Projects' | PortfolioCategory>('All Projects');
   protected readonly projects = computed(() =>
-    this.filter() === 'All Projects' ? PROJECTS : PROJECTS.filter((p) => p.category === this.filter()),
+    this.filter() === 'All Projects' ? this.all() : this.all().filter((p) => p.category === this.filter()),
   );
-  protected readonly count = (c: string) => (c === 'All Projects' ? PROJECTS.length : PROJECTS.filter((p) => p.category === c).length);
+  protected readonly count = (c: string) => (c === 'All Projects' ? this.all().length : this.all().filter((p) => p.category === c).length);
   /** Image shown full size over the project popup. */
   protected readonly zoom = signal<{ src: string; caption: string } | null>(null);
-  protected readonly selected = computed<Project | undefined>(() => PROJECTS.find((p) => p.slug === this.project()));
+  protected readonly selected = computed<Project | undefined>(() => this.all().find((p) => p.slug === this.project()));
 
   constructor() {
+    // If the server cannot be reached the built-in projects still show.
+    inject(PortfolioApi).projects().pipe(takeUntilDestroyed()).subscribe({
+      next: (added) => this.all.set([...PROJECTS, ...added]),
+      error: () => undefined,
+    });
+
     // Open/close the detail dialog whenever the query param changes.
     effect(() => {
       const d = this.dialog()?.nativeElement;

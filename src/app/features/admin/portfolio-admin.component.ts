@@ -4,15 +4,16 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { apiError } from '../../core/api/api.models';
+import { WebsiteProjectsComponent } from './website-projects.component';
 import { AdminPortfolioApi, PortfolioClient, PortfolioData, PortfolioItem, prepareImage } from '../../core/api/portfolio.api';
 
 type Draft = { file: File; preview: string; caption: string };
 type Composer = { clientId: string | null; kind: 'POST' | 'CAROUSEL' | 'DESIGN' };
 
-/** Admin: add clients, posts, carousels and one-time designs shown on the website's Portfolio page. */
+/** Admin: clients, posts, carousels and one-time designs (Portfolio page), plus websites and apps (Our Work page). */
 @Component({
   selector: 'app-portfolio-admin',
-  imports: [FormsModule, RouterLink, NgTemplateOutlet],
+  imports: [FormsModule, RouterLink, NgTemplateOutlet, WebsiteProjectsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="adm-head">
@@ -116,6 +117,8 @@ type Composer = { clientId: string | null; kind: 'POST' | 'CAROUSEL' | 'DESIGN' 
     } @else if (!error()) {
       <p class="muted">Loading…</p>
     }
+
+    <app-website-projects />
 
     <ng-template #composerTpl>
       @if (composer(); as k) {

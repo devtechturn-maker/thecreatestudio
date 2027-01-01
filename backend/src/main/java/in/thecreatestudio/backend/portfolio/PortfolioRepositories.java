@@ -24,3 +24,7 @@ interface PortfolioItemRepository extends JpaRepository<Item, UUID> {
 }
 
 interface PortfolioImageRepository extends JpaRepository<Image, UUID> {}
+
+interface PortfolioProjectRepository extends JpaRepository<PortfolioProject, UUID> {
+    List<PortfolioProject> findAllByOrderByCreatedAtDesc();
+}
