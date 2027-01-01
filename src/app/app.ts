@@ -2,15 +2,13 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/c
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
-import { LoaderComponent } from './shared/components/loader.component';
-import { CursorComponent } from './shared/components/cursor.component';
 import { SeoData, SeoService } from './core/services/seo.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LoaderComponent, CursorComponent],
+  imports: [RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<app-loader /><app-cursor /><router-outlet />`,
+  template: `<router-outlet />`,
 })
 export class App {
   private readonly router = inject(Router);

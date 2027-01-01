@@ -24,7 +24,7 @@ const WORK: Record<string, ServiceRow['work']> = {
   imports: [RouterLink, CtaSectionComponent, ServiceListComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero t-yellow" aria-labelledby="dev-title">
+  <section class="page-hero" aria-labelledby="dev-title">
     <div class="container page-hero__split">
       <h1 id="dev-title" class="display-l">Websites and apps your customers can actually use.</h1>
       <div>
@@ -60,16 +60,16 @@ const WORK: Record<string, ServiceRow['work']> = {
   `,
   styles: `
     .cols { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); }
-    @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1.15fr; } }
+    @media (min-width: 900px) { .cols { grid-template-columns: 1fr 2fr; } }
     ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-    li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; padding-block: 1.1rem; border-top: 1px solid var(--line-strong); }
-    li::before { content: counter(step); font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
-    li h3 { font-size: 1.4rem; line-height: 1.2; }
-    li p { grid-column: 2; margin-top: .35rem; max-width: 52ch; color: var(--text-2); }
+    li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; padding-block: 1rem; border-top: 1px solid var(--line); }
+    li::before { content: counter(step); color: var(--text-2); font-variant-numeric: tabular-nums; }
+    li h3 { font-size: 1rem; line-height: 1.6; }
+    li p { grid-column: 2; margin-top: .15rem; max-width: 52ch; color: var(--text-2); }
     dl { margin: 0; }
-    dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line-strong); }
+    dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-block: .9rem; border-top: 1px solid var(--line); }
     dt { color: var(--text-2); }
-    dd { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+    dd { margin: 0; font-weight: 500; }
   `,
 })
 export class DevelopmentComponent {

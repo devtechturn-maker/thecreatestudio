@@ -57,11 +57,11 @@ import { SITE, whatsappLink } from '../../core/config/site.config';
     </footer>
   `,
   styles: `
-    .footer { margin-top: -1px; background: var(--bg); color: var(--text-2); padding-block: clamp(3.5rem, 7vw, 6rem) max(1.75rem, env(safe-area-inset-bottom)); font-size: 1rem; }
+    .footer { background: var(--bg); color: var(--text-2); padding-block: clamp(3rem, 5vw, 4.5rem) max(1.75rem, env(safe-area-inset-bottom)); font-size: .9375rem; }
     .top { display: grid; gap: 2.75rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { grid-column: 1 / -1; display: grid; gap: 1.25rem; justify-items: start; align-content: start; }
-    .about p { max-width: 24ch; font-size: 1.15rem; line-height: 1.4; color: var(--text); }
-    h2 { font-size: 1rem; letter-spacing: 0; color: var(--text); margin-bottom: .9rem; }
+    .about p { color: var(--text-2); }
+    h2 { font-size: .9375rem; letter-spacing: 0; color: var(--text); margin-bottom: .9rem; }
     a:not(.socials a) { display: inline-flex; align-items: center; min-height: 36px; transition: color .3s; }
     a > span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease); }
     a:hover { color: var(--text); }
@@ -69,7 +69,7 @@ import { SITE, whatsappLink } from '../../core/config/site.config';
     .socials { display: flex; gap: .6rem; }
     .socials a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; transition: background .3s, color .3s; }
     .socials a:hover { background: var(--yellow); color: var(--ink); }
-    .end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; margin-top: clamp(2.5rem, 6vw, 5rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .925rem; }
+    .end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .875rem; }
     .end ul { display: flex; gap: 1.5rem; }
     @media (min-width: 900px) { .top { grid-template-columns: 2fr; grid-auto-flow: column; grid-auto-columns: 1fr; } .about { grid-column: auto; } }
   `,

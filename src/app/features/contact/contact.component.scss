@@ -1,22 +1,19 @@
 .contact { background: var(--bg); padding-block: calc(var(--nav-h) + clamp(2rem, 5vw, 4.5rem)) clamp(3.5rem, 7vw, 6rem); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 6.5rem); }
 @media (min-width: 1000px) { .contact__grid { grid-template-columns: 1fr 1.25fr; align-items: start; } .contact__info { position: sticky; top: calc(var(--nav-h) + 2rem); } }
-.contact__info .lead { margin-top: 1.25rem; color: var(--text); }
+.contact__info .lead { margin-top: 1rem; }
 .info-list { display: grid; gap: .9rem; margin-top: 2rem; }
 .info-list:empty { display: none; }
 .info-list li > div { min-width: 0; overflow-wrap: anywhere; }
-.info-list small { display: block; color: var(--text-2); font-size: 1rem; }
-.info-list div > :last-child { font-size: 1.35rem; font-weight: 600; }
+.info-list small { display: block; color: var(--text-2); font-size: .875rem; }
+.info-list div > :last-child { font-weight: 600; }
 .info-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.contact__form-wrap { padding-top: 1.1rem; border-top: 3px solid var(--text); }
-/* White fields straight on the yellow, like the home page form */
-.input { background: #fff; border-color: transparent; border-radius: var(--radius); }
+.contact__form-wrap { padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .input:-webkit-autofill, .input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px #fff inset; }
 .input.is-invalid { border-color: var(--danger); }
 :host ::ng-deep {
-  app-dropdown .trigger, app-social-links .input { background: #fff; border-color: transparent; border-radius: var(--radius); }
+  app-dropdown .trigger, app-social-links .input { border-radius: var(--radius); }
   app-dropdown .trigger.is-invalid, app-social-links .input.is-invalid { border-color: var(--danger); }
-  app-dropdown .picked { background: #fff; }
   app-social-links .add { background: var(--teal-deep); color: #fff; border-radius: var(--radius-btn); }
 }
 .form-title { margin-bottom: .6rem; }
@@ -33,8 +30,8 @@ legend { font-family: var(--f-alt); font-weight: 600; font-size: .9rem; margin-b
 .methods__opts { display: flex; flex-wrap: wrap; gap: .6rem; }
 .radio { position: relative; cursor: pointer; }
 .radio input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.radio span { display: inline-block; padding: .7rem 1.2rem; border-radius: var(--radius-btn); border: 0; background: #fff; font-family: var(--f-alt); font-weight: 600; font-size: .9rem; transition: all .3s; }
-.radio input:checked + span { background: var(--teal-deep); color: #fff; }
+.radio span { display: inline-block; padding: .7rem 1.2rem; border-radius: var(--radius-btn); border: 1px solid var(--line-strong); background: #fff; font-family: var(--f-alt); font-weight: 500; font-size: .9rem; transition: background .2s, color .2s; }
+.radio input:checked + span { border-color: var(--teal-deep); background: var(--teal-deep); color: #fff; }
 .radio input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .submit { justify-self: start; min-width: 200px; }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .7s linear infinite; }

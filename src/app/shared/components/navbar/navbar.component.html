@@ -1,4 +1,4 @@
-<header class="nav t-yellow" [class.nav--scrolled]="scrolled()" [class.nav--open]="menuOpen()" [class.nav--hidden]="hidden()">
+<header class="nav t-light" [class.nav--scrolled]="scrolled()" [class.nav--open]="menuOpen()" [class.nav--hidden]="hidden()">
   <nav class="nav__inner container" aria-label="Main navigation">
     <a routerLink="/" class="nav__brand" aria-label="TheCreateStudio home"><app-brand /></a>
 
@@ -30,7 +30,7 @@
       <li><a routerLink="/contact" routerLinkActive="is-active">Contact</a></li>
     </ul>
 
-    <a routerLink="/contact" class="btn btn--primary btn--sm nav__cta" appMagnetic>Let's talk</a>
+    <a routerLink="/contact" class="btn btn--primary btn--sm nav__cta">Let's talk</a>
 
     <button #burger type="button" class="burger" [class.is-open]="menuOpen()" (click)="toggleMenu()"
             [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu"

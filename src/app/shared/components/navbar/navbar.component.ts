@@ -6,12 +6,11 @@ import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BrandComponent } from '../brand.component';
 import { IconComponent } from '../icon.component';
-import { MagneticDirective } from '../../directives/magnetic.directive';
 import { MotionService } from '../../../core/services/motion.service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive, BrandComponent, IconComponent, MagneticDirective],
+  imports: [RouterLink, RouterLinkActive, BrandComponent, IconComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

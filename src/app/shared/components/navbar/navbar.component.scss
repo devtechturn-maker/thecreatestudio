@@ -8,39 +8,37 @@
 .nav--open { background: var(--bg); box-shadow: none; transform: none; }
 .nav__inner { height: 100%; display: flex; align-items: center; gap: .6rem; }
 .nav__brand { position: relative; z-index: 2; }
-.nav__links { display: none; margin-left: auto; align-items: center; gap: clamp(1.1rem, 2vw, 2.1rem); }
+.nav__links { display: none; margin-left: auto; align-items: center; gap: clamp(1.1rem, 2vw, 1.9rem); }
 .nav__links > li > a, .dd__toggle {
   position: relative; display: inline-flex; align-items: center; gap: .3rem; padding-block: .6rem;
-  font-weight: 550; font-size: 1.1rem; color: var(--text); transition: color .3s;
-  &::after { content: ''; position: absolute; inset: auto 0 .3rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  font-weight: 500; font-size: .9375rem; color: var(--text-2); transition: color .2s;
   &:hover, &.is-active { color: var(--text); }
-  &:hover::after, &.is-active::after { transform: none; transform-origin: left; }
 }
 .dd { position: relative; }
 .dd__toggle app-icon { transition: transform .3s; }
 .dd__toggle[aria-expanded='true'] app-icon { transform: rotate(180deg); }
 .dd__menu {
-  position: absolute; top: calc(100% + 12px); left: -1.5rem; width: 420px; padding: .5rem;
+  position: absolute; top: calc(100% + 12px); left: -1.5rem; width: 380px; padding: .5rem;
   background: var(--panel); border: 1px solid var(--line);
-  border-radius: var(--radius); box-shadow: 0 12px 28px rgba(6, 45, 52, .18);
+  border-radius: var(--radius); box-shadow: 0 12px 28px rgba(22, 25, 26, .1);
   opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .35s var(--ease), visibility .25s;
 }
 .dd__menu::before { content: ''; position: absolute; inset: -14px 0 auto; height: 14px; }
 .dd__menu.is-open { opacity: 1; visibility: visible; transform: none; }
 .dd__item {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1rem;
-  border-radius: 3px; transition: background .25s;
-  strong { display: block; font-weight: 650; }
-  small { color: var(--text-2); font-size: .9rem; }
+  border-radius: 6px; transition: background .2s;
+  strong { display: block; font-size: .9375rem; font-weight: 600; }
+  small { color: var(--text-2); font-size: .8125rem; }
   > app-icon { color: var(--text-2); transition: transform .3s, color .3s; }
   > app-icon:first-child { color: var(--accent); }
   &:hover, &:focus-visible, &.is-active { background: var(--hover); > app-icon:last-child { color: var(--accent); transform: translateX(3px); } }
 }
-.nav__cta { margin-left: auto; --h: 42px; padding: 0 1.1rem; font-size: .95rem; }
+.nav__cta { margin-left: auto; --h: 40px; }
 
 .burger {
   flex: none; position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 6px;
-  border: 1.5px solid var(--text); display: grid; place-content: center; gap: 6px;
+  border: 1px solid var(--line-strong); display: grid; place-content: center; gap: 6px;
   span { display: block; width: 20px; height: 2px; background: var(--text); transition: transform .45s var(--ease); }
   &.is-open span:first-child { transform: translateY(4px) rotate(45deg); }
   &.is-open span:last-child { transform: translateY(-4px) rotate(-45deg); }
@@ -56,9 +54,9 @@
 .mobile__links { display: grid; }
 .m-line { overflow: hidden; border-bottom: 1px solid var(--line); }
 .m-line a {
-  display: block; padding-block: .6rem; font-stretch: var(--wide); font-weight: 650; font-size: clamp(1.8rem, 8vw, 2.8rem);
+  display: block; padding-block: .85rem; font-stretch: var(--wide); font-weight: 500; font-size: 1.375rem;
   letter-spacing: -.015em; line-height: 1.2; color: var(--text);
-  &.is-active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  &.is-active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 }
 @media (max-width: 339px) { .nav__cta { display: none; } .burger { margin-left: auto; } }
 .mobile__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }

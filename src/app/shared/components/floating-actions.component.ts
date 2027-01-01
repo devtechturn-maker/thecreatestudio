@@ -20,10 +20,10 @@ import { whatsappLink } from '../../core/config/site.config';
   `,
   styles: `
     :host { position: fixed; right: clamp(1rem, 2.5vw, 1.75rem); bottom: clamp(1rem, 2.5vw, 1.75rem); z-index: 90; display: flex; flex-direction: column-reverse; gap: .75rem; align-items: center; }
-    .fab { width: 54px; height: 54px; border-radius: 6px; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(2,24,28,.2); transition: transform .4s var(--ease), opacity .4s; }
+    .fab { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(2,24,28,.2); transition: transform .4s var(--ease), opacity .4s; }
     .fab:hover { transform: translateY(-3px); }
     .fab--wa { background: #25d366; color: #fff; }
-    .fab--top { width: 46px; height: 46px; border-radius: 6px; background: var(--teal); color: #fff; border: 1px solid rgba(214, 240, 240, .3); opacity: 0; transform: translateY(12px); pointer-events: none; }
+    .fab--top { width: 42px; height: 42px; background: #fff; color: #16191a; border: 1px solid #c8cdce; opacity: 0; transform: translateY(12px); pointer-events: none; }
     .fab--top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
   `,
 })

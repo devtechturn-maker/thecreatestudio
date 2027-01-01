@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="nf t-yellow">
+  <section class="nf">
     <div class="container">
       <h1 class="display-l">We can’t find that page.</h1>
       <p class="lead">The link may be old or mistyped. Try one of these:</p>
@@ -21,10 +21,10 @@ import { RouterLink } from '@angular/router';
   </section>`,
   styles: `
     .nf { min-height: 85svh; padding: calc(var(--nav-h) + clamp(2rem, 6vw, 5rem)) 0 4rem; background: var(--bg); }
-    .lead { margin-top: 1.25rem; color: var(--text); }
-    ul { margin-top: 1.75rem; max-width: 34rem; border-top: 3px solid var(--text); }
-    a { display: block; padding: .8rem 0 .65rem; border-bottom: 1px solid var(--line-strong); font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 600; line-height: 1.2; transition: background .2s, padding .35s var(--ease); }
-    a:hover { padding-inline: .8rem; background: #fff; }
+    .lead { margin-top: 1.25rem; }
+    ul { margin-top: 1.75rem; max-width: 34rem; border-top: 1px solid var(--line); }
+    a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
   `,
 })
 export class NotFoundComponent {}

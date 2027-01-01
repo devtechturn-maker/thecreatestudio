@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * TheCreateStudio.in logo, traced as SVG from the brand artwork so it stays sharp and can animate:
- * burst lines flick on load and on hover, and the play button in the "C" nudges forward.
+ * TheCreateStudio.in logo, traced as SVG from the brand artwork so it stays sharp.
  */
 @Component({
   selector: 'app-brand',
@@ -45,22 +44,13 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   `,
   styles: `
     :host { display: inline-block; line-height: 0; }
-    .logo { display: block; width: clamp(118px, 11vw, 148px); height: auto; overflow: visible; }
+    .logo { display: block; width: clamp(112px, 10vw, 128px); height: auto; overflow: visible; }
     .logo--lg { width: min(440px, 72vw); }
     .yellow { fill: var(--logo-mark, var(--yellow)); }
     .teal { fill: var(--logo-knock, var(--teal)); }
     .cream { fill: var(--logo-word, #fff); }
     .spot { fill: var(--logo-spot, var(--yellow)); }
-    .studio { fill: none; stroke: var(--logo-mark, var(--yellow)); stroke-width: 4; }
-    .burst path, .play { transform-box: fill-box; transform-origin: 100% 100%; }
-    .burst path { animation: flick .7s var(--ease) 3 backwards; }
-    .burst path:nth-child(2) { animation-delay: .1s; }
-    .burst path:nth-child(3) { animation-delay: .2s; }
-    .play { transition: transform .4s var(--ease); }
-    :host(:hover) .burst path { animation: flick-hover .6s var(--ease) infinite alternate; }
-    :host(:hover) .play { transform: translateX(7px); }
-    @keyframes flick { 0% { transform: scale(.35); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
-    @keyframes flick-hover { to { transform: scale(1.22); } }
+    .studio { fill: none; stroke: var(--logo-sub, var(--logo-mark, var(--yellow))); stroke-width: 4; }
   `,
 })
 export class BrandComponent {

@@ -89,22 +89,21 @@ const COOLDOWN_MS = 60_000;
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .hf { position: relative; padding-top: 1.1rem; border-top: 3px solid var(--text); }
-    .hf__title { font-size: clamp(1.45rem, 2.1vw, 1.8rem); }
-    .hf__sub { margin-top: .4rem; color: var(--text-2); font-size: 1rem; line-height: 1.45; }
+    .hf { position: relative; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); }
+    .hf__title { font-size: 1.25rem; }
+    .hf__sub { margin-top: .25rem; color: var(--text-2); font-size: .9375rem; }
     .form { display: grid; gap: .85rem; margin-top: 1.1rem; }
     .row { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 480px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .field { gap: .35rem; }
-    .field label, .dd-label { font-size: .9rem; }
+    .field label, .dd-label { font-size: .875rem; }
     .dd-label { justify-self: start; font-family: var(--f-alt); font-weight: 600; }
-    .input { padding: .75rem .9rem; min-height: 50px; background: #fff; border-color: transparent; border-radius: var(--radius); }
+    .input { padding: .75rem .9rem; min-height: 46px; font-size: .9375rem; }
     .input:-webkit-autofill, .input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px #fff inset; }
     .input.is-invalid { border-color: var(--danger); }
     textarea.input { min-height: 0; resize: vertical; }
-    :host ::ng-deep app-dropdown .trigger { min-height: 50px; padding: .6rem .9rem; background: #fff; border-color: transparent; border-radius: var(--radius); }
+    :host ::ng-deep app-dropdown .trigger { min-height: 46px; padding: .5rem .9rem; font-size: .9375rem; border-radius: var(--radius); }
     :host ::ng-deep app-dropdown .trigger.is-invalid { border-color: var(--danger); }
-    :host ::ng-deep app-dropdown .picked { background: #fff; }
     @media (min-width: 480px) { :host ::ng-deep app-dropdown .panel { left: auto; width: max(100%, 300px); } }
     .req { color: var(--accent); }
     .optional { color: var(--text-2); font-weight: 500; }
@@ -112,7 +111,7 @@ const COOLDOWN_MS = 60_000;
     .submit { width: 100%; justify-content: center; margin-top: .25rem; }
     .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .note { color: var(--text-2); font-size: .95rem; }
+    .note { color: var(--text-2); font-size: .8125rem; }
     .fail { display: flex; gap: .5rem; align-items: flex-start; padding: .75rem .9rem; border-radius: 12px; font-size: .85rem;
       background: var(--danger-bg); border: 1px solid currentColor; color: var(--danger); }
     .done { display: grid; gap: .8rem; justify-items: start; padding: 1rem 0; }

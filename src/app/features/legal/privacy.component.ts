@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero t-yellow">
+  <section class="page-hero">
     <div class="container">
       <h1 class="display-l">Privacy Policy</h1>
       <p class="lead">Last updated: {{ updated }}</p>

@@ -32,7 +32,7 @@ const WORK: Record<string, ServiceRow['work']> = {
   imports: [RouterLink, CtaSectionComponent, ServiceListComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero t-yellow" aria-labelledby="dm-title">
+  <section class="page-hero" aria-labelledby="dm-title">
     <div class="container page-hero__split">
       <h1 id="dm-title" class="display-l">Posts, reels, ads and SEO for your business.</h1>
       <div>

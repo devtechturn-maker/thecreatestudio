@@ -1,106 +1,64 @@
-<section class="hero t-yellow" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <h1 id="hero-title">We make the posts, websites and apps that bring you customers.</h1>
-    <p>TheCreateStudio is a digital marketing, website and mobile app company. This is some of our work.</p>
-  </div>
-  <div class="strip" role="region" aria-label="Our recent work" tabindex="0">
-    <ul class="strip__row">
-      @for (p of strip; track p.src) {
-        <li class="piece" [style.aspect-ratio]="p.w + '/' + p.h">
-          <img [src]="'assets/projects/' + p.src" [alt]="p.client + ' ' + p.what.toLowerCase()" [width]="p.w" [height]="p.h" />
-          <p><strong>{{ p.client }}</strong> {{ p.what }}</p>
-        </li>
-      }
-    </ul>
-  </div>
-  <app-hero-form class="hero__form" />
-</section>
-
-<section class="case sanket" aria-labelledby="sanket-title">
-  <div class="container case__text">
-    <h2 id="sanket-title">शयनZONE, बैठकROOM</h2>
-    <div>
-      <p>Sanket Arch designs homes. We run their Instagram: planning the posts, designing them, making the reels and keeping the page active. This carousel names each room half in Hindi, half in English.</p>
-      <a class="link-arrow" href="https://www.instagram.com/sanket.arch/" target="_blank" rel="noopener noreferrer">See @sanket.arch <app-icon name="arrow" [size]="18" /></a>
-    </div>
-  </div>
-  <div class="carousel" tabindex="0" role="group" aria-label="Sanket Arch Instagram carousel">
-    @for (r of rooms; track r; let i = $index) {
-      <img [src]="'assets/projects/sanket-arch/' + r + '.webp'" [alt]="'Sanket Arch carousel, slide ' + (i + 1)" width="540" height="676" loading="lazy" />
-    }
-  </div>
-</section>
-
-<section class="case society t-dark" aria-labelledby="society-title">
-  <div class="container society__grid">
-    <div class="society__text">
-      <h2 id="society-title">One app for the whole housing society</h2>
-      <p>We designed and built Society Assets. The same app works differently for each person who opens it. Choose one:</p>
-      <div class="roles" role="tablist" aria-label="Who is using the app" aria-orientation="vertical" (keydown)="onRoleKey($event)">
-        @for (r of roles; track r.name; let i = $index) {
-          <button type="button" role="tab" [id]="'role-' + i" [attr.aria-selected]="role() === i" aria-controls="role-panel"
-                  [attr.tabindex]="role() === i ? 0 : -1" (click)="role.set(i)">{{ r.name }}</button>
-        }
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="display-l">We make the posts, websites and apps that bring you customers.</h1>
+      <p class="lead">TheCreateStudio is a digital marketing, website and mobile app company.</p>
+      <div class="btn-row">
+        <a routerLink="/work" class="btn btn--ghost">See our work</a>
       </div>
     </div>
-    <div id="role-panel" class="screens" role="tabpanel" [attr.aria-labelledby]="'role-' + role()">
-      <p class="screens__text">{{ roles[role()].text }}</p>
-      @for (s of roles[role()].screens; track s.src) {
-        <img [src]="s.src" [alt]="'Society Assets app: ' + s.alt" loading="lazy" />
-      }
-    </div>
-    <a class="link-arrow society__link" href="https://societyassets.in/" target="_blank" rel="noopener noreferrer">Visit societyassets.in <app-icon name="arrow" [size]="18" /></a>
+    <app-hero-form class="hero__form" />
   </div>
 </section>
 
-<section class="case shootzone" aria-labelledby="shootzone-title">
-  <div class="container shootzone__grid">
-    <a class="shootzone__shot" href="https://shootzone.in/" target="_blank" rel="noopener noreferrer" data-cursor="view" aria-label="Visit shootzone.in">
-      <img src="assets/projects/shootzone.jpg" alt="ShootZone Photography website home page" width="1440" height="900" loading="lazy" />
-    </a>
-    <div>
-      <h2 id="shootzone-title">A website for a wedding photographer</h2>
-      <p>ShootZone shoots weddings in Ahmedabad. We built a site with galleries and couple stories, plus an enquiry form and WhatsApp chat so couples can ask about their date.</p>
-      <a class="link-arrow" href="https://shootzone.in/" target="_blank" rel="noopener noreferrer">Visit shootzone.in <app-icon name="arrow" [size]="18" /></a>
-    </div>
-  </div>
-</section>
-
-@if (moreWork().length) {
-  <section class="section" aria-labelledby="more-title">
+@if (projects().length) {
+  <section class="section section--alt" aria-labelledby="work-title">
     <div class="container">
-      <h2 id="more-title" class="h2">More work</h2>
-      <div class="tiles">
-        @for (p of moreWork(); track p.slug) {
-          <a class="project" data-cursor="view" [href]="p.cardLink ?? '/work?project=' + p.slug" [attr.target]="p.cardLink ? '_blank' : null" rel="noopener noreferrer">
-            <img [src]="p.image" [alt]="p.title" [class.is-logo]="p.logo" loading="lazy" width="800" height="600" />
-            <h3 class="h4">{{ p.title }}</h3>
-          </a>
-        }
+      <div class="head">
+        <h2 id="work-title" class="h2">Selected work</h2>
+        <a routerLink="/work" class="link-arrow">All projects <app-icon name="arrow" [size]="16" /></a>
       </div>
+      <ul class="projects">
+        @for (p of projects(); track p.slug) { <li><app-project-card [project]="p" /></li> }
+      </ul>
     </div>
   </section>
 }
 
 <section id="services" class="section" aria-labelledby="services-title">
-  <div class="container list">
-    <h2 id="services-title" class="h2">What you can ask us for</h2>
+  <div class="container services">
+    <h2 id="services-title" class="h2">Services</h2>
     @for (g of services; track g.title) {
-      <div class="list__group">
+      <div>
         <h3><a [routerLink]="g.link">{{ g.title }}</a></h3>
         <ul>
-          @for (s of g.items; track s.id) {
-            <li><a [routerLink]="g.link" [fragment]="s.id">{{ s.title }} <app-icon name="arrow" [size]="22" /></a></li>
-          }
+          @for (s of g.items; track s.id) { <li><a [routerLink]="g.link" [fragment]="s.id">{{ s.title }}</a></li> }
         </ul>
       </div>
     }
   </div>
 </section>
 
+<section class="section section--alt" aria-labelledby="social-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="social-title" class="h2">Social media and design</h2>
+      <a routerLink="/portfolio" class="link-arrow">Full portfolio <app-icon name="arrow" [size]="16" /></a>
+    </div>
+    <ul class="pieces">
+      @for (p of pieces; track p.src) {
+        <li [style.--r]="p.w / p.h">
+          <img [src]="'assets/projects/' + p.src" [alt]="p.client + ' ' + p.what.toLowerCase()" [width]="p.w" [height]="p.h" loading="lazy" />
+          <p><strong>{{ p.client }}</strong> {{ p.what }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
 @if (site.showStats) {
-  <section class="section section--alt" aria-label="Statistics">
-    <div class="container stats">
+  <section class="section" aria-label="Statistics">
+    <div class="container tiles">
       @for (s of site.stats; track s.label) {
         <p class="stat"><strong [appCounter]="s.value" [suffix]="s.suffix">0</strong>{{ s.label }}</p>
       }
@@ -109,12 +67,12 @@
 }
 
 @if (testimonials.length) {
-  <section class="section section--alt" aria-labelledby="reviews-title">
+  <section class="section" aria-labelledby="reviews-title">
     <div class="container">
       <h2 id="reviews-title" class="h2">What clients say</h2>
       <div class="tiles">
         @for (t of testimonials; track $index) {
-          <figure appReveal>
+          <figure>
             <blockquote>{{ t.quote }}</blockquote>
             <figcaption class="muted">{{ t.name }}, {{ t.role }}</figcaption>
           </figure>

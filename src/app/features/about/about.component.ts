@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CtaSectionComponent } from '../../shared/components/cta-section.component';
-import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-about',
-  imports: [RouterLink, CtaSectionComponent, RevealDirective],
+  imports: [RouterLink, CtaSectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="page-hero t-yellow" aria-labelledby="about-title">
+  <section class="page-hero" aria-labelledby="about-title">
     <div class="container">
       <h1 id="about-title" class="display-l">One team for your marketing, your website and your app.</h1>
     </div>
@@ -24,18 +23,18 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
     </div>
   </section>
 
-  <section class="doors" aria-label="What we do">
+  <section aria-label="What we do"><div class="container doors">
     <a routerLink="/digital-marketing">
-      <div class="doors__img" appReveal="image"><img src="assets/projects/designs/shyamal-coming-soon.webp" alt="Launch poster designed for Shyamal" width="1000" height="662" loading="lazy" /></div>
+      <div class="doors__img"><img src="assets/projects/designs/shyamal-coming-soon.webp" alt="Launch poster designed for Shyamal" width="1000" height="662" loading="lazy" /></div>
       <h2>Digital marketing</h2>
       <p>Social media, design, video, SEO, ads and branding</p>
     </a>
     <a routerLink="/development">
-      <div class="doors__img" appReveal="image"><img src="assets/projects/shootzone.jpg" alt="Website built for ShootZone Photography" width="1440" height="900" loading="lazy" /></div>
+      <div class="doors__img"><img src="assets/projects/shootzone.jpg" alt="Website built for ShootZone Photography" width="1440" height="900" loading="lazy" /></div>
       <h2>Websites and apps</h2>
       <p>Websites, web applications, mobile apps and UI/UX</p>
     </a>
-  </section>
+  </div></section>
 
   <section class="section" aria-labelledby="expect-title">
     <div class="container expect">
@@ -49,24 +48,20 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   <app-cta-section />
   `,
   styles: `
-    .story, .expect { display: grid; gap: 1.75rem clamp(2rem, 5vw, 5rem); }
-    .story__lead { font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: pretty; }
-    .story div { display: grid; gap: 1.1rem; align-content: start; font-size: clamp(1.15rem, 1.4vw, 1.3rem); line-height: 1.45; color: var(--text-2); }
-    .doors { display: grid; gap: 2.5rem 0; }
-    .doors a { display: block; }
-    .doors__img { overflow: hidden; aspect-ratio: 16 / 10; }
-    .doors img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease); }
-    .doors h2 { margin: 1.25rem var(--gutter) 0; font-size: clamp(1.8rem, 3.2vw, 3rem); }
-    .doors h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; text-decoration-color: transparent; transition: text-decoration-color .25s; }
-    .doors p { margin: .4rem var(--gutter) 0; color: var(--text-2); }
-    @media (hover: hover) { .doors a:hover img { transform: scale(1.03); } .doors a:hover h2 { text-decoration-color: currentColor; } }
-    dl { margin: 0; }
-    dl div { display: grid; gap: .35rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line-strong); }
-    dt { font-size: 1.35rem; font-weight: 650; line-height: 1.2; }
-    dd { margin: 0; color: var(--text-2); }
-    @media (min-width: 700px) { .doors { grid-template-columns: 1fr 1fr; } dl div { grid-template-columns: 1fr 1.4fr; } }
-    @media (min-width: 900px) { .story { grid-template-columns: 1.15fr 1fr; } }
-    @media (min-width: 1100px) { .expect { grid-template-columns: 1fr 1.9fr; } }
+    .story, .expect { display: grid; gap: 1.5rem clamp(2rem, 5vw, 4rem); }
+    .story__lead { font-size: 1.375rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+    .story div { display: grid; gap: 1rem; align-content: start; color: var(--text-2); }
+    .doors { display: grid; gap: 2rem 1.5rem; }
+    .doors__img { overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+    .doors img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .doors h2 { margin-top: 1rem; font-size: 1.25rem; }
+    .doors p { margin-top: .2rem; color: var(--text-2); }
+    dl { display: grid; gap: 1.75rem 2.5rem; margin: 0; }
+    dt { font-weight: 600; }
+    dd { margin: .25rem 0 0; color: var(--text-2); }
+    @media (hover: hover) { .doors a:hover h2 { text-decoration: underline; text-underline-offset: 3px; } }
+    @media (min-width: 700px) { .doors, dl { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .story { grid-template-columns: 1fr 1fr; } .expect { grid-template-columns: 1fr 2fr; } }
   `,
 })
 export class AboutComponent {

@@ -1,111 +1,31 @@
 :host { display: block; }
 
-/* ---------- Hero: headline, work strip and enquiry form on brand yellow ----------
-   Phones: headline, work, form. Desktop: headline beside the form, work across the full width below. */
-.hero { background: var(--bg); padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3.25rem)) 3rem; }
-.hero__copy, .hero__form { margin-inline: var(--gutter); }
-.hero__form { max-width: 620px; margin-top: 1.75rem; }
-.hero__copy {
-  h1 { max-width: 11.5em; font-size: clamp(2.75rem, 6.1vw, 5.9rem); line-height: .94; letter-spacing: -.016em; text-wrap: pretty; }
-  p { margin-top: 1.5rem; max-width: 34ch; font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.4; }
+.hero { padding-block: calc(var(--nav-h) + clamp(2.5rem, 6vw, 5rem)) clamp(3rem, 6vw, 5rem); }
+.hero__grid { display: grid; gap: 3rem clamp(2.5rem, 6vw, 5.5rem); }
+.hero__copy { .lead { margin-top: 1.25rem; max-width: 40ch; } .btn-row { margin-top: 1.75rem; } }
+@media (min-width: 1000px) { .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; } }
+
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: 2rem; }
+
+.projects { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+
+.services {
+  display: grid; gap: 2.25rem clamp(2rem, 5vw, 4rem);
+  h3 { margin-bottom: .75rem; font-size: 1.0625rem; font-weight: 600; }
+  li a { display: block; padding-block: .6rem; border-top: 1px solid var(--line); color: var(--text-2); transition: color .2s; }
 }
-.strip {
-  --h: clamp(200px, 30vw, 430px); --pad: clamp(2rem, 3.5vw, 3rem);
-  min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-block: var(--pad) 1rem;
-  &::-webkit-scrollbar { display: none; }
-  &:focus-visible { outline-offset: -4px; }
-}
-.strip__row { display: flex; width: max-content; gap: clamp(.75rem, 1.4vw, 1.25rem); padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
-.piece {
-  flex: none; height: var(--h); margin-bottom: 2.75rem;
-  img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
-  p { margin-top: .6rem; white-space: nowrap; color: var(--text-2); strong { color: var(--text); font-weight: 650; } }
-}
-@media (min-width: 1000px) {
-  .hero {
-    display: grid; padding-bottom: 0;
-    grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, 764px) clamp(380px, 35vw, 460px) minmax(var(--gutter), 1fr);
-  }
-  .hero__copy { grid-area: 1 / 2; margin: 0; padding-right: 2rem; }
-  .hero__form { grid-area: 1 / 3; margin: 0; }
-  .strip { grid-area: 2 / 1 / auto / -1; background: linear-gradient(transparent calc(var(--pad) + var(--h) * .55), #fff 0); }
+@media (hover: hover) { .services a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; } }
+@media (min-width: 800px) { .services { grid-template-columns: 1fr 1.5fr 1.2fr; } }
+
+/* Every piece keeps its own shape; each row fills the full width at one shared height. */
+.pieces {
+  display: flex; flex-wrap: wrap; gap: 1.5rem 1rem;
+  li { flex: var(--r) 1 calc(var(--r) * 125px); min-width: 0; }
+  img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  p { margin-top: .6rem; font-size: .875rem; color: var(--text-2); strong { color: var(--text); font-weight: 600; } }
 }
 
-/* ---------- Client stories: each one laid out for its own material ---------- */
-.case {
-  h2 { font-size: clamp(2.3rem, 5vw, 4.75rem); line-height: .98; letter-spacing: -.014em; }
-  p { font-size: clamp(1.15rem, 1.45vw, 1.35rem); line-height: 1.45; color: var(--text-2); }
-  .link-arrow { margin-top: 1.5rem; font-size: 1.15rem; }
-}
-
-.sanket { position: relative; margin-top: -1px; background: var(--bg); padding-top: clamp(4rem, 8vw, 7.5rem); }
-.case__text { display: grid; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.sanket h2 { line-height: 1.12; }
-@media (min-width: 900px) { .case__text { grid-template-columns: 1.35fr 1fr; gap: 4rem; align-items: end; } }
-/* The slides touch, exactly as they do when swiping on Instagram */
-.carousel {
-  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
-  &:focus-visible { outline-offset: -4px; }
-  img { flex: 0 0 72%; width: 72%; scroll-snap-align: center; }
-}
-@media (min-width: 700px) { .carousel img { flex-basis: 20%; width: 20%; min-width: 0; } }
-
-.society { background: var(--bg); padding-block: clamp(4rem, 8vw, 7.5rem); }
-.society__grid { display: grid; gap: 2rem; }
-.society__text p { margin-top: 1.25rem; max-width: 40ch; }
-.society__link { justify-self: start; }
-.roles {
-  display: grid; margin-top: 1.75rem; border-top: 1px solid var(--line-strong);
-  button {
-    padding: .7rem 0 .55rem; border-bottom: 1px solid var(--line-strong); text-align: left; color: var(--text-2);
-    font-size: clamp(1.4rem, 2.1vw, 1.9rem); font-weight: 600; line-height: 1.2;
-    transition: color .2s, background .2s, padding .35s var(--ease);
-    &[aria-selected='true'] { padding-left: .8rem; background: var(--yellow); color: var(--ink); }
-    &:focus-visible { outline-offset: -3px; }
-  }
-}
-@media (hover: hover) { .roles button:not([aria-selected='true']):hover { color: var(--text); padding-left: .8rem; } }
-.screens {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1.1rem); align-content: start;
-  img { width: 100%; border-radius: clamp(6px, 1vw, 14px); animation: swap .55s var(--ease) backwards; }
-  img:nth-of-type(2) { animation-delay: .07s; }
-  img:nth-of-type(3) { animation-delay: .14s; }
-}
-.screens__text { grid-column: 1 / -1; min-height: 2.9em; margin-bottom: .5rem; color: var(--text) !important; }
-@keyframes swap { from { opacity: 0; transform: translateY(26px); } }
-@media (min-width: 1000px) {
-  .society__grid { grid-template-columns: 1fr 1.35fr; column-gap: clamp(3rem, 6vw, 6.5rem); }
-  .screens { grid-column: 2; grid-row: 1 / span 2; }
-}
-
-/* ShootZone keeps its own cream background, so the screenshot sits in the page like a print */
-.shootzone { background: #f3ede6; padding-block: clamp(3rem, 7vw, 6.5rem); }
-.shootzone__grid { display: grid; gap: 2rem; }
-.shootzone h2 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); }
-.shootzone p { margin-top: 1.25rem; }
-.shootzone__shot { overflow: hidden; border: 1px solid rgba(6, 45, 52, .16); img { width: 100%; transition: transform 1s var(--ease); } }
-@media (hover: hover) { .shootzone__shot:hover img { transform: scale(1.025); } }
-@media (min-width: 1000px) { .shootzone__grid { grid-template-columns: 1.9fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: end; } }
-
-/* ---------- Services: a plain list, each line opens that service ---------- */
-.list { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 6.5rem); }
-.list__group {
-  h3 { padding-bottom: .6rem; border-bottom: 3px solid var(--text); font-size: 1.25rem; }
-  li a {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .75rem .6rem; border-bottom: 1px solid var(--line);
-    font-size: clamp(1.2rem, 1.75vw, 1.6rem); font-weight: 550; line-height: 1.2; transition: background .2s, padding .35s var(--ease);
-    app-icon { flex: none; opacity: 0; transform: translateX(-10px); transition: opacity .2s, transform .35s var(--ease); }
-  }
-}
-@media (hover: hover) { .list__group li a:hover { background: var(--yellow); padding-inline: .8rem; app-icon { opacity: 1; transform: none; } } }
-@media (min-width: 900px) { .list { grid-template-columns: 1.15fr 1fr; .h2 { grid-column: 1 / -1; } } }
-
-/* ---------- Optional sections ---------- */
-.stats, .tiles { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-.tiles { margin-top: 2.5rem; }
-.stat strong { display: block; font-size: clamp(2.4rem, 5vw, 4.25rem); line-height: 1.1; }
-.project img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; }
-.project img.is-logo { background: #fff; object-fit: contain; padding: 6%; } /* logos are never cropped */
-.project h3 { margin-top: .85rem; }
-blockquote { margin: 0 0 1.25rem; font-size: 1.35rem; line-height: 1.4; }
+.tiles { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.h2 + .tiles { margin-top: 2rem; }
+.stat strong { display: block; font-size: 2.25rem; line-height: 1.2; }
+blockquote { margin: 0 0 1rem; font-size: 1.0625rem; line-height: 1.6; }
