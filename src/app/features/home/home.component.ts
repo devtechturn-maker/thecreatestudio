@@ -9,7 +9,7 @@ import { CounterDirective } from '../../shared/directives/counter.directive';
 import { MotionService } from '../../core/services/motion.service';
 import { SITE } from '../../core/config/site.config';
 import { PortfolioApi } from '../../core/api/portfolio.api';
-import { PROJECTS, Project } from '../../core/config/portfolio.data';
+import { Project } from '../../core/config/portfolio.data';
 import { DEV_SERVICES, MARKETING_SERVICES } from '../../core/config/services.data';
 import { TESTIMONIALS } from '../../core/config/testimonials.data';
 
@@ -18,7 +18,7 @@ const SHOWN = ['sanket-arch', 'society-assets', 'shootzone'];
 const APP = 'assets/projects/society-assets/';
 
 function featured(list: Project[]): Project[] {
-  return list.filter((p) => p.featured && !p.demo && !SHOWN.includes(p.slug)).slice(0, 4);
+  return list.filter((p) => p.featured && !SHOWN.includes(p.slug)).slice(0, 4);
 }
 
 @Component({
@@ -36,7 +36,7 @@ export class HomeComponent implements OnDestroy {
 
   protected readonly site = SITE;
   // These sections appear by themselves once real (non-demo, non-sample) content is added.
-  protected readonly moreWork = signal(featured(PROJECTS));
+  protected readonly moreWork = signal<Project[]>([]);
   protected readonly testimonials = TESTIMONIALS.filter((t) => !t.sample);
 
   /** Work strip under the headline: every piece keeps its own proportions at one shared height. */
@@ -94,8 +94,8 @@ export class HomeComponent implements OnDestroy {
 
   constructor() {
     inject(PortfolioApi).projects().pipe(takeUntilDestroyed()).subscribe({
-      next: (added) => {
-        this.moreWork.set(featured([...PROJECTS, ...added]));
+      next: (list) => {
+        this.moreWork.set(featured(list));
         setTimeout(() => this.motion.refresh()); // the new section moves everything below it
       },
       error: () => undefined, // the section simply stays hidden

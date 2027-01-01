@@ -6,15 +6,18 @@ import { apiError } from '../../core/api/api.models';
 import { AdminPortfolioApi, WebsiteProject, WebsiteProjectRequest, prepareImage } from '../../core/api/portfolio.api';
 import { PortfolioCategory } from '../../core/config/portfolio.data';
 
-type Form = WebsiteProjectRequest & { id: string | null; image: string | null };
+type Form = WebsiteProjectRequest & { id: string | null; image: string | null; hasCardImages: boolean };
 
 const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
   { value: 'Website Development', label: 'Website' },
   { value: 'Mobile Applications', label: 'Mobile app' },
   { value: 'UI/UX Design', label: 'UI/UX design' },
+  { value: 'Digital Marketing', label: 'Digital marketing' },
+  { value: 'Social Media Creatives', label: 'Social media creatives' },
+  { value: 'Branding', label: 'Branding' },
 ];
 
-/** Admin: add, edit and delete the websites and apps shown on the Our Work page. */
+/** Admin: add, edit and delete every project shown on the Our Work page. */
 @Component({
   selector: 'app-website-projects',
   imports: [FormsModule, RouterLink],
@@ -23,10 +26,10 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
     <section class="block" aria-labelledby="websites-title">
       <div class="head">
         <div>
-          <h2 id="websites-title" class="h3">Websites and apps <span class="count">{{ projects()?.length ?? 0 }}</span></h2>
-          <p class="muted small">Shown on the <a routerLink="/work" target="_blank">Our Work page</a> straight away. Sanket Arch, Society Assets and ShootZone are built into the site, so they are not listed here.</p>
+          <h2 id="websites-title" class="h3">Our Work projects <span class="count">{{ projects()?.length ?? 0 }}</span></h2>
+          <p class="muted small">Shown on the <a routerLink="/work" target="_blank">Our Work page</a>, in this order. Changes appear straight away.</p>
         </div>
-        <button type="button" class="btn btn--primary btn--sm" [disabled]="busy()" (click)="openForm()">Add website</button>
+        <button type="button" class="btn btn--primary btn--sm" [disabled]="busy()" (click)="openForm()">Add project</button>
       </div>
 
       @if (error() && !form()) { <p class="adm-alert" role="alert">{{ error() }}</p> }
@@ -34,7 +37,7 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
 
       @if (form(); as f) {
         <form id="website-form" class="adm-card form" (ngSubmit)="save()">
-          <h3 class="h4">{{ f.id ? 'Edit ' + (f.name || 'project') : 'New website or app' }}</h3>
+          <h3 class="h4">{{ f.id ? 'Edit ' + (f.name || 'project') : 'New project' }}</h3>
           <div class="row">
             <label class="field">Project name * <input class="input" name="name" [(ngModel)]="f.name" required maxlength="120" placeholder="e.g. ShootZone Photography" /></label>
             <label class="field">Type *
@@ -48,14 +51,16 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
           <label class="field">Technologies <input class="input" name="tech" [(ngModel)]="f.technologies" maxlength="300" placeholder="Separate with commas, e.g. Angular, Node.js" /></label>
           <label class="field">More details
             <textarea class="input" name="details" rows="4" [(ngModel)]="f.details" maxlength="2000"></textarea>
-            <span class="hint">Optional. With details, clicking the project opens a popup. Without them, it goes straight to the website.</span>
+            <span class="hint">Optional. Shown in the details popup.</span>
           </label>
           <label class="field">Screenshot {{ f.image ? '(choose a file to replace it)' : '*' }}
             <input class="input" type="file" name="image" accept="image/jpeg,image/png,image/webp" (change)="pick($event)" />
-            <span class="hint">A wide screenshot of the home page looks best. JPG, PNG or WebP.</span>
+            <span class="hint">A wide screenshot of the home page looks best. JPG, PNG or WebP.{{ f.hasCardImages ? ' This project shows Instagram posts on its card; a new image replaces them.' : '' }}</span>
           </label>
           @if (preview() || f.image) { <img class="preview" [src]="preview() || f.image" alt="Screenshot preview" /> }
-          <label class="check"><input type="checkbox" name="featured" [(ngModel)]="f.featured" /> Also show on the home page (the newest 4 are shown)</label>
+          <label class="check"><input type="checkbox" name="logo" [(ngModel)]="f.showWhole" /> The image is a logo (show it whole on white)</label>
+          <label class="check"><input type="checkbox" name="open" [(ngModel)]="f.openWebsite" /> Clicking the project opens its website link (untick to open a details popup)</label>
+          <label class="check"><input type="checkbox" name="featured" [(ngModel)]="f.featured" /> Also show on the home page (the first 4 are shown, besides those with their own section)</label>
           @if (error()) { <p class="adm-alert" role="alert">{{ error() }}</p> }
           <div class="btn-row">
             <button class="btn btn--primary btn--sm" [disabled]="busy()">{{ busy() ? 'Saving…' : f.id ? 'Save changes' : 'Publish' }}</button>
@@ -68,7 +73,7 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
         <ul class="items adm-card">
           @for (p of list; track p.id) {
             <li class="item">
-              <div class="item__media">
+              <div class="item__media" [class.is-logo]="p.showWhole">
                 @if (p.image) { <img [src]="p.image" [alt]="p.name + ' screenshot'" loading="lazy" /> } @else { <span class="item__missing">No screenshot, hidden from visitors</span> }
               </div>
               <p class="item__title"><b>{{ p.name }}</b> · {{ label(p.category) }}{{ p.featured ? ' · Home page' : '' }}</p>
@@ -79,7 +84,7 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
               </div>
             </li>
           } @empty {
-            <li class="muted small">No websites added yet. Use “Add website” to start.</li>
+            <li class="muted small">No projects yet. Use “Add project” to start.</li>
           }
         </ul>
       }
@@ -104,6 +109,7 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
     .item { display: grid; gap: .45rem; align-content: start; min-width: 0; }
     .item__media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
     .item__media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .item__media.is-logo { background: #fff; } .item__media.is-logo img { object-fit: contain; padding: 8%; }
     .item__missing { display: grid; place-items: center; height: 100%; padding: 1rem; text-align: center; color: var(--text-2); font-size: .85rem; }
     .item__title { font-size: .9rem; line-height: 1.35; }
     .url { overflow-wrap: anywhere; }
@@ -137,13 +143,14 @@ export class WebsiteProjectsComponent implements OnDestroy {
   }
 
   protected openForm(): void {
-    this.show({ id: null, image: null, name: '', category: 'Website Development', websiteUrl: '', summary: '', details: '', technologies: '', featured: false });
+    this.show({ id: null, image: null, hasCardImages: false, name: '', category: 'Website Development', websiteUrl: '', summary: '', details: '', technologies: '', featured: false, showWhole: false, openWebsite: true });
   }
 
   protected edit(p: WebsiteProject): void {
     this.show({
       id: p.id, image: p.image, name: p.name, category: p.category, websiteUrl: p.websiteUrl ?? '',
       summary: p.summary, details: p.details ?? '', technologies: p.technologies.join(', '), featured: p.featured,
+      showWhole: p.showWhole, openWebsite: p.openWebsite, hasCardImages: p.cardImages.length > 0,
     });
   }
 
@@ -177,6 +184,7 @@ export class WebsiteProjectsComponent implements OnDestroy {
       const body: WebsiteProjectRequest = {
         name: f.name.trim(), category: f.category, websiteUrl, summary: f.summary.trim(),
         details: f.details.trim(), technologies: f.technologies.trim(), featured: f.featured,
+        showWhole: f.showWhole, openWebsite: f.openWebsite,
       };
       if (f.id) await firstValueFrom(this.api.updateProject(f.id, body));
       else f.id = (await firstValueFrom(this.api.createProject(body))).id; // kept, so trying again updates it instead of adding a copy

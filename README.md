@@ -85,27 +85,7 @@ Empty values are hidden automatically. The floating WhatsApp button and the soci
 `src/app/core/config/testimonials.data.ts` holds **sample placeholders**, and they are labelled "Sample" on the site. Replace them with real, permitted client feedback and set `sample: false`.
 
 ## Adding portfolio projects
-The easiest way is **Admin → Portfolio → Add website**: websites and apps added there appear on the Our Work page straight away, without a deploy.
-
-For projects built into the site:
-
-Edit `src/app/core/config/portfolio.data.ts`:
-```ts
-{
-  slug: 'acme-website',                    // unique, used in ?project=acme-website
-  title: 'Acme Corporate Website',
-  category: 'Website Development',          // one of PORTFOLIO_CATEGORIES
-  image: 'assets/projects/acme.jpg',        // put the file in public/assets/projects/
-  summary: 'One-line description.',
-  details: 'Longer description shown in the detail view.',
-  technologies: ['Angular', 'Node.js'],
-  liveUrl: 'https://acme.com',              // optional
-  featured: true,                           // show on the home page (first 4)
-  size: 'normal',                           // 'normal' | 'tall' | 'wide' (grid layout)
-  demo: false,
-}
-```
-The current 9 entries are **demo concepts** (`demo: true`) and carry a "Demo" label. Remove them when you add real work. Use optimised images (WebP/JPG, about 1600px wide).
+Use **Admin → Portfolio → Our Work projects → Add project**. Every project on the Our Work page is stored in the database, so changes appear straight away, without a deploy. The large Sanket Arch, Society Assets and ShootZone sections on the home page are part of the page design (`home.component`).
 
 ## SEO
 - Each page's title and description live in `src/app/app.routes.ts` (`data.seo`). `SeoService` sets the title, description, Open Graph tags, Twitter card tags and the canonical URL.

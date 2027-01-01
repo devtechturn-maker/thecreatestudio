@@ -7,6 +7,9 @@
 
 <section class="section" aria-label="Portfolio projects">
   <div class="container">
+    @if (state() === 'loading') { <p class="muted" role="status">Loading our work…</p> }
+    @if (state() === 'error') { <p class="muted" role="alert">Our work could not be loaded right now. Please refresh the page.</p> }
+    @if (state() === 'ready') {
     <div class="filters" role="group" aria-label="Filter projects by category">
       @for (c of categories(); track c) {
         <button type="button" [class.is-active]="filter() === c" [attr.aria-pressed]="filter() === c" (click)="setFilter(c)">
@@ -33,6 +36,7 @@
         <li class="empty">No projects in this category yet. Check back soon.</li>
       }
     </ul>
+    }
   </div>
 </section>
 
@@ -41,13 +45,13 @@
     @for (src of p.cardPosts; track src) {
       <img [src]="src" [alt]="$first ? 'Instagram posts designed for ' + p.title : ''" loading="lazy" width="540" height="676" />
     } @empty {
-      <img [src]="p.image" [alt]="p.title + (p.demo ? ', demo project preview' : p.logo ? ' logo' : ' website preview')" loading="lazy" width="800" height="600" />
+      <img [src]="p.image" [alt]="p.title + (p.logo ? ' logo' : ' website preview')" loading="lazy" width="800" height="600" />
     }
   </div>
   <div class="pcard__info">
     <h2>{{ p.title }}</h2>
     <div>
-      <p>{{ p.summary }} @if (p.demo) { <span class="chip chip--demo">Demo</span> }</p>
+      <p>{{ p.summary }}</p>
       <p class="muted">{{ p.technologies.join(', ') }}</p>
       <span class="link-arrow">{{ p.cardLink ? (p.liveLabel ?? 'Visit live website') : 'View project' }} <app-icon name="arrow" [size]="18" /></span>
     </div>
@@ -67,7 +71,6 @@
       <div class="modal__intro">
         <div class="chips">
           <span class="chip">{{ p.category }}</span>
-          @if (p.demo) { <span class="chip chip--demo">Demo project</span> }
         </div>
         <h2 id="modal-title" class="h2">{{ p.title }}</h2>
         <p class="lead">{{ p.summary }}</p>

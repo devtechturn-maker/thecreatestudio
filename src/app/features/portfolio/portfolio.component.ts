@@ -9,7 +9,7 @@ import { CtaSectionComponent } from '../../shared/components/cta-section.compone
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { MotionService } from '../../core/services/motion.service';
 import { PortfolioApi } from '../../core/api/portfolio.api';
-import { PORTFOLIO_CATEGORIES, PROJECTS, PortfolioCategory, Project } from '../../core/config/portfolio.data';
+import { PORTFOLIO_CATEGORIES, PortfolioCategory, Project } from '../../core/config/portfolio.data';
 
 @Component({
   selector: 'app-portfolio',
@@ -28,8 +28,9 @@ export class PortfolioComponent implements OnDestroy {
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
   private lastFocus: HTMLElement | null = null;
 
-  /** Built-in projects, then the ones added in the admin panel. */
-  private readonly all = signal<Project[]>(PROJECTS);
+  /** Every project comes from the admin panel, so the counts always match it. */
+  private readonly all = signal<Project[]>([]);
+  protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly categories = computed<('All Projects' | PortfolioCategory)[]>(() => [
     'All Projects',
     ...PORTFOLIO_CATEGORIES.filter((c) => this.all().some((p) => p.category === c)), // hide empty filters
@@ -44,10 +45,12 @@ export class PortfolioComponent implements OnDestroy {
   protected readonly selected = computed<Project | undefined>(() => this.all().find((p) => p.slug === this.project()));
 
   constructor() {
-    // If the server cannot be reached the built-in projects still show.
     inject(PortfolioApi).projects().pipe(takeUntilDestroyed()).subscribe({
-      next: (added) => this.all.set([...PROJECTS, ...added]),
-      error: () => undefined,
+      next: (list) => {
+        this.all.set(list);
+        this.state.set('ready');
+      },
+      error: () => this.state.set('error'),
     });
 
     // Open/close the detail dialog whenever the query param changes.

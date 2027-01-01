@@ -54,9 +54,10 @@ export interface ItemRequest {
   wide?: boolean;
 }
 
-/** A website or app added in Admin → Portfolio, shown on the Our Work page. */
+/** A project managed in Admin → Portfolio, shown on the Our Work page. */
 export interface WebsiteProject {
   id: string;
+  slug: string;
   name: string;
   category: PortfolioCategory;
   websiteUrl: string | null;
@@ -65,6 +66,13 @@ export interface WebsiteProject {
   technologies: string[];
   image: string | null;
   featured: boolean;
+  /** The image is a logo. */
+  showWhole: boolean;
+  /** Clicking the card opens the website instead of the details popup. */
+  openWebsite: boolean;
+  /** Posts shown on the card instead of the image. */
+  cardImages: string[];
+  gallery: PortfolioImage[];
 }
 
 export interface WebsiteProjectRequest {
@@ -76,6 +84,8 @@ export interface WebsiteProjectRequest {
   /** Comma separated. */
   technologies: string;
   featured: boolean;
+  showWhole: boolean;
+  openWebsite: boolean;
 }
 
 /** Public portfolio, shown on the website's Portfolio page. */
@@ -87,7 +97,7 @@ export class PortfolioApi {
     return this.http.get<PortfolioData>(`${environment.apiBase}/public/portfolio`);
   }
 
-  /** Websites and apps added in the admin panel, in the shape the public pages use. */
+  /** Our Work projects, in the shape the public pages use. */
   projects(): Observable<Project[]> {
     return this.http.get<WebsiteProject[]>(`${environment.apiBase}/public/portfolio/projects`).pipe(map((list) => list.map(toProject)));
   }
@@ -165,18 +175,20 @@ export class AdminPortfolioApi {
 
 function toProject(p: WebsiteProject): Project {
   return {
-    slug: p.id,
+    slug: p.slug,
     title: p.name,
     category: p.category,
     image: p.image ?? '',
+    logo: p.showWhole,
+    cardPosts: p.cardImages.length ? p.cardImages : undefined,
+    gallery: p.gallery.length ? p.gallery : undefined,
     summary: p.summary,
     details: p.details ?? '',
     technologies: p.technologies,
     liveUrl: p.websiteUrl ?? undefined,
-    // With a longer description the card opens the details popup, which also links to the website.
-    cardLink: p.details ? undefined : (p.websiteUrl ?? undefined),
+    liveLabel: /^https?:\/\/(www\.)?instagram\.com\//i.test(p.websiteUrl ?? '') ? 'View on Instagram' : undefined,
+    cardLink: p.openWebsite ? (p.websiteUrl ?? undefined) : undefined,
     featured: p.featured,
-    demo: false,
   };
 }
 

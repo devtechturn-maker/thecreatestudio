@@ -52,20 +52,30 @@ final class PortfolioDtos {
     record ProjectRequest(
             @NotBlank(message = "Enter the project name") @Size(max = 120) String name,
             @NotNull(message = "Choose a category")
-            @Pattern(regexp = "^(Website Development|Mobile Applications|UI/UX Design)$", message = "Choose a category from the list") String category,
+            @Pattern(regexp = "^(Digital Marketing|Social Media Creatives|Branding|Website Development|Mobile Applications|UI/UX Design)$", message = "Choose a category from the list") String category,
             @Size(max = 300) @Pattern(regexp = "^$|^https?://\\S+$", message = "Website link must start with https://") String websiteUrl,
             @NotBlank(message = "Enter a short description") @Size(max = 200) String summary,
             @Size(max = 2000) String details,
             @Size(max = 300) String technologies,
-            Boolean featured) {} // optional: missing means false
+            Boolean featured,    // optional: missing means false
+            Boolean showWhole,   // optional: missing means false
+            Boolean openWebsite) {} // optional: missing means true
 
-    record ProjectView(UUID id, String name, String category, String websiteUrl, String summary, String details,
-                       List<String> technologies, String image, boolean featured) {
+    record ProjectView(UUID id, String slug, String name, String category, String websiteUrl, String summary, String details,
+                       List<String> technologies, String image, boolean featured, boolean showWhole, boolean openWebsite,
+                       List<String> cardImages, List<ImageView> gallery) {
         static ProjectView of(PortfolioProject p) {
             List<String> tech = p.getTechnologies() == null ? List.of()
                     : Arrays.stream(p.getTechnologies().split(",")).map(String::trim).filter(t -> !t.isEmpty()).distinct().toList();
-            return new ProjectView(p.getId(), p.getName(), p.getCategory(), p.getWebsiteUrl(), p.getSummary(), p.getDetails(),
-                    tech, MediaStorage.publicUrl(p.getImageSrc()), p.isFeatured());
+            return new ProjectView(p.getId(), p.getSlug() == null ? p.getId().toString() : p.getSlug(), p.getName(), p.getCategory(), p.getWebsiteUrl(), p.getSummary(), p.getDetails(),
+                    tech, MediaStorage.publicUrl(p.getImageSrc()), p.isFeatured(), p.isShowWhole(), p.isOpenWebsite(),
+                    images(p, PortfolioProject.ImageKind.CARD).stream().map(ImageView::src).toList(),
+                    images(p, PortfolioProject.ImageKind.GALLERY));
+        }
+
+        private static List<ImageView> images(PortfolioProject p, PortfolioProject.ImageKind kind) {
+            return p.getImages().stream().filter(i -> i.getKind() == kind)
+                    .map(i -> new ImageView(i.getId(), MediaStorage.publicUrl(i.getSrc()), i.getCaption())).toList();
         }
     }
 

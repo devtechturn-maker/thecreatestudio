@@ -155,10 +155,10 @@ class PortfolioService {
 
     // ------------------------------------------------------------------ websites and apps (Our Work page)
 
-    /** Newest first. Visitors only see projects that have their screenshot. */
+    /** In display order. Visitors only see projects that have their screenshot. */
     @Transactional(readOnly = true)
     List<ProjectView> projects(boolean includeWithoutImage) {
-        return projects.findAllByOrderByCreatedAtDesc().stream()
+        return projects.findAllWithImages().stream()
                 .filter(p -> includeWithoutImage || p.getImageSrc() != null)
                 .map(ProjectView::of).toList();
     }
@@ -180,20 +180,31 @@ class PortfolioService {
         PortfolioProject p = project(id);
         String old = p.getImageSrc();
         p.setImageSrc(saveAfterRollbackCleanup(file));
-        afterCommit(() -> storage.deleteQuietly(old));
+        // The new picture takes the place of the posts on the card.
+        List<String> files = removeImages(p, PortfolioProject.ImageKind.CARD);
+        files.add(old);
+        afterCommit(() -> files.forEach(storage::deleteQuietly));
     }
 
     @Transactional
     void deleteProject(UUID id) {
         PortfolioProject p = project(id);
-        String src = p.getImageSrc();
+        List<String> files = new ArrayList<>(p.getImages().stream().map(PortfolioProject.ProjectImage::getSrc).toList());
+        files.add(p.getImageSrc());
         projects.delete(p);
-        afterCommit(() -> storage.deleteQuietly(src));
+        afterCommit(() -> files.forEach(storage::deleteQuietly));
+    }
+
+    private static List<String> removeImages(PortfolioProject p, PortfolioProject.ImageKind kind) {
+        List<PortfolioProject.ProjectImage> gone = p.getImages().stream().filter(i -> i.getKind() == kind).toList();
+        p.getImages().removeAll(gone);
+        return new ArrayList<>(gone.stream().map(PortfolioProject.ProjectImage::getSrc).toList());
     }
 
     private static void apply(PortfolioProject p, ProjectRequest r) {
         p.update(r.name().trim(), r.category(), blankToNull(r.websiteUrl()), r.summary().trim(),
-                blankToNull(r.details()), blankToNull(r.technologies()), Boolean.TRUE.equals(r.featured()));
+                blankToNull(r.details()), blankToNull(r.technologies()), Boolean.TRUE.equals(r.featured()),
+                Boolean.TRUE.equals(r.showWhole()), !Boolean.FALSE.equals(r.openWebsite()));
     }
 
     // ------------------------------------------------------------------ helpers
