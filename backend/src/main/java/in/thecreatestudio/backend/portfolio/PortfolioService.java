@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -202,7 +203,7 @@ class PortfolioService {
     }
 
     private static void apply(PortfolioProject p, ProjectRequest r) {
-        p.update(r.name().trim(), r.category(), blankToNull(r.websiteUrl()), r.summary().trim(),
+        p.update(r.name().trim(), r.categories().stream().distinct().collect(Collectors.joining(",")), blankToNull(r.websiteUrl()), r.summary().trim(),
                 blankToNull(r.details()), blankToNull(r.technologies()), Boolean.TRUE.equals(r.featured()),
                 Boolean.TRUE.equals(r.showWhole()), !Boolean.FALSE.equals(r.openWebsite()));
     }

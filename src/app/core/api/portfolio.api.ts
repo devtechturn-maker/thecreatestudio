@@ -59,7 +59,7 @@ export interface WebsiteProject {
   id: string;
   slug: string;
   name: string;
-  category: PortfolioCategory;
+  categories: PortfolioCategory[];
   websiteUrl: string | null;
   summary: string;
   details: string | null;
@@ -77,7 +77,7 @@ export interface WebsiteProject {
 
 export interface WebsiteProjectRequest {
   name: string;
-  category: PortfolioCategory;
+  categories: PortfolioCategory[];
   websiteUrl: string;
   summary: string;
   details: string;
@@ -177,7 +177,7 @@ function toProject(p: WebsiteProject): Project {
   return {
     slug: p.slug,
     title: p.name,
-    category: p.category,
+    categories: p.categories,
     image: p.image ?? '',
     logo: p.showWhole,
     cardPosts: p.cardImages.length ? p.cardImages : undefined,

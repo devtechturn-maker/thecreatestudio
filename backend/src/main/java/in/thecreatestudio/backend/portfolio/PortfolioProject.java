@@ -24,6 +24,7 @@ class PortfolioProject {
 
     @Id private UUID id;
     @Column(nullable = false) private String name;
+    /** One or more, comma separated. */
     @Column(nullable = false) private String category;
     @Column(name = "website_url") private String websiteUrl;
     @Column(nullable = false) private String summary;

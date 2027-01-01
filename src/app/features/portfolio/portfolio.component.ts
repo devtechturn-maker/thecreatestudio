@@ -33,13 +33,13 @@ export class PortfolioComponent implements OnDestroy {
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly categories = computed<('All Projects' | PortfolioCategory)[]>(() => [
     'All Projects',
-    ...PORTFOLIO_CATEGORIES.filter((c) => this.all().some((p) => p.category === c)), // hide empty filters
+    ...PORTFOLIO_CATEGORIES.filter((c) => this.all().some((p) => p.categories.includes(c))), // hide empty filters
   ]);
   protected readonly filter = signal<'All Projects' | PortfolioCategory>('All Projects');
   protected readonly projects = computed(() =>
-    this.filter() === 'All Projects' ? this.all() : this.all().filter((p) => p.category === this.filter()),
+    this.filter() === 'All Projects' ? this.all() : this.all().filter((p) => p.categories.includes(this.filter() as PortfolioCategory)),
   );
-  protected readonly count = (c: string) => (c === 'All Projects' ? this.all().length : this.all().filter((p) => p.category === c).length);
+  protected readonly count = (c: string) => (c === 'All Projects' ? this.all().length : this.all().filter((p) => p.categories.includes(c as PortfolioCategory)).length);
   /** Image shown full size over the project popup. */
   protected readonly zoom = signal<{ src: string; caption: string } | null>(null);
   protected readonly selected = computed<Project | undefined>(() => this.all().find((p) => p.slug === this.project()));

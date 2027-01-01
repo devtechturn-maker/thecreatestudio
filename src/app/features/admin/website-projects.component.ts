@@ -38,14 +38,13 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
       @if (form(); as f) {
         <form id="website-form" class="adm-card form" (ngSubmit)="save()">
           <h3 class="h4">{{ f.id ? 'Edit ' + (f.name || 'project') : 'New project' }}</h3>
-          <div class="row">
-            <label class="field">Project name * <input class="input" name="name" [(ngModel)]="f.name" required maxlength="120" placeholder="e.g. ShootZone Photography" /></label>
-            <label class="field">Type *
-              <select class="input" name="category" [(ngModel)]="f.category">
-                @for (c of categories; track c.value) { <option [value]="c.value">{{ c.label }}</option> }
-              </select>
-            </label>
-          </div>
+          <label class="field">Project name * <input class="input" name="name" [(ngModel)]="f.name" required maxlength="120" placeholder="e.g. ShootZone Photography" /></label>
+          <fieldset class="types">
+            <legend>Type * <span class="hint">(tick every one that fits)</span></legend>
+            @for (c of categories; track c.value) {
+              <label class="check"><input type="checkbox" [checked]="f.categories.includes(c.value)" (change)="toggleType(c.value)" /> {{ c.label }}</label>
+            }
+          </fieldset>
           <label class="field">Website link <input class="input" name="url" inputmode="url" [(ngModel)]="f.websiteUrl" maxlength="290" placeholder="https://example.com" /></label>
           <label class="field">Short description * <input class="input" name="summary" [(ngModel)]="f.summary" required maxlength="200" placeholder="e.g. Portfolio website for a wedding photography studio in Ahmedabad." /></label>
           <label class="field">Technologies <input class="input" name="tech" [(ngModel)]="f.technologies" maxlength="300" placeholder="Separate with commas, e.g. Angular, Node.js" /></label>
@@ -76,7 +75,7 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
               <div class="item__media" [class.is-logo]="p.showWhole">
                 @if (p.image) { <img [src]="p.image" [alt]="p.name + ' screenshot'" loading="lazy" /> } @else { <span class="item__missing">No screenshot, hidden from visitors</span> }
               </div>
-              <p class="item__title"><b>{{ p.name }}</b> · {{ label(p.category) }}{{ p.featured ? ' · Home page' : '' }}</p>
+              <p class="item__title"><b>{{ p.name }}</b> · {{ labels(p.categories) }}{{ p.featured ? ' · Home page' : '' }}</p>
               @if (p.websiteUrl) { <a class="small url" [href]="p.websiteUrl" target="_blank" rel="noopener noreferrer">{{ p.websiteUrl }}</a> }
               <div class="actions">
                 <button type="button" class="link" [disabled]="busy()" (click)="edit(p)" [attr.aria-label]="'Edit ' + p.name">Edit</button>
@@ -97,8 +96,8 @@ const CATEGORIES: { value: PortfolioCategory; label: string }[] = [
     .count { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 .4rem; margin-left: .4rem; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: .8rem; vertical-align: middle; }
     .small { font-size: .85rem; }
     .form { display: grid; gap: 1rem; scroll-margin-top: 6rem; }
-    .row { display: grid; gap: 1rem; }
-    @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+    .types { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; padding: 0; border: 0; }
+    .types legend { margin-bottom: .5rem; font-family: var(--f-alt); font-weight: 600; font-size: .85rem; }
     .field { display: grid; gap: .4rem; align-content: start; font-family: var(--f-alt); font-weight: 600; font-size: .85rem; }
     .field textarea { resize: vertical; }
     .hint { font-weight: 400; color: var(--text-2); }
@@ -138,17 +137,23 @@ export class WebsiteProjectsComponent implements OnDestroy {
     this.clearFile();
   }
 
-  protected label(c: PortfolioCategory): string {
-    return CATEGORIES.find((x) => x.value === c)?.label ?? c;
+  protected labels(list: PortfolioCategory[]): string {
+    return list.map((c) => CATEGORIES.find((x) => x.value === c)?.label ?? c).join(', ');
+  }
+
+  protected toggleType(c: PortfolioCategory): void {
+    const f = this.form();
+    if (!f) return;
+    f.categories = CATEGORIES.map((x) => x.value).filter((v) => (v === c ? !f.categories.includes(v) : f.categories.includes(v)));
   }
 
   protected openForm(): void {
-    this.show({ id: null, image: null, hasCardImages: false, name: '', category: 'Website Development', websiteUrl: '', summary: '', details: '', technologies: '', featured: false, showWhole: false, openWebsite: true });
+    this.show({ id: null, image: null, hasCardImages: false, name: '', categories: ['Website Development'], websiteUrl: '', summary: '', details: '', technologies: '', featured: false, showWhole: false, openWebsite: true });
   }
 
   protected edit(p: WebsiteProject): void {
     this.show({
-      id: p.id, image: p.image, name: p.name, category: p.category, websiteUrl: p.websiteUrl ?? '',
+      id: p.id, image: p.image, name: p.name, categories: p.categories, websiteUrl: p.websiteUrl ?? '',
       summary: p.summary, details: p.details ?? '', technologies: p.technologies.join(', '), featured: p.featured,
       showWhole: p.showWhole, openWebsite: p.openWebsite, hasCardImages: p.cardImages.length > 0,
     });
@@ -171,6 +176,7 @@ export class WebsiteProjectsComponent implements OnDestroy {
     if (!f || this.busy()) return;
     this.notice.set('');
     if (!f.name.trim() || !f.summary.trim()) return this.error.set('Please enter the project name and a short description.');
+    if (!f.categories.length) return this.error.set('Please tick at least one type.');
     if (!f.image && !this.file) return this.error.set('Please choose a screenshot.');
     const websiteUrl = withProtocol(f.websiteUrl);
     if (websiteUrl && !isWebLink(websiteUrl)) return this.error.set('Please check the website link, e.g. https://example.com');
@@ -182,7 +188,7 @@ export class WebsiteProjectsComponent implements OnDestroy {
       // Checked and shrunk first, so a bad image never leaves a half-saved project.
       const img = this.file ? await prepareImage(this.file, 1600) : null;
       const body: WebsiteProjectRequest = {
-        name: f.name.trim(), category: f.category, websiteUrl, summary: f.summary.trim(),
+        name: f.name.trim(), categories: f.categories, websiteUrl, summary: f.summary.trim(),
         details: f.details.trim(), technologies: f.technologies.trim(), featured: f.featured,
         showWhole: f.showWhole, openWebsite: f.openWebsite,
       };

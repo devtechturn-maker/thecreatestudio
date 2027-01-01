@@ -22,7 +22,8 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
 export interface Project {
   slug: string;
   title: string;
-  category: PortfolioCategory;
+  /** At least one; the project is counted under each. */
+  categories: PortfolioCategory[];
   image: string;
   /** The image is a logo: shown whole on a white background instead of cropped. */
   logo?: boolean;

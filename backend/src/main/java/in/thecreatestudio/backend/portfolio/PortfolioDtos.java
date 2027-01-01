@@ -5,6 +5,7 @@ import in.thecreatestudio.backend.portfolio.PortfolioEntities.Image;
 import in.thecreatestudio.backend.portfolio.PortfolioEntities.Item;
 import in.thecreatestudio.backend.portfolio.PortfolioEntities.Kind;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -51,8 +52,8 @@ final class PortfolioDtos {
 
     record ProjectRequest(
             @NotBlank(message = "Enter the project name") @Size(max = 120) String name,
-            @NotNull(message = "Choose a category")
-            @Pattern(regexp = "^(Digital Marketing|Social Media Creatives|Branding|Website Development|Mobile Applications|UI/UX Design)$", message = "Choose a category from the list") String category,
+            @NotEmpty(message = "Choose at least one type")
+            List<@NotNull @Pattern(regexp = "^(Digital Marketing|Social Media Creatives|Branding|Website Development|Mobile Applications|UI/UX Design)$", message = "Choose a type from the list") String> categories,
             @Size(max = 300) @Pattern(regexp = "^$|^https?://\\S+$", message = "Website link must start with https://") String websiteUrl,
             @NotBlank(message = "Enter a short description") @Size(max = 200) String summary,
             @Size(max = 2000) String details,
@@ -61,16 +62,19 @@ final class PortfolioDtos {
             Boolean showWhole,   // optional: missing means false
             Boolean openWebsite) {} // optional: missing means true
 
-    record ProjectView(UUID id, String slug, String name, String category, String websiteUrl, String summary, String details,
+    record ProjectView(UUID id, String slug, String name, List<String> categories, String websiteUrl, String summary, String details,
                        List<String> technologies, String image, boolean featured, boolean showWhole, boolean openWebsite,
                        List<String> cardImages, List<ImageView> gallery) {
         static ProjectView of(PortfolioProject p) {
-            List<String> tech = p.getTechnologies() == null ? List.of()
-                    : Arrays.stream(p.getTechnologies().split(",")).map(String::trim).filter(t -> !t.isEmpty()).distinct().toList();
-            return new ProjectView(p.getId(), p.getSlug() == null ? p.getId().toString() : p.getSlug(), p.getName(), p.getCategory(), p.getWebsiteUrl(), p.getSummary(), p.getDetails(),
-                    tech, MediaStorage.publicUrl(p.getImageSrc()), p.isFeatured(), p.isShowWhole(), p.isOpenWebsite(),
+            return new ProjectView(p.getId(), p.getSlug() == null ? p.getId().toString() : p.getSlug(), p.getName(), list(p.getCategory()), p.getWebsiteUrl(), p.getSummary(), p.getDetails(),
+                    list(p.getTechnologies()), MediaStorage.publicUrl(p.getImageSrc()), p.isFeatured(), p.isShowWhole(), p.isOpenWebsite(),
                     images(p, PortfolioProject.ImageKind.CARD).stream().map(ImageView::src).toList(),
                     images(p, PortfolioProject.ImageKind.GALLERY));
+        }
+
+        private static List<String> list(String commaSeparated) {
+            return commaSeparated == null ? List.of()
+                    : Arrays.stream(commaSeparated.split(",")).map(String::trim).filter(t -> !t.isEmpty()).distinct().toList();
         }
 
         private static List<ImageView> images(PortfolioProject p, PortfolioProject.ImageKind kind) {

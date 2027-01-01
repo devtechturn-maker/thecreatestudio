@@ -70,7 +70,7 @@
       </div>
       <div class="modal__intro">
         <div class="chips">
-          <span class="chip">{{ p.category }}</span>
+          @for (c of p.categories; track c) { <span class="chip">{{ c }}</span> }
         </div>
         <h2 id="modal-title" class="h2">{{ p.title }}</h2>
         <p class="lead">{{ p.summary }}</p>
